@@ -1,0 +1,14 @@
+partdown 3
+part "Middle spacer" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 30)
+
+  // Fills the wider gap on each side of the middle cam. The wires pass through it too.
+  sketch disc_plan on yz { disc = circle(d: 23 mm) }
+  disc = extrude(disc_plan, 8 mm)
+  bore = hole(disc.right, at: [0, 0], d: 10.3 mm)
+  index_holes = hole(disc.right, at: ring(center: [0, 0], d: 17.2 mm, count: 12), d: 2.4 mm)
+  frame print_bed = place(disc.left, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

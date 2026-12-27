@@ -1,0 +1,27 @@
+partdown 3
+part "Cam with hub" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 20)
+
+  param dia = 40 mm in 38..44 mm "Diameter"
+  param throw = 12 mm in 3..12 mm "Offset of the bore"
+  param mark: count = 10 in 1..10 "Number of the cam, in dots"
+  // The disc and the sleeve that reaches to the next disc, in one piece.
+  sketch disc_plan on yz(-4.5 mm) { disc = circle(d: dia, center: [0, throw]) }
+  disc = extrude(disc_plan, 9 mm)
+  sketch hub_plan on disc.right { sleeve = circle(d: 14.4 mm) }
+  hub = extrude(hub_plan, 16 mm)
+  // why: this tab sits in the next cam's slot and turns that cam 30 deg further on. Nothing has to be measured.
+  sketch tab_plan on hub.right { tab = turn(rect(5 mm, 2 mm, center: [0, 6.15 mm]), -30 deg) }
+  tab = extrude(tab_plan, 2 mm)
+  bore = hole(hub.right, at: [0, 0], d: 10.3 mm)
+  // Slot that takes the tab of the cam before.
+  sketch slot_plan on yz(-2.2 mm) { slot = rect(5.3 mm, 3.4 mm, center: [0, 6.3 mm]) }
+  slot = cut(slot_plan, depth: 4 mm)
+  // Dots count the cams from head to tail.
+  dots = hole(disc.right, at: ring(center: [0, throw], d: 34 mm, count: mark, start: 15 deg, step: 16 deg), d: 1.8 mm, depth: 0.8 mm)
+  frame print_bed = place(disc.left, at: [0, 0])
+  frame hub_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame middle = place(origin: [0, 0, throw], z: [1, 0, 0], x: [0, 1, 0])
+}

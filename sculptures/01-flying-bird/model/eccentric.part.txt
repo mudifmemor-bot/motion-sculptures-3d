@@ -1,0 +1,20 @@
+partdown 3
+part "Eccentric" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 30)
+
+  param throw = 10 mm in 6..11 mm "Offset of the bore"
+  // Disc and inner flange in one piece, printed on the flange. The disc works as a crank pin.
+  sketch flange_plan on yz(3 mm) { flange = circle(d: 42 mm, center: [0, throw]) }
+  flange = extrude(flange_plan, 3 mm)
+  sketch disc_plan on yz(-3 mm) { disc = circle(d: 36 mm, center: [0, throw]) }
+  disc = extrude(disc_plan, 6.5 mm)
+  bore = hole(flange.right, at: [0, 0], d: 10.3 mm)
+  // why: one straight 3 mm rod through both eccentrics sets them 60 deg apart.
+  index_holes = hole(flange.right, at: [[-5.5 mm, 9.526 mm], [5.5 mm, 9.526 mm]], d: 3.2 mm)
+  frame print_bed = place(flange.right, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame middle = place(origin: [0, 0, throw], z: [1, 0, 0], x: [0, 1, 0])
+  frame middle_turned = place(origin: [0, 0, throw], z: [-1, 0, 0], x: [0, -1, 0])
+}

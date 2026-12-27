@@ -1,0 +1,17 @@
+partdown 3
+part "Stop collar" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 60)
+
+  param length = 7 mm in 6..8 mm "Length"
+  // Beside each panel, so that the shaft can't slide sideways.
+  sketch ring_plan on yz(-length / 2) { disc = circle(d: 20 mm) }
+  ring = extrude(ring_plan, length)
+  bore = hole(ring.right, at: [0, 0], d: 10.3 mm)
+  // An M3 grub screw cuts its own thread here.
+  frame side = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  grub = hole(side, at: [0, 0], d: 2.8 mm, depth: 7 mm)
+  frame print_bed = place(ring.left, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

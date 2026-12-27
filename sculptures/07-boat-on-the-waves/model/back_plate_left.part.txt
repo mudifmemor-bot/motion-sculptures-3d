@@ -1,0 +1,40 @@
+partdown 3
+part "Back plate, left" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 20)
+  param width = 300 mm in 296..304 mm "Width"
+  param height = 42 mm in 34..46 mm "Height above the shafts"
+  param shaft_up = 72 mm in 70..76 mm "Shaft height"
+  param spacing = 140 mm in 130..150 mm "Distance between the shafts"
+  param bore_d = 10.6 mm in 10.3..11 mm "Shaft hole"
+  param thick = 9 mm in 8..10 mm "Thickness"
+  let half = width / 2
+  let top = formula(x, is: shaft_up + height + 7 mm * cos(x * 360 deg / 150 mm + 200 deg))
+  // Stands in the base and carries one end of both shafts.
+  sketch plate_plan on xz {
+    outline = path([-half, 0], line([half, 0]), line([half, top(half)]), spline(plot(t, from: 1, to: -1, count: 25, at: [half * t, top(half * t)])))
+  }
+  plate = extrude(plate_plan, thick, both: true)
+  // Both shafts turn freely here.
+  shaft_holes = hole(plate.front, at: [[-spacing / 2, shaft_up], [spacing / 2, shaft_up]], d: bore_d)
+  // Glued tie rods keep the two plates square.
+  tie_holes = hole(plate.front, at: [[-140 mm, 17 mm], [140 mm, 17 mm]], d: 10.2 mm)
+  // A window on the coupling rods.
+  sketch window_plan on plate.front { window = rect(74 mm, 64 mm, center: [0, shaft_up], corner: 16 mm) }
+  window = cut(window_plan)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sun_seat = place(origin: [-88 mm, thick / 2, 60 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  param play = 0.2 mm in 0.1..0.3 mm "Gap in the glued joint"
+  // Too long for the printer, so it is printed in two pieces that lock together and are glued.
+  sketch seam_plan on xz {
+    tab_0 = polygon([[51 mm, 16 mm], [62 mm, 13 mm], [62 mm, 27 mm], [51 mm, 24 mm]], corner: 1 mm)
+    tab_1 = polygon([[51 mm, 44 mm], [62 mm, 41 mm], [62 mm, 55 mm], [51 mm, 52 mm]], corner: 1 mm)
+    tab_2 = polygon([[51 mm, 93 mm], [62 mm, 90 mm], [62 mm, 104 mm], [51 mm, 101 mm]], corner: 1 mm)
+    gone = rect(348 mm, 700 mm, center: [226.0 mm, 50.0 mm]) - (tab_0 + tab_1 + tab_2)
+  }
+  seam = cut(seam_plan)
+  frame mate = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(plate.back, at: [0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Drive pin" {
+  material "1018 steel"
+  color "#b9bcc0"
+  bought
+  designation "Steel dowel pin, 4 x {length:mm} mm (ISO 2338)"
+  param length = 12 mm in 12..12 mm "Length"
+  // Pressed into one bar. It reaches up into the slot of the next.
+  sketch rod_plan on xy { rod = circle(d: 4 mm) }
+  rod = extrude(rod_plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

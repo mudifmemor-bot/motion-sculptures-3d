@@ -1,0 +1,17 @@
+partdown 3
+part "Crank disc" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param throw = 17.90 mm in 17.9..17.9 mm "Shaft to pin"
+  param thick = 8 mm in 8..9 mm "Thickness"
+  // Turns the shaft's rotation into a push and pull.
+  sketch plan on xz { disc = circle(r: 27 mm) }
+  disc = extrude(plan, thick)
+  shaft_hole = hole(disc.front, at: [0, 0], d: 10.2 mm)
+  pin_hole = hole(disc.front, at: [throw, 0], d: 8.2 mm)
+  soft = fillet(edges(disc.back, disc.sides), 1.5 mm)
+  frame rear = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin = place(origin: [throw, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(disc.front, at: [0, 0])
+}

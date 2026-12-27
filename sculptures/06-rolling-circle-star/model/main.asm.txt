@@ -1,0 +1,47 @@
+partdown 3
+assembly "Rolling circle star" {
+  param start = 60 deg in -180..180 deg "Where the circle starts"
+
+  use base = part("base.part")
+  use face = part("face.part")
+  joint fix_face = fixed(base.groove_floor, face.foot_line, same_way: true)
+  use rim = part("rim.part")
+  joint fix_rim = fixed(face.front, rim.hub, same_way: true)
+
+  // Two posts carry the main shaft, and two the crankshaft.
+  use post_front = part("post.part")
+  frame seat_front = place(origin: [0, 44 mm, 18 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint fix_front = fixed(seat_front, post_front.hub, same_way: true)
+  use post_back = part("post.part")
+  frame seat_back = place(origin: [0, 112 mm, 18 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint fix_back = fixed(seat_back, post_back.hub, same_way: true)
+  use post_inner = part("post.part")
+  frame seat_inner = place(origin: [44 mm, 75 mm, 18 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint fix_inner = fixed(seat_inner, post_inner.hub, same_way: true)
+  use post_outer = part("post.part")
+  frame seat_outer = place(origin: [104 mm, 75 mm, 18 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint fix_outer = fixed(seat_outer, post_outer.hub, same_way: true)
+  use screws = part("screw.part", copies: 8)
+  joint fix_screws = fixed(base.screw_seats, screws.head, same_way: true)
+
+  // Turn this. Everything else follows.
+  use crank_set = assembly("crank.asm")
+  frame crank_line = place(origin: [0, 75 mm, 140 mm], z: [1, 0, 0], x: [0, 0, 1])
+  joint crank = revolute(crank_line, crank_set.axis, same_way: true, at: 0 deg)
+
+  // 8 pegs drive 14.
+  use main_shaft = assembly("main_shaft.asm", heading: start)
+  frame main_line = place(origin: [0, 0, 140 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint shaft_turn = revolute(main_line, main_shaft.axis, same_way: true, follows: crank, ratio: -8 / 14)
+
+  // The pins in the tracks turn this disc twice as fast, backward, on its crank pin.
+  use rolling = assembly("rolling_disc.asm")
+  joint disc_turn = revolute(main_shaft.web.disc_axis, rolling.disc.hub, same_way: true, follows: crank, ratio: 2 * 8 / 14)
+
+  // The screws cut their own thread in the posts.
+  fit hold_front = threaded(screws, post_front)
+  fit hold_back = threaded(screws, post_back)
+  fit hold_inner = threaded(screws, post_inner)
+  fit hold_outer = threaded(screws, post_outer)
+  check no_collisions(sweep: [])
+}

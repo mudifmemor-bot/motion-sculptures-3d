@@ -1,0 +1,21 @@
+partdown 3
+part "Hub cap" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 40)
+  param dia = 86 mm in 84..88 mm "Diameter"
+  param thick = 4 mm in 4..4 mm "Thickness"
+  // Glued on top of the hub plate, to trap the hinge pins.
+  sketch plate_plan on xy {
+    disc = circle(d: dia)
+    square = rect(20.4 mm, 20.4 mm)
+    outer_slot = rect(6.8 mm, 20 mm, center: [0, -40.5 mm])
+    inner_slot = turn(rect(6.8 mm, 32 mm, center: [0, -34 mm]), 36 deg)
+    outline = disc - square - spin(outer_slot, count: 5) - spin(inner_slot, count: 5)
+  }
+  plate = extrude(plate_plan, thick)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

@@ -1,0 +1,114 @@
+partdown 3
+assembly "Swimming whale, print edition" {
+  param throw_1 = 4.5 mm in 3..12 mm "Rise and fall of slice 1"
+  param throw_2 = 5 mm in 3..12 mm "Rise and fall of slice 2"
+  param throw_3 = 5.5 mm in 3..12 mm "Rise and fall of slice 3"
+  param throw_4 = 6.5 mm in 3..12 mm "Rise and fall of slice 4"
+  param throw_5 = 7.5 mm in 3..12 mm "Rise and fall of slice 5"
+  param throw_6 = 8.5 mm in 3..12 mm "Rise and fall of slice 6"
+  param throw_7 = 9.5 mm in 3..12 mm "Rise and fall of slice 7"
+  param throw_8 = 10.5 mm in 3..12 mm "Rise and fall of slice 8"
+  param throw_9 = 11.5 mm in 3..12 mm "Rise and fall of slice 9"
+  param throw_10 = 12 mm in 3..12 mm "Rise and fall of slice 10"
+  param step = 30 deg in 0..45 deg "Turn from one cam to the next"
+
+  // The base is two equal halves, drawn together by keys from below.
+  use base_right = part("base_half.part")
+  use base_left = part("base_half.part")
+  frame to_right = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame to_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint glue_base_right = fixed(to_right, base_right.middle, same_way: true)
+  joint glue_base_left = fixed(to_left, base_left.middle, same_way: true)
+  use base_key_1 = part("key.part")
+  frame base_seam_1 = place(origin: [0, -38 mm, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint glue_base_key_1 = fixed(base_seam_1, base_key_1.middle, same_way: true)
+  use base_key_2 = part("key.part")
+  frame base_seam_2 = place(origin: [0, 0 mm, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint glue_base_key_2 = fixed(base_seam_2, base_key_2.middle, same_way: true)
+  use base_key_3 = part("key.part")
+  frame base_seam_3 = place(origin: [0, 38 mm, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint glue_base_key_3 = fixed(base_seam_3, base_key_3.middle, same_way: true)
+  use end_right = part("end_panel.part")
+  use end_left = part("end_panel.part")
+  joint glue_end_right = fixed(base_right.seat, end_right.foot, same_way: true)
+  joint glue_end_left = fixed(base_left.seat, end_left.foot, same_way: true)
+  // Two plates with matching holes keep every rod upright. Each is two equal halves.
+  use lower_right = part("guide_half.part", length: 131.6 mm, depth: 76 mm, thick: 6 mm, key_deep: 3.6 mm)
+  use lower_left = part("guide_half.part", length: 131.6 mm, depth: 76 mm, thick: 6 mm, key_deep: 3.6 mm)
+  joint glue_lower_right = fixed(to_right, lower_right.under, same_way: true, offset_a: place(origin: [0, 0, 94 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_lower_left = fixed(to_left, lower_left.under, same_way: true, offset_a: place(origin: [0, 0, 94 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use lower_key_a = part("key.part", thick: 3.2 mm)
+  use lower_key_b = part("key.part", thick: 3.2 mm)
+  joint glue_lower_key_a = fixed(lower_right.key_a, lower_key_a.middle, same_way: true)
+  joint glue_lower_key_b = fixed(lower_right.key_b, lower_key_b.middle, same_way: true)
+  use top_right = part("guide_half.part")
+  use top_left = part("guide_half.part")
+  joint glue_top_right = fixed(to_right, top_right.under, same_way: true, offset_a: place(origin: [0, 0, 118 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_top_left = fixed(to_left, top_left.under, same_way: true, offset_a: place(origin: [0, 0, 118 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use top_key_a = part("key.part", thick: 4.6 mm)
+  use top_key_b = part("key.part", thick: 4.6 mm)
+  joint glue_top_key_a = fixed(top_right.key_a, top_key_a.middle, same_way: true)
+  joint glue_top_key_b = fixed(top_right.key_b, top_key_b.middle, same_way: true)
+  use sea_front_a = part("sea_right.part")
+  use sea_front_b = part("sea_left.part")
+  use sea_front_key = part("sea_key.part")
+  joint glue_sea_front_a = fixed(to_right, sea_front_a.middle, same_way: true, offset_a: place(origin: [0, -43 mm, 104 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_sea_front_b = fixed(to_right, sea_front_b.middle, same_way: true, offset_a: place(origin: [0, -43 mm, 104 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_sea_front_key = fixed(sea_front_a.key, sea_front_key.middle, same_way: true)
+  use sea_back_a = part("sea_right.part")
+  use sea_back_b = part("sea_left.part")
+  use sea_back_key = part("sea_key.part")
+  joint glue_sea_back_a = fixed(to_left, sea_back_a.middle, same_way: true, offset_a: place(origin: [0, -43 mm, 104 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_sea_back_b = fixed(to_left, sea_back_b.middle, same_way: true, offset_a: place(origin: [0, -43 mm, 104 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_sea_back_key = fixed(sea_back_a.key, sea_back_key.middle, same_way: true)
+  use boss = part("boss.part")
+  joint glue_boss = fixed(end_right.outer, boss.back, same_way: true)
+
+  // The one input. Turned this way, the wave runs from the nose to the tail.
+  use camshaft = assembly("camshaft.asm", throw_1: throw_1, throw_2: throw_2, throw_3: throw_3, throw_4: throw_4, throw_5: throw_5, throw_6: throw_6, throw_7: throw_7, throw_8: throw_8, throw_9: throw_9, throw_10: throw_10, step: step)
+  frame shaft_line = place(origin: [0, 0, 52 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint crank = revolute(shaft_line, camshaft.shaft.middle, same_way: true, at: 0 deg)
+
+  // Each slice slides straight up and down, and rests on its own cam.
+  use segment_1 = assembly("segment_1.asm")
+  frame home_1 = place(origin: [-112.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_1 = prismatic(home_1, segment_1.body.middle, same_way: true, free: true, at: throw_1 * cos(0 * step))
+  close ride_1 = pin_slot(segment_1.foot.yoke, camshaft.cam_1.middle, same_way: true)
+  use segment_2 = assembly("segment_2.asm")
+  frame home_2 = place(origin: [-87.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_2 = prismatic(home_2, segment_2.body.middle, same_way: true, free: true, at: throw_2 * cos(1 * step))
+  close ride_2 = pin_slot(segment_2.foot.yoke, camshaft.cam_2.middle, same_way: true)
+  use segment_3 = assembly("segment_3.asm")
+  frame home_3 = place(origin: [-62.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_3 = prismatic(home_3, segment_3.body.middle, same_way: true, free: true, at: throw_3 * cos(2 * step))
+  close ride_3 = pin_slot(segment_3.foot.yoke, camshaft.cam_3.middle, same_way: true)
+  use segment_4 = assembly("segment_4.asm")
+  frame home_4 = place(origin: [-37.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_4 = prismatic(home_4, segment_4.body.middle, same_way: true, free: true, at: throw_4 * cos(3 * step))
+  close ride_4 = pin_slot(segment_4.foot.yoke, camshaft.cam_4.middle, same_way: true)
+  use segment_5 = assembly("segment_5.asm")
+  frame home_5 = place(origin: [-12.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_5 = prismatic(home_5, segment_5.body.middle, same_way: true, free: true, at: throw_5 * cos(4 * step))
+  close ride_5 = pin_slot(segment_5.foot.yoke, camshaft.cam_5.middle, same_way: true)
+  use segment_6 = assembly("segment_6.asm")
+  frame home_6 = place(origin: [12.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_6 = prismatic(home_6, segment_6.body.middle, same_way: true, free: true, at: throw_6 * cos(5 * step))
+  close ride_6 = pin_slot(segment_6.foot.yoke, camshaft.cam_6.middle, same_way: true)
+  use segment_7 = assembly("segment_7.asm")
+  frame home_7 = place(origin: [37.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_7 = prismatic(home_7, segment_7.body.middle, same_way: true, free: true, at: throw_7 * cos(6 * step))
+  close ride_7 = pin_slot(segment_7.foot.yoke, camshaft.cam_7.middle, same_way: true)
+  use segment_8 = assembly("segment_8.asm")
+  frame home_8 = place(origin: [62.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_8 = prismatic(home_8, segment_8.body.middle, same_way: true, free: true, at: throw_8 * cos(7 * step))
+  close ride_8 = pin_slot(segment_8.foot.yoke, camshaft.cam_8.middle, same_way: true)
+  use segment_9 = assembly("segment_9.asm")
+  frame home_9 = place(origin: [87.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_9 = prismatic(home_9, segment_9.body.middle, same_way: true, free: true, at: throw_9 * cos(8 * step))
+  close ride_9 = pin_slot(segment_9.foot.yoke, camshaft.cam_9.middle, same_way: true)
+  use segment_10 = assembly("segment_10.asm")
+  frame home_10 = place(origin: [112.5 mm, 0, 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint lift_10 = prismatic(home_10, segment_10.body.middle, same_way: true, free: true, at: throw_10 * cos(9 * step))
+  close ride_10 = pin_slot(segment_10.foot.yoke, camshaft.cam_10.middle, same_way: true)
+
+}

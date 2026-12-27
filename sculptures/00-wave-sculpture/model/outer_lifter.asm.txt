@@ -1,0 +1,10 @@
+partdown 3
+assembly "Outer ring on two sticks" {
+  use ring = part("ring_half.part")
+  use ring_left = part("ring_half.part")
+  joint glue_halves = fixed(ring.under, ring_left.under, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+  use stick_right = part("stick.part")
+  use stick_left = part("stick.part")
+  joint glue_right = fixed(ring.stick_right, stick_right.upper, same_way: true)
+  joint glue_left = fixed(ring_left.stick_right, stick_left.upper, same_way: true)
+}

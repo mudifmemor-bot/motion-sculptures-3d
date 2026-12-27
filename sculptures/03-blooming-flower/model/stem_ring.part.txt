@@ -1,0 +1,17 @@
+partdown 3
+part "Stem ring" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 30)
+  param dia = 46 mm in 40..50 mm "Diameter"
+  param thick = 8 mm in 7..8 mm "Thickness"
+  // Glued round the foot of the stem, to brace it.
+  sketch ring_plan on xy { disc = circle(d: dia)
+    square = rect(20.4 mm, 20.4 mm)
+    outline = disc - square }
+  ring = extrude(ring_plan, thick)
+  rim = fillet(edges(ring.top, ring.side(disc.rim)), 3 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

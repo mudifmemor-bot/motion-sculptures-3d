@@ -1,0 +1,41 @@
+partdown 3
+part "Side frame, upper" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 4, infill: 20)
+  param foot_w = 150 mm in 140..150 mm "Width at the foot"
+  param thick = 12 mm in 12..12.2 mm "Thickness"
+  param axle_up = 277 mm in 277..285 mm "Axle height above the foot"
+  param crown_r = 20 mm in 18..24 mm "Radius of the top"
+  let crown_up = axle_up + 22 mm
+  let far = sqrt(foot_w * foot_w / 4 + crown_up * crown_up)
+  let lean = acos(crown_r / far) - atan(crown_up / (foot_w / 2))
+  let tx = crown_r * cos(lean)
+  let tz = crown_up + crown_r * sin(lean)
+  let slope = (foot_w / 2 - tx) / tz
+  let seam_up = 222 mm
+
+  // A tapered upright like a metronome's, with a wide foot against tipping.
+  sketch outline_plan on yz(-thick / 2) {
+    body = polygon([[-foot_w / 2, 0], [foot_w / 2, 0], [tx, tz], [-tx, tz]])
+    crown = circle(r: crown_r, center: [0, crown_up])
+    above = rect(2 * foot_w, 200 mm, center: [0, seam_up + 100 mm])
+    tab = polygon([[-6 mm, seam_up - 1 mm], [6 mm, seam_up - 1 mm], [9 mm, seam_up + 12 mm], [-9 mm, seam_up + 12 mm]])
+    tabs = repeat(tab, at: [[-17 mm, 0], [17 mm, 0]])
+    outline = ((body + crown) & above) - offset(tabs, 0.15 mm)
+  }
+  panel = extrude(outline_plan, thick)
+  // The axle is a tight fit here and doesn't turn.
+  axle_hole = hole(panel.right, at: [0, axle_up], d: 4.15 mm)
+  // Holds the stop for the release bar.
+  stop_hole = hole(panel.left, at: [-38 mm * sin(22 deg), axle_up - 38 mm * cos(22 deg)], d: 6.2 mm, depth: 9 mm)
+  // Dowels go through here into the top rail.
+  rail_holes = hole(panel.right, at: [[0, axle_up + 21 mm], [0, axle_up + 31 mm]], d: 6.2 mm)
+  color panel.sides "#cfae84"
+  frame seam = place(origin: [0, 0, seam_up], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_seat = place(origin: [-thick / 2, 0, axle_up + 26 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cap_seat = place(origin: [thick / 2, 0, axle_up], z: [1, 0, 0], x: [0, 1, 0])
+  frame stop_seat = place(origin: [-thick / 2, 38 mm * sin(22 deg), axle_up - 38 mm * cos(22 deg)], z: [-1, 0, 0], x: [0, 1, 0])
+  frame pins = axis(rail_holes, at: panel.right)
+  frame print_bed = place(panel.right, at: [0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Key wire" {
+  material "304 stainless"
+  color "#b9bdc2"
+  bought
+  param length = 135 mm in 130..140 mm "Length"
+  designation "Steel wire or rod, 2 mm, cut to {length:mm} mm"
+  // Runs through all the discs of one shaft.
+  sketch wire_plan on xz(-79.5 mm) { wire = circle(d: 2 mm) }
+  wire = extrude(wire_plan, length)
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

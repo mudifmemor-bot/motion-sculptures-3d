@@ -1,0 +1,18 @@
+partdown 3
+part "Inner wing rib" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 40)
+  param length = 72 mm "Shoulder to elbow"
+  param drive = 20 mm "Shoulder to link pin"
+  // Two of these carry each inner wing. They turn on the shoulder pin.
+  sketch rib_plan on yz(-3 mm) {
+    bar = slot(from: [0, 0], to: [length, 0], width: 12 mm)
+    lightening = repeat(circle(d: 6 mm), at: [[34 mm, 0], [45 mm, 0], [56 mm, 0]])
+    tongue = rect(54 mm, 1.6 mm, center: [35 mm, 6 mm])
+    outline = bar + tongue - lightening - circle(d: 4.4 mm) - circle(d: 4.1 mm, center: [length, 0]) - circle(d: 3.1 mm, center: [drive, 0])
+  }
+  rib = extrude(rib_plan, 6 mm)
+  frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(rib.left, at: [0, 0])
+}

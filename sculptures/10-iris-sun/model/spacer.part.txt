@@ -1,0 +1,14 @@
+partdown 3
+part "Pivot spacer" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Brass tube, 6 mm outside, 4 mm inside, cut to {length:mm} mm"
+  param length = 6.7 mm in 6.6..7 mm "Length"
+  // Holds the front blades clear of the back ones.
+  sketch plan on xz { outer = circle(d: 6 mm)
+    bore = circle(d: 4.1 mm)
+    wall = outer - bore }
+  tube = extrude(plan, length)
+  frame rear = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Front blade" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param thick = 4 mm in 3..4 mm "Thickness"
+  // A curved petal with a neck to its pivot, and a short tail for the drive pin.
+  sketch plan on xz {
+    petal = path([-14.67 mm, -85.02 mm], spline([[-10.28 mm, -84.13 mm], [-2.48 mm, -81.47 mm], [7.99 mm, -75.76 mm], [17.36 mm, -68.39 mm], [20.44 mm, -57.45 mm], [17.66 mm, -45.84 mm], [14.88 mm, -34.23 mm], [12.10 mm, -22.61 mm], [9.32 mm, -11.00 mm], [6.54 mm, 0.61 mm]]), line([-4.86 mm, 4.32 mm]), spline([[-7.83 mm, -5.03 mm], [-10.06 mm, -14.68 mm], [-12.29 mm, -24.33 mm], [-14.52 mm, -33.98 mm], [-15.17 mm, -43.72 mm], [-13.09 mm, -53.41 mm], [-12.48 mm, -63.29 mm], [-13.33 mm, -73.14 mm], [-14.90 mm, -79.80 mm], [-16.16 mm, -83.30 mm]]))
+    eye = circle(r: 6.5 mm)
+    tail = slot(from: [0, 0], to: [17.82 mm, -9.08 mm], width: 12 mm)
+    outline = offset(petal, -0.3 mm) + eye + tail
+  }
+  body = extrude(plan, thick)
+  // Turns on a brass rivet.
+  pivot_hole = hole(body.front, at: [0, 0], d: 4.35 mm)
+  // The drive pin is glued in here.
+  pin_hole = hole(body.front, at: [17.82 mm, -9.08 mm], d: 4.15 mm)
+  color body.sides "#8d6444"
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin_seat = place(origin: [17.82 mm, -thick, -9.08 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, 0])
+}

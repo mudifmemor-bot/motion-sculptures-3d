@@ -1,0 +1,15 @@
+partdown 3
+part "Sun" {
+  material "Beech" (density: 720 kg/m3)
+  color "#e3a72f"
+  bought
+  param d = 44 mm in 35.2..48.4 mm "Diameter"
+  param bore = 6 mm in 3..6 mm "Hole for its rod"
+  designation "Wooden ball, {d:mm} mm, half-drilled {bore:mm} mm, painted"
+  // Painted wooden ball, drilled to the middle.
+  sketch half on xz { outline = path([0, -d / 2], arc([0, d / 2], center: [0, 0], way: ccw)) }
+  ball = revolve(half, axis: y)
+  sketch bore_plan on xy { hole = circle(d: bore) }
+  rod_hole = cut(bore_plan, depth: d)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

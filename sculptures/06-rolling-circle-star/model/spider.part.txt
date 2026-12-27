@@ -1,0 +1,22 @@
+partdown 3
+part "Rolling disc" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 30)
+  param throw = 42 mm in 42..42.2 mm "Radius to the pins"
+  param thick = 9 mm in 8..9 mm "Thickness"
+  param bore = 10.6 mm in 10.2..10.8 mm "Bore"
+  // Half as big as the circle that it rolls in. It carries all eight balls.
+  sketch plan on xy { outline = circle(r: throw + 8 mm) }
+  disc = extrude(plan, thick)
+  // Turns freely on the crank pin.
+  pivot = hole(disc.top, at: [0, 0], d: bore)
+  // The brass pins are glued in here.
+  pins = hole(disc.top, at: ring(center: [0, 0], d: 2 * throw, count: 8), d: 5.2 mm)
+  // Windows save weight.
+  windows = hole(disc.top, at: ring(center: [0, 0], d: 48 mm, count: 8, start: 22.5 deg), d: 13 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_seats = spin(place(origin: [throw, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 8, about: z)
+  // This side lies on the printer bed.
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

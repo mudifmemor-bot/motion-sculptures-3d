@@ -1,0 +1,17 @@
+partdown 3
+part "Hub cap" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 3, infill: 20)
+  param dia = 46 mm in 36..56 mm "Diameter"
+  param thick = 9 mm in 8..12 mm "Thickness"
+  // Holds the front wheel on, with plenty of glue area.
+  sketch disc_plan on xz { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  soft = fillet(edges(disc.front, disc.sides), 2.5 mm)
+  // Drilled from behind, not right through.
+  bore = hole(disc.back, at: [0, 0], d: 10.2 mm, depth: 6 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(disc.back, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "End disc" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 30)
+  param dia = 66 mm in 60..72 mm "Diameter"
+  // Closes the front end of the stack.
+  sketch side_plan on xz { side_disc = circle(d: dia) - circle(d: 10.2 mm) - circle(d: 2.3 mm, center: [7.7 mm * cos(30 deg), 7.7 mm * sin(30 deg)]) }
+  side_disc = extrude(side_plan, 3 mm, both: true)
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(side_disc.back, at: [0, 0])
+}

@@ -1,0 +1,39 @@
+partdown 3
+part "Sliding collar" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 40)
+  param dia = 68 mm in 66..70 mm "Diameter"
+  param thick = 6 mm in 6..6 mm "Thickness"
+  param pin_r = 26 mm in 26..26 mm "Pins from the middle"
+  // Ten slots, one for the lower end of each link.
+  sketch plate_plan on xy {
+    disc = circle(d: dia)
+    square = rect(21 mm, 21 mm)
+    link_slot = rect(4.8 mm, 20 mm, center: [-5.5 mm, -31.2 mm])
+    outline = disc - square - spin(link_slot, count: 10)
+  }
+  plate = extrude(plate_plan, thick)
+  // The thick ring below, in one piece with the plate.
+  sketch ring_plan on plate.bottom {
+    disc = circle(d: 44 mm)
+    square = rect(21 mm, 21 mm)
+    outline = disc - square
+  }
+  ring = extrude(ring_plan, 8 mm)
+  soft = fillet(edges(ring.end, ring.side(disc.rim)), 2 mm)
+  // The cross pin is pushed in from the side, through the slot of the stem.
+  sketch cross_plan on yz { bore = circle(d: 4.2 mm, center: [0, -2 mm]) }
+  cross_hole = cut(cross_plan)
+  // Channels that the short pins lie in, under the cap.
+  sketch kerf_plan on plate.top { kerfs = spin(rect(13.4 mm, 3.3 mm, center: [-5.5 mm, -pin_r]), count: 10) }
+  kerfs = cut(kerf_plan, depth: 3.2 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, -2 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // The front one of each ring faces -Y, and the two rings alternate.
+  frame outer_pins = spin(place(origin: [-5.5 mm, -pin_r, thick - 1.5 mm], z: [-1, 0, 0], x: [0, -1, 0]), count: 5, about: z)
+  frame inner_pins = spin(place(origin: [-5.5 mm * cos(36 deg) + pin_r * sin(36 deg), -5.5 mm * sin(36 deg) - pin_r * cos(36 deg), thick - 1.5 mm], z: [-cos(36 deg), -sin(36 deg), 0], x: [sin(36 deg), -cos(36 deg), 0]), count: 5, about: z)
+  // This face goes on the print bed.
+  frame print_bed = place(plate.top, at: [0, 0])
+}

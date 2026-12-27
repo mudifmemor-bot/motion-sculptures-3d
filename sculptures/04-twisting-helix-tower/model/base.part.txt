@@ -1,0 +1,19 @@
+partdown 3
+part "Round base" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 15)
+  param dia = 200 mm in 190..220 mm "Diameter"
+  param thick = 18 mm in 18..21 mm "Thickness"
+  // The still part that the dial turns on.
+  sketch disc_plan on xy { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  // The post is glued in here. It stops short of the underside.
+  post_hole = hole(disc.top, at: [0, 0], d: 12.2 mm, depth: 14 mm)
+  rim = fillet(edges(disc.top, disc.sides), 2 mm)
+  frame post = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame feet = spin(place(origin: [0, -78 mm, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  // This face goes on the print bed.
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

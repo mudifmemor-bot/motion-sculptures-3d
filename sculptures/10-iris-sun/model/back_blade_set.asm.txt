@@ -1,0 +1,6 @@
+partdown 3
+assembly "Back blade with its pin" {
+  use blade = part("back_blade.part")
+  use pin = part("rivet.part", length: 22.5 mm, stock: 25 mm)
+  joint glue_pin = fixed(blade.pin_seat, pin.under_head, same_way: true, offset_a: place(origin: [0, 0, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

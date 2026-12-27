@@ -1,0 +1,32 @@
+partdown 3
+part "Gear wheel with sleeve" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 30)
+  param teeth: count = 48 in 28..50 "Teeth"
+  param module = 2.5 mm in 2..2.5 mm "Tooth size (module)"
+  param thick = 6 mm in 5..6.5 mm "Thickness"
+  param hub_length = 12 mm in 2..26 mm "Sleeve length"
+  param hub_d = 20 mm in 16..20 mm "Sleeve diameter"
+  param bore = 9 mm in 4..12 mm "Bore"
+  param windows: count = 6 in 3..6 "Number of windows"
+  // Involute teeth at 25 degrees, so that small gears stay strong at the root.
+  sketch tooth_plan on xy { outline = gear(teeth, module: module, pressure_angle: 25 deg, backlash: 0.4 mm) }
+  wheel = extrude(tooth_plan, thick - 0.4 mm, from: 0.4 mm)
+  // The first two layers are 0.25 smaller all round, so that a spread first layer can't jam the teeth.
+  sketch foot_plan on xy { outline = offset(gear(teeth, module: module, pressure_angle: 25 deg, backlash: 0.4 mm), -0.25 mm) }
+  foot = extrude(foot_plan, 0.4 mm)
+  // A sleeve in one piece with the wheel. It holds the wheel square, and spaces the next one.
+  sketch hub_plan on wheel.top { sleeve = circle(d: hub_d) }
+  collar = extrude(hub_plan, hub_length)
+  // Glued or running on its shaft.
+  shaft_bore = hole(collar.end, at: [0, 0], d: bore)
+  // Windows make it light and show what is behind.
+  let rim_r = module * (teeth / 2 - 1.25) - 4 mm
+  let window_d = min(rim_r - bore / 2 - 5.5 mm, (rim_r - 5 mm) / 1.5)
+  sketch window_plan on wheel.top { holes = spin(circle(d: window_d, center: [rim_r - window_d / 2, 0]), count: windows) }
+  windows_cut = cut(window_plan)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

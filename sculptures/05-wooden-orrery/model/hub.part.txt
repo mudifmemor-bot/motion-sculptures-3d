@@ -1,0 +1,15 @@
+partdown 3
+part "Hub collar" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param dia = 20 mm in 12..24 mm "Diameter"
+  param length = 6 mm in 2..14 mm "Length"
+  param bore = 7 mm in 5..10.4 mm "Bore"
+  // Spaces the gears, and gives the glue more to hold.
+  sketch plan on xy { outline = circle(d: dia) - circle(d: bore) }
+  body = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

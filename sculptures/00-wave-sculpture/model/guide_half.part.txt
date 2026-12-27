@@ -1,0 +1,36 @@
+partdown 3
+part "Guide plate half" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 15)
+
+  param length = 150 mm in 140..151 mm "Length of one half"
+  param depth = 114 mm in 112..114 mm "Depth"
+  param thick = 9 mm in 8..10 mm "Thickness"
+  param hole_w = 6.6 mm in 6.4..7 mm "Stick hole"
+  let first = 18 mm
+  let pitch = 10 mm
+  // Half of a plate. Two of the same half meet at the middle hole.
+  sketch half_plan on xy {
+    board = rect(length, depth, center: [length / 2, 0])
+    notch = rect(hole_w, hole_w)
+    holes = repeat(rect(hole_w, hole_w), at: row(from: [first, 0], to: [first + 11 * pitch, 0], count: 12))
+    outline = board - notch - holes
+  }
+  half = extrude(half_plan, thick)
+  // Relief on the bed side, so that the first layer's bulge can't grip the sticks.
+  sketch relief_plan on xy(0.6 mm) {
+    wide = repeat(rect(hole_w + 0.8 mm, hole_w + 0.8 mm), at: row(from: [first, 0], to: [first + 11 * pitch, 0], count: 12)) + rect(hole_w + 0.8 mm, hole_w + 0.8 mm)
+  }
+  relief = cut(relief_plan, depth: 2 mm)
+  // Pockets underneath for the keys across the middle seam.
+  sketch key_plan on xy(5 mm) {
+    key = turn(offset(polygon([[-7 mm, -12 mm], [7 mm, -12 mm], [3.5 mm, 0], [7 mm, 12 mm], [-7 mm, 12 mm], [-3.5 mm, 0]]), 0.15 mm), 90 deg)
+    pockets = repeat(key, at: [[0, -38 mm], [0, 38 mm]])
+  }
+  key_pockets = cut(key_plan, depth: 6 mm)
+  frame print_bed = place(half.bottom, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame key_a = place(origin: [0, 38 mm, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame key_b = place(origin: [0, -38 mm, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

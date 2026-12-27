@@ -1,0 +1,48 @@
+partdown 3
+part "Slotted ring" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 4, infill: 30)
+  param thick = 6 mm in 6..6.2 mm "Thickness"
+  param radius = 102 mm in 101..102 mm "Radius"
+  // One turning plate drives everything: 28 degrees takes the sun from closed to open.
+  sketch plan on xz {
+    rim = circle(r: radius)
+    bore = circle(r: 36.3 mm)
+    ring_shape = rim - bore
+  }
+  plate = extrude(plan, thick)
+  // Slots for the blades behind, the blades in front, and the rays.
+  // why: each slot is the path of its pin as the ring turns, so the blades turn evenly.
+  sketch back_slots on xz {
+    sa_line = stroke([55.77 mm, 47.46 mm], spline([[59.68 mm, 45.07 mm], [63.41 mm, 42.47 mm], [66.96 mm, 39.66 mm], [70.31 mm, 36.66 mm], [73.46 mm, 33.48 mm], [76.38 mm, 30.13 mm], [79.07 mm, 26.63 mm], [81.52 mm, 22.99 mm]]), width: 4.6 mm)
+    sa_a = circle(d: 4.6 mm, center: [55.77 mm, 47.46 mm])
+    sa_b = circle(d: 4.6 mm, center: [81.52 mm, 22.99 mm])
+    sa = sa_line + sa_a + sa_b
+    all_a = spin(sa, count: 6)
+  }
+  back_blade_slots = cut(back_slots)
+  sketch front_slots on xz {
+    sb_line = stroke([36.12 mm, 77.00 mm], spline([[41.45 mm, 75.95 mm], [46.70 mm, 74.60 mm], [51.84 mm, 72.93 mm], [56.85 mm, 70.96 mm], [61.71 mm, 68.70 mm], [66.41 mm, 66.15 mm], [70.92 mm, 63.33 mm], [75.24 mm, 60.24 mm]]), width: 4.6 mm)
+    sb_a = circle(d: 4.6 mm, center: [36.12 mm, 77.00 mm])
+    sb_b = circle(d: 4.6 mm, center: [75.24 mm, 60.24 mm])
+    sb = sb_line + sb_a + sb_b
+    all_b = spin(sb, count: 6)
+  }
+  front_blade_slots = cut(front_slots)
+  sketch ray_slots_plan on xz {
+    sr_line = stroke([44.31 mm, 19.73 mm], spline([[47.54 mm, 17.77 mm], [50.68 mm, 15.50 mm], [53.72 mm, 12.90 mm], [56.63 mm, 9.98 mm], [59.37 mm, 6.76 mm], [61.92 mm, 3.24 mm], [64.25 mm, -0.56 mm], [66.34 mm, -4.64 mm]]), width: 4.6 mm)
+    sr_a = circle(d: 4.6 mm, center: [44.31 mm, 19.73 mm])
+    sr_b = circle(d: 4.6 mm, center: [66.34 mm, -4.64 mm])
+    sr = sr_line + sr_a + sr_b
+    all_r = spin(sr, count: 12)
+  }
+  ray_slots = cut(ray_slots_plan)
+  // Keeps the squashed first layer out of the slots and the bearing bore.
+  lead = chamfer(edges(plate.back, plate.sides), 0.4 mm)
+  // The connecting rod pushes the ring here.
+  ear_hole = hole(plate.front, at: [73.27 mm, 10.38 mm], d: 8.2 mm)
+  frame rear = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame ear = place(origin: [73.27 mm, 0, 10.38 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.back, at: [0, 0])
+}

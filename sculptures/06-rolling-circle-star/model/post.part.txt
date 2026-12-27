@@ -1,0 +1,26 @@
+partdown 3
+part "Bearing post" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 25)
+  param foot = 64 mm in 60..66 mm "Width at the foot"
+  param top = 32 mm in 30..36 mm "Width at the top"
+  param thick = 12 mm in 11..12 mm "Thickness"
+  param axis_up = 122 mm in 122..122.5 mm "Shaft height above the base"
+  param bore = 10.6 mm in 10.2..10.8 mm "Bore"
+  // Tapered post with a round top.
+  sketch plan on xy {
+    taper = slot(from: [0, 0], to: [0, axis_up], width: foot, end_width: top)
+    above = rect(100 mm, 200 mm, center: [0, 100 mm])
+    outline = taper & above
+  }
+  post = extrude(plan, thick)
+  // The shaft turns here.
+  bearing = hole(post.top, at: [0, axis_up], d: bore)
+  // Pilot holes for the screws from below.
+  frame foot_face = place(origin: [0, 0, thick / 2], z: [0, -1, 0], x: [1, 0, 0])
+  pilots = hole(foot_face, at: [[-18 mm, 0], [18 mm, 0]], d: 3.4 mm, depth: 24 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(post.bottom, at: [0, 0])
+}

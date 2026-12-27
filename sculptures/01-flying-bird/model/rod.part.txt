@@ -1,0 +1,20 @@
+partdown 3
+part "Connecting rod" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 40)
+  param length = 110 mm in 60..130 mm "Between centres"
+  param thick = 5.6 mm in 5..5.8 mm "Thickness"
+  param big_d = 36.5 mm in 36.3..37 mm "Big bore"
+  param pin_d = 3.4 mm in 3..3.6 mm "Small bore"
+  // The ring runs on an eccentric, and the small end drives a slider.
+  sketch rod_plan on yz(-thick / 2) {
+    ring = circle(d: big_d + 13.5 mm)
+    stem = slot(from: [0, 0], to: [0, length], width: 16 mm, end_width: 10 mm)
+    outline = round(ring + stem, 5 mm) - circle(d: big_d) - circle(d: pin_d, center: [0, length])
+  }
+  rod = extrude(rod_plan, thick)
+  frame big_end = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame small_end = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(rod.left, at: [0, 0])
+}

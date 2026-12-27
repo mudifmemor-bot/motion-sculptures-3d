@@ -1,0 +1,20 @@
+partdown 3
+part "Rear wing frame" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param hinge = 23 mm "Middle to wing hinge"
+  // Carries the back ends of the wing hinges.
+  sketch frame_plan on yz(-3 mm) {
+    arms = slot(from: [-hinge, 0], to: [hinge, 0], width: 11 mm)
+    web = rect(20 mm, 27.5 mm, center: [0, -8.25 mm])
+
+    outline = round(arms + web, 1.5 mm) - circle(d: 4.1 mm, center: [hinge, 0]) - circle(d: 4.1 mm, center: [-hinge, 0])
+  }
+  frame_plate = extrude(frame_plan, 6 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_front = place(origin: [0, -hinge, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_back = place(origin: [0, hinge, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame wrist = place(origin: [0, 0, -38 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(frame_plate.left, at: [0, 0])
+}

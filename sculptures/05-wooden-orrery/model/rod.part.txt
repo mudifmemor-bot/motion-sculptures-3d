@@ -1,0 +1,13 @@
+partdown 3
+part "Brass rod" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  param d = 5 mm in 3..6 mm "Diameter"
+  param length = 60 mm in 10..200 mm "Length"
+  designation "Brass rod, {d:mm} mm, cut to {length:mm} mm"
+  // Straight rod.
+  sketch plan on xy { outline = circle(d: d) }
+  rod = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

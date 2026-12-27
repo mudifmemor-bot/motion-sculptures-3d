@@ -1,0 +1,63 @@
+partdown 3
+assembly "Spiral moire wheels" {
+  use base = part("base_left.part")
+  use base_right = part("base_right.part")
+  joint glue_base = fixed(base.mate, base_right.mate, same_way: true)
+  use plate_top_left = part("plate_top_left.part")
+  use plate_top_right = part("plate_top_right.part")
+  use plate_low_left = part("plate_low_left.part")
+  use plate_low_right = part("plate_low_right.part")
+  use bridge = part("rear_plate.part")
+  joint glue_plate_1 = fixed(base.seat_front, plate_top_left.foot_seat, same_way: true)
+  joint glue_plate_2 = fixed(base.seat_front, plate_top_right.foot_seat, same_way: true)
+  joint glue_plate_3 = fixed(base.seat_front, plate_low_left.foot_seat, same_way: true)
+  joint glue_plate_4 = fixed(base.seat_front, plate_low_right.foot_seat, same_way: true)
+  joint glue_bridge = fixed(base.seat_back, bridge.foot_seat, same_way: true)
+  frame main_line = place(origin: [0 mm, 0, 185 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame crank_line = place(origin: [152 mm, 0, 84 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame middle_line = place(origin: [70.15 mm, 0, 102.885 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame idler_line = place(origin: [85.653 mm, 0, 177.287 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame post_top_line = place(origin: [-46 mm, 0, 241 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame post_low_line = place(origin: [152 mm, 0, 34 mm], z: [0, -1, 0], x: [1, 0, 0])
+  use post_top = part("post.part")
+  use post_low = part("post.part")
+  joint glue_post_top = fixed(post_top_line, post_top.middle, same_way: true)
+  joint glue_post_low = fixed(post_low_line, post_low.middle, same_way: true)
+
+  // The crank carries the first gear.
+  use crankshaft = part("shaft.part")
+  joint crank = revolute(crank_line, crankshaft.middle, same_way: true, at: 0 deg)
+  use gear_crank = part("gear_crank.part")
+  joint glue_gear_crank = fixed(crankshaft.middle, gear_crank.hub, same_way: true, offset_a: place(origin: [0, 0, -13 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use arm = part("crank_arm.part")
+  joint glue_arm = fixed(crankshaft.middle, arm.hub, same_way: true, offset_a: place(origin: [0, 0, 2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use handle = part("handle.part")
+  joint glue_handle = fixed(crankshaft.middle, handle.foot, same_way: true, offset_a: place(origin: [30 mm, 0, 2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+
+  // It turns the middle shaft, which has two gears.
+  use middle = part("shaft.part", front_end: -4 mm)
+  joint middle_turn = revolute(middle_line, middle.middle, same_way: true, follows: crank, ratio: -18 / 24, at: 104.7634 deg)
+  use gear_middle = part("gear_middle.part")
+  joint glue_gear_middle = fixed(middle.middle, gear_middle.hub, same_way: true, offset_a: place(origin: [0, 0, -13 mm], z: [0, 0, 1], x: [1, 0, 0]))
+
+  // The larger one turns the hollow shaft and the back wheel.
+  frame back_line = place(origin: [0, 22 mm, 185 mm], z: [0, -1, 0], x: [1, 0, 0])
+  use sleeve = part("back_drive.part")
+  joint back_turn = revolute(back_line, sleeve.hub, same_way: true, follows: crank, ratio: 18 / 30, at: 1.1017 deg)
+  use wheel_back = part("wheel_back.part")
+  joint glue_wheel_back = fixed(sleeve.hub, wheel_back.hub, same_way: true, offset_a: place(origin: [0, 0, 28 mm], z: [0, 0, 1], x: [cos(-1.1017 deg), sin(-1.1017 deg), 0]))
+
+  // The smaller one works through an idler, which turns the front wheel the other way.
+  use idler = part("shaft.part", front_end: -4 mm)
+  joint idler_turn = revolute(idler_line, idler.middle, same_way: true, follows: crank, ratio: 360 / 432, at: -1.2520 deg)
+  use gear_idler = part("gear_idler.part")
+  joint glue_gear_idler = fixed(idler.middle, gear_idler.hub, same_way: true, offset_a: place(origin: [0, 0, -27 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use inner = part("shaft.part", front_end: 21 mm)
+  joint front_turn = revolute(main_line, inner.middle, same_way: true, follows: crank, ratio: -360 / 600, at: -0.7489 deg)
+  use gear_front = part("gear_front.part")
+  joint glue_gear_front = fixed(inner.middle, gear_front.hub, same_way: true, offset_a: place(origin: [0, 0, -23 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use wheel_front = part("wheel_front.part")
+  joint glue_wheel_front = fixed(inner.middle, wheel_front.hub, same_way: true, offset_a: place(origin: [0, 0, 14 mm], z: [0, 0, 1], x: [cos(0.7489 deg), sin(0.7489 deg), 0]))
+  use cap = part("cap.part")
+  joint glue_cap = fixed(inner.middle, cap.back, same_way: true, offset_a: place(origin: [0, 0, 16 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

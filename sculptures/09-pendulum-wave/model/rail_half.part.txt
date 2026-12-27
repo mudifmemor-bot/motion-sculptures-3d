@@ -1,0 +1,22 @@
+partdown 3
+part "Top rail half" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 30)
+  param length = 306 mm in 305..307 mm "Length between the sides"
+  param height = 20 mm in 18..20 mm "Height"
+  param width = 16 mm in 14..20 mm "Width"
+  let gap = 0.1 mm
+  // Two of these hook together in the middle, one turned over.
+  sketch section on xz {
+    outline = polygon([[length / 2, -height / 2], [length / 2, height / 2], [20 mm + gap, height / 2], [20 mm + gap, -1.5 mm - gap], [-gap, -1.5 mm - gap], [-gap, 1.5 mm - gap], [-20 mm + gap, 1.5 mm - gap], [-20 mm + gap, -height / 2]])
+  }
+  bar = extrude(section, width, both: true)
+  // Dowels from the side frame are glued in here.
+  pin_holes = hole(bar.right, at: [[0, -5 mm], [0, 5 mm]], d: 6.2 mm, depth: 24 mm)
+  soft = chamfer(edges(bar.top, bar.front + bar.back) + edges(bar.bottom, bar.front + bar.back), 1.5 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle_over = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame right_end = place(origin: [length / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(bar.back, at: [0, 0])
+}

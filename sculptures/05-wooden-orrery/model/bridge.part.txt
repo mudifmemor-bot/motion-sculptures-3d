@@ -1,0 +1,28 @@
+partdown 3
+part "Bridge" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 30)
+  param width = 48 mm in 46..50 mm "Width"
+  param thick = 9 mm in 8..10 mm "Thickness"
+  param lay_x = 75 mm in 74..76 mm "Centre rod to layshaft"
+  param tube_bore = 9.5 mm in 9.4..9.7 mm "Bore for the outer tube"
+  // Top bearing for the tubes and the layshaft.
+  sketch plan on xy { outline = slot(from: [-72 mm, 0], to: [122 mm, 0], width: width) }
+  plate = extrude(plan, thick)
+  // The outer tube turns here.
+  center_bore = hole(plate.top, at: [0, 0], d: tube_bore)
+  // The layshaft turns here.
+  lay_bore = hole(plate.top, at: [lay_x, 0], d: 10.6 mm)
+  // Countersunk screws into the uprights.
+  screws = hole(plate.top, at: [[-83 mm, -13 mm], [-83 mm, 13 mm], [133 mm, -13 mm], [133 mm, 13 mm]], d: 4.4 mm, countersink_d: 8.6 mm)
+  // Two pins line up the fixed gear while its glue sets.
+  pin_holes = hole(plate.top, at: [[0, -13.5 mm], [0, 13.5 mm]], d: 3.1 mm, depth: 6 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_a = place(origin: [0, -13.5 mm, thick - 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_b = place(origin: [0, 13.5 mm, thick - 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: plate.top)
+  // This face goes on the print bed.
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

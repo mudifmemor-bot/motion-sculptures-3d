@@ -1,0 +1,16 @@
+partdown 3
+part "Stop collar" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 60)
+  param length = 6.5 mm in 4..10 mm "Length"
+  // Stops the shaft from sliding endways.
+  sketch collar_plan on yz { disc = circle(d: 20 mm) }
+  collar = extrude(collar_plan, length)
+  bore = hole(collar.right, at: [0, 0], d: 10.3 mm)
+  // An M3 grub screw cuts its own thread here.
+  frame side = place(origin: [length / 2, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  grub = hole(side, at: [0, 0], d: 2.8 mm, depth: 7 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(collar.left, at: [0, 0])
+}

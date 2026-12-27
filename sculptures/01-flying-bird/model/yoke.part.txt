@@ -1,0 +1,30 @@
+partdown 3
+part "Sliding collar" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 30)
+
+  param reach = 40 mm "Middle to link pin"
+  // The whole collar in one piece. It prints lying on the arms, with the tunnel for the post across.
+  sketch yoke_plan on yz(-2.8 mm) {
+    middle = rect(24.6 mm, 24 mm)
+    arms = slot(from: [-reach, 0], to: [reach, 0], width: 10 mm)
+    outline = round(middle + arms, 3 mm)
+  }
+  yoke = extrude(yoke_plan, 5.8 mm)
+  sketch box_plan on yz(-21 mm) { box = rect(24.6 mm, 24 mm, corner: 1 mm) }
+  box = extrude(box_plan, 20 mm)
+  // why: 12.4 across the layers, because the far wall is a bridge.
+  sketch tunnel_plan on xy(20 mm) { tunnel = rect(12.4 mm, 12.2 mm, center: [-9 mm, 0]) }
+  tunnel = cut(tunnel_plan, depth: 40 mm)
+  link_pins = hole(yoke.right, at: [[-reach, 0], [reach, 0]], d: 3.1 mm)
+  rod_pin_hole = hole(yoke.right, at: [0, 0], d: 3.1 mm, depth: 5.2 mm)
+  frame print_bed = place(yoke.right, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame lift = place(origin: [-9 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rod_pin = place(origin: [7 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame link_front = place(origin: [-5.5 mm, -reach, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame link_back = place(origin: [-5.5 mm, reach, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_front = place(origin: [0, -reach, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_back = place(origin: [0, reach, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

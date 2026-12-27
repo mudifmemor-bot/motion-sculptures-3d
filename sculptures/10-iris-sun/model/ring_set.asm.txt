@@ -1,0 +1,8 @@
+partdown 3
+assembly "Slotted ring with its pin" {
+  use ring = part("slotted_ring.part")
+  use pin = part("link_pin.part", length: 34 mm)
+  use cap = part("button.part")
+  joint glue_pin = fixed(ring.ear, pin.rear, same_way: true, offset_a: place(origin: [0, 0, -28 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_cap = fixed(pin.rear, cap.front, same_way: true, offset_a: place(origin: [0, 0, 2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

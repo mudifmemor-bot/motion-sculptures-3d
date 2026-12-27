@@ -1,0 +1,35 @@
+partdown 3
+part "Body half" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 3, infill: 15)
+
+  // Half of the bird, split down the middle. The seven glued layers of the wooden one are one print here, lying on the seam.
+  sketch side_plan on xz {
+    bird = path([-90 mm, 14 mm], line([-90 mm, 26 mm]), spline([[-80 mm, 33 mm], [-64 mm, 30 mm], [-46 mm, 21 mm], [-20 mm, 15 mm], [10 mm, 13 mm], [45 mm, 11 mm], [86 mm, 9 mm]]), line([86 mm, -1 mm]), spline([[60 mm, -9 mm], [30 mm, -20 mm], [0, -26 mm], [-30 mm, -27 mm], [-56 mm, -20 mm], [-74 mm, -3 mm], [-90 mm, 14 mm]]))
+    sleeve = rect(24.6 mm, 40 mm, center: [0, -32 mm])
+    frame_slots = repeat(rect(6.3 mm, 80 mm), at: [[-23.5 mm, -34.5 mm], [23.5 mm, -34.5 mm]])
+    tail_slot = rect(30 mm, 4.3 mm, center: [77 mm, 4 mm])
+    outline = bird + sleeve - frame_slots - tail_slot
+  }
+  half = extrude(side_plan, 10 mm)
+  // Fuller chest and rump.
+  sketch chest_plan on xz(10 mm) { outline = path([-27.5 mm, -23 mm], line([-27.5 mm, 9 mm]), spline([[-48 mm, 14 mm], [-64 mm, 12 mm], [-68 mm, 2 mm], [-56 mm, -13 mm], [-42 mm, -21 mm], [-27.5 mm, -23 mm]])) }
+  chest = extrude(chest_plan, 6 mm)
+  round_chest = fillet(edges(chest.end, chest.sides), 4 mm)
+  sketch rump_plan on xz(10 mm) { outline = path([27.5 mm, 8 mm], line([27.5 mm, -17 mm]), spline([[42 mm, -12 mm], [54 mm, -6 mm], [58 mm, 0], [50 mm, 7 mm], [27.5 mm, 8 mm]])) }
+  rump = extrude(rump_plan, 4 mm)
+  round_rump = fillet(edges(rump.end, rump.sides), 2.5 mm)
+  // Half of the tunnel that slides on the post. It is a little deeper, because its roof prints as a bridge.
+  sketch tunnel_plan on xz(6.3 mm) { tunnel = rect(12.2 mm, 63 mm, center: [0, -24.5 mm]) }
+  tunnel = cut(tunnel_plan, depth: 7 mm)
+  eye = hole(half.front, at: [-75 mm, 22 mm], d: 6.2 mm)
+  // Two short pins line up the halves.
+  pin_holes = hole(half.start, at: [[60 mm, 0, 8 mm], [-55 mm, 0, 8 mm]], d: 3.2 mm, depth: 6 mm)
+  frame print_bed = place(half.start, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [-17 mm, 0, -38 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame shoulder_back = place(origin: [0, 23 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame shoulder_front = place(origin: [0, -23 mm, 0], z: [1, 0, 0], x: [0, -1, 0])
+}

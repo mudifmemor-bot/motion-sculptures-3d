@@ -1,0 +1,13 @@
+partdown 3
+assembly "Pendulum" {
+  param rod_length = 235.0 mm in 70..260 mm "Rod length"
+  use bearing = part("bearing.part")
+  use hub = part("hub.part")
+  use rod = part("rod.part", length: rod_length)
+  use ball = part("ball.part")
+  use nut = part("nut.part")
+  joint glue_bearing = fixed(bearing.bore, hub.pivot, same_way: true)
+  joint glue_rod = fixed(hub.rod_seat, rod.upper, same_way: true)
+  joint thread_ball = fixed(rod.lower, ball.seat, same_way: true)
+  joint lock = fixed(rod.lower, nut.under, same_way: true, offset_a: place(origin: [0, 0, 9.4 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

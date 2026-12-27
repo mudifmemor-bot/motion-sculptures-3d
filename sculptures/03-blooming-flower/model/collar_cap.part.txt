@@ -1,0 +1,19 @@
+partdown 3
+part "Collar cap" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 100)
+  param dia = 68 mm in 66..70 mm "Diameter"
+  param thick = 3 mm in 3..3 mm "Thickness"
+  // Glued on top of the collar plate, to trap the pins.
+  sketch plate_plan on xy {
+    disc = circle(d: dia)
+    square = rect(21 mm, 21 mm)
+    link_slot = rect(4.8 mm, 20 mm, center: [-5.5 mm, -31.2 mm])
+    outline = disc - square - spin(link_slot, count: 10)
+  }
+  plate = extrude(plate_plan, thick)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

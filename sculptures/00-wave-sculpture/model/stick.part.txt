@@ -1,0 +1,22 @@
+partdown 3
+part "Stick with foot" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 40)
+
+  param length = 145 mm in 130..160 mm "Foot to ring"
+  param cam_r = 34 mm in 30..35 mm "Cam radius"
+  // Stick and foot in one piece, printed lying on its side so that the layers run along the stick.
+  sketch profile on yz(-3 mm) {
+    foot = rect(52 mm, 8 mm, center: [0, 4 mm], corner: 2.5 mm)
+    stick = rect(6 mm, length + 2 mm, center: [0, length / 2 + 1 mm])
+    web = polygon([[-9 mm, 7 mm], [9 mm, 7 mm], [3 mm, 14 mm], [-3 mm, 14 mm]])
+    outline = foot + stick + web
+  }
+  lifter = extrude(profile, 6 mm)
+  // Takes off the corners, and the first layer's bulge.
+  soft = chamfer(edges(lifter.start, lifter.sides) + edges(lifter.end, lifter.sides), 0.4 mm)
+  frame print_bed = place(lifter.left, at: [0, 0])
+  frame upper = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame yoke = place(origin: [0, 0, -cam_r], z: [1, 0, 0], x: [0, 1, 0])
+}

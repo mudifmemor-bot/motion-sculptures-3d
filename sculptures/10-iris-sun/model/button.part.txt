@@ -1,0 +1,14 @@
+partdown 3
+part "Pin cap" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 40)
+  // Glued on the end of the pin, so the rod can't slip off.
+  sketch plan on xz { disc = circle(d: 15 mm) }
+  disc = extrude(plan, 4.5 mm)
+  sketch socket_plan on disc.front { socket = circle(d: 8.2 mm) }
+  socket = cut(socket_plan, depth: 2 mm)
+  soft = fillet(edges(disc.back, disc.sides), 1.5 mm)
+  frame front = place(origin: [0, -4.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(disc.front, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Post" {
+  material "PLA"
+  color "#e0a85c"
+  made by print(walls: 5, infill: 40)
+  param side = 11.6 mm in 11.4..11.8 mm "Side"
+  param length = 122 mm "Length"
+  // The body and the collar both slide on this square stick.
+  sketch post_plan on xy { outline = rect(side, side, corner: 0.6 mm) }
+  post = extrude(post_plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(post.front, at: [0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Moon arm" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 60)
+  param radius = 24 mm in 22..25 mm "Orbit radius"
+  param thick = 6 mm in 5..6.5 mm "Thickness"
+  // Small arm that carries the moon.
+  sketch plan on xy { outline = slot(from: [0, 0], to: [radius, 0], width: 14 mm, end_width: 8 mm) }
+  arm = extrude(plan, thick)
+  // The collar below, in one piece with the arm.
+  sketch collar_plan on arm.bottom { collar = circle(d: 14 mm) }
+  collar = extrude(collar_plan, 8 mm)
+  tube_hole = hole(arm.top, at: [0, 0], d: 6.2 mm)
+  stalk_hole = hole(arm.top, at: [radius, 0], d: 3.2 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stalk = place(origin: [radius, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(arm.top, at: [0, 0])
+}

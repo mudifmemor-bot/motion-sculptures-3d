@@ -1,0 +1,25 @@
+partdown 3
+part "Round base" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 15)
+  param dia = 166 mm in 164..168 mm "Diameter"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  param groove = 5 mm in 3..8 mm "Groove depth"
+  let panel_x = 67.5 mm
+  // The heavy round foot that keeps the flower steady.
+  sketch disc_plan on xy { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  // Two shallow grooves locate the side panels while the glue sets.
+  sketch groove_plan on disc.top {
+    right = rect(9.4 mm, 72.5 mm, center: [panel_x, 0])
+    left = rect(9.4 mm, 72.5 mm, center: [-panel_x, 0])
+  }
+  grooves = cut(groove_plan, depth: groove)
+  // Takes the sharp arris off the rim.
+  rim = fillet(edges(disc.top, disc.sides), 1.5 mm)
+  frame seat_right = place(origin: [panel_x, 0, thick - groove], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_left = place(origin: [-panel_x, 0, thick - groove], z: [0, 0, 1], x: [-1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

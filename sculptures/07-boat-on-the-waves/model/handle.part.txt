@@ -1,0 +1,13 @@
+partdown 3
+part "Handle" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "10 mm beech dowel or aluminium rod, cut to {length:mm} mm"
+  param length = 40 mm in 34..46 mm "Length"
+  sketch rod_plan on xz { rod = circle(d: 10 mm) }
+  rod = extrude(rod_plan, length)
+  // Softens the end for the fingers.
+  tip = fillet(edges(rod.front, rod.sides), 3 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

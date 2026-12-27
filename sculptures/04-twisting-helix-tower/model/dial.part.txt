@@ -1,0 +1,31 @@
+partdown 3
+part "Dial" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 15)
+  param dia = 170 mm in 160..176 mm "Diameter"
+  param thick = 18 mm in 18..18 mm "Thickness"
+  // The knob that you turn. The scallops give fingers a grip.
+  sketch dial_plan on xy {
+    disc = circle(d: dia)
+    scallop = circle(d: 18 mm, center: [dia / 2 + 4 mm, 0])
+    outline = disc - spin(scallop, count: 20)
+  }
+  dial = extrude(dial_plan, thick)
+  // The raised hub, in one piece with the dial. Its pin picks up the first bar.
+  sketch hub_plan on dial.top { hub = circle(d: 64 mm) }
+  hub = extrude(hub_plan, 9 mm)
+  // Turns freely on the sleeve of the glide ring.
+  bore = hole(hub.end, at: [0, 0], d: 15.5 mm)
+  // Bevels the hole on the bed side, so that a spread first layer can't grip.
+  bore_edge = chamfer(edges(dial.bottom, bore.wall), 0.4 mm)
+  // The steel drive pin is pressed in here. It sits 6 degrees back from the middle, to match one end of the slot above.
+  pin_hole = hole(hub.end, at: [-24 mm * cos(6 deg), 24 mm * sin(6 deg)], d: 4.1 mm, depth: 5 mm)
+  hub_rim = fillet(edges(hub.end, hub.sides), 1.5 mm)
+  soft = fillet(edges(dial.top.near([80 mm, 0, 18 mm]), dial.sides), 1.5 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [-24 mm * cos(6 deg), 24 mm * sin(6 deg), thick + 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(dial.bottom, at: [0, 0])
+}

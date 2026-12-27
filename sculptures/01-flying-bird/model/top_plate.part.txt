@@ -1,0 +1,31 @@
+partdown 3
+part "Top plate with lugs" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 25)
+
+  // The plate and the two lugs that hold the wing links still, in one piece.
+  sketch plate_plan on xy { outline = rect(92 mm, 112 mm, corner: 14 mm) }
+  plate = extrude(plate_plan, 9 mm)
+  soft = fillet(edges(plate.top, plate.sides), 2 mm)
+  // The post passes through, and each rod swings in its own slot.
+  sketch opening_plan on plate.top {
+    post_hole = rect(11.9 mm, 11.9 mm)
+    rod_left = rect(8 mm, 28 mm, center: [-17 mm, 0], corner: 2 mm)
+    rod_right = rect(8 mm, 26 mm, center: [16 mm, 0], corner: 2 mm)
+  }
+  openings = cut(opening_plan)
+  sketch lug_plan on yz(-20 mm) {
+    lug = path([-9 mm, 8 mm], line([9 mm, 8 mm]), line([6 mm, 19 mm]), arc([-6 mm, 19 mm], center: [0, 19 mm], way: ccw))
+    lugs = move(lug, by: [-42 mm, 0]) + move(lug, by: [42 mm, 0])
+  }
+  lugs = extrude(lug_plan, 6 mm)
+  sketch pin_plan on yz(-20 mm) { pins = repeat(circle(d: 3.1 mm), at: [[-42 mm, 19 mm], [42 mm, 19 mm]]) }
+  pin_holes = cut(pin_plan)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_front = place(origin: [-17 mm, -42 mm, 19 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_back = place(origin: [-17 mm, 42 mm, 19 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame link_front = place(origin: [-11.5 mm, -42 mm, 19 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame link_back = place(origin: [-11.5 mm, 42 mm, 19 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

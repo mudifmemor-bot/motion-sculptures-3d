@@ -1,0 +1,15 @@
+partdown 3
+part "Base key" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  // Ties the two base halves together, hidden underneath.
+  sketch plan on xy {
+    tie = polygon([[-14 mm, -9 mm], [0, -5 mm], [14 mm, -9 mm], [14 mm, 9 mm], [0, 5 mm], [-14 mm, 9 mm]])
+    outline = offset(tie, -0.2 mm)
+  }
+  key = extrude(plan, 9.4 mm)
+  lead = chamfer(edges(key.bottom, key.sides) + edges(key.top, key.sides), 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(key.bottom, at: [0, 0])
+}

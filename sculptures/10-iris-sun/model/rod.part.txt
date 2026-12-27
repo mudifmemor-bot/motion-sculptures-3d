@@ -1,0 +1,21 @@
+partdown 3
+part "Connecting rod" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param length = 137.00 mm in 136.9..137.1 mm "Between the holes"
+  param thick = 6 mm in 6..6.2 mm "Thickness"
+  // Carries the push from the crank disc to the slotted ring.
+  sketch plan on xz {
+    eye_a = circle(d: 20 mm)
+    eye_b = circle(d: 20 mm, center: [length, 0])
+    beam = rect(length, 12 mm, center: [length / 2, 0])
+    outline = eye_a + eye_b + beam
+  }
+  body = extrude(plan, thick)
+  bores = hole(body.front, at: [[0, 0], [length, 0]], d: 8.5 mm)
+  soft = chamfer(edges(body.front, body.sides) + edges(body.back, body.sides), 1 mm)
+  frame crank_end = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame ring_end = place(origin: [length, 2.4 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, 0])
+}

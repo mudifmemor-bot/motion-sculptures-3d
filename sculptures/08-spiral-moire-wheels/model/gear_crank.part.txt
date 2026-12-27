@@ -1,0 +1,19 @@
+partdown 3
+part "Crank gear, 18 teeth" {
+  material "PLA"
+  color "#8a5a38"
+  made by print(walls: 4, infill: 25)
+  param mod = 4 mm in 3.9..4.1 mm "Tooth size (module)"
+  param backlash = 0.4 mm in 0.2..0.6 mm "Play between teeth"
+  param bore_d = 10.2 mm in 10..10.4 mm "Bore, glued to the shaft"
+  // Big teeth, printed flat, front side down.
+  sketch gear_plan on xz { outline = gear(18, module: mod, backlash: backlash) }
+  gear = extrude(gear_plan, 9 mm, down: true)
+  // A long hub grips the shaft and reaches back to the bridge.
+  sketch hub_plan on xz(-9 mm) { ring = circle(d: 24 mm) }
+  long_hub = extrude(hub_plan, 17 mm, down: true)
+  bore = hole(gear.front, at: [0, 0], d: bore_d)
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(gear.front, at: [0, 0])
+}

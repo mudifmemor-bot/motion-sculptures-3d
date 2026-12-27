@@ -1,0 +1,21 @@
+partdown 3
+part "Crank web" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 40)
+  param throw = 42 mm in 42..42.2 mm "Shaft to crank pin"
+  param thick = 9 mm in 8..9.5 mm "Thickness"
+  param spin_phase = 0 deg in -720..720 deg "Starting turn of the rolling disc"
+  // Joins the main shaft to the crank pin, with a tail for the weight.
+  sketch plan on xy { outline = round(slot(from: [0, 0], to: [throw, 0], width: 26 mm) + slot(from: [0, 0], to: [-38 mm, 0], width: 26 mm) + circle(d: 44 mm, center: [-38 mm, 0]), 6 mm) }
+  web = extrude(plan, thick)
+  // Shaft and pin are glued in.
+  bores = hole(web.top, at: [[0, 0], [throw, 0]], d: 10.2 mm)
+  color web.sides "#cfae84"
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_seat = place(origin: [throw, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame disc_axis = place(origin: [throw, 0, thick + 1 mm], z: [0, 0, 1], x: [cos(spin_phase), sin(spin_phase), 0])
+  frame weight_seat = place(origin: [-38 mm, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(web.bottom, at: [0, 0])
+}

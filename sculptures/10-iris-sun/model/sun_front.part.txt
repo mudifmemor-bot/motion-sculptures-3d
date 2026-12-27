@@ -1,0 +1,50 @@
+partdown 3
+part "Front of the sun" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 4, infill: 25)
+  param outer = 112 mm in 112..114 mm "Outer radius"
+  param opening = 42 mm in 41.8..42.5 mm "Radius of the opening"
+  param thick = 6 mm in 6..6.2 mm "Thickness"
+  // The front of the sun. All twelve blades pivot on it.
+  sketch plan on xz {
+    rim = circle(r: outer)
+    mouth = circle(r: opening)
+    ring_shape = rim - mouth
+  }
+  plate = extrude(plan, thick)
+  // Walls behind the face keep the twelve rays on their lines.
+  sketch lane_plan on xz {
+    guide_rim = circle(r: outer)
+    guide_bore = circle(r: opening)
+    lane = turn(rect(90 mm, 15.6 mm, center: [82 mm, 0]), 24 deg)
+    lanes = spin(lane, count: 12)
+    star = guide_rim - guide_bore - lanes
+  }
+  walls = extrude(lane_plan, 6 mm, down: true)
+  // The drive pins swing in these windows.
+  sketch window_plan on xz {
+    wa_line = stroke([55.40 mm, 47.08 mm], arc([61.25 mm, 59.08 mm], through: [59.36 mm, 52.58 mm]), width: 7 mm)
+    wa_a = circle(d: 7 mm, center: [55.40 mm, 47.08 mm])
+    wa_b = circle(d: 7 mm, center: [61.25 mm, 59.08 mm])
+    wa = wa_line + wa_a + wa_b
+    wb_line = stroke([35.87 mm, 76.53 mm], arc([38.08 mm, 89.03 mm], through: [37.99 mm, 82.60 mm]), width: 7 mm)
+    wb_a = circle(d: 7 mm, center: [35.87 mm, 76.53 mm])
+    wb_b = circle(d: 7 mm, center: [38.08 mm, 89.03 mm])
+    wb = wb_line + wb_a + wb_b
+    windows = spin(wa, count: 6) + spin(wb, count: 6)
+  }
+  windows = cut(window_plan)
+  // Brass rivets are glued in here as pivots.
+  back_pivots = hole(plate.front, at: ring(center: [0, 0], d: 148 mm, count: 6, start: 56.0000 deg), d: 4.15 mm)
+  front_pivots = hole(plate.front, at: ring(center: [0, 0], d: 176 mm, count: 6, start: 78.0000 deg), d: 4.15 mm)
+  // Sunk brass screws hold the sandwich together.
+  holes = hole(plate.front, at: ring(center: [0, 0], d: 214.5 mm, count: 6, start: 39 deg), d: 3.4 mm, countersink_d: 6 mm)
+  color plate.sides "#cfae84"
+  frame ray_lines = spin(place(origin: [0, 3 mm, 0], z: [0.913545, 0, 0.406737], x: [0, -1, 0]), count: 12, about: y)
+  frame rear = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame back_seats = spin(place(origin: [41.38 mm, -thick, 61.35 mm], z: [0, -1, 0], x: [1, 0, 0]), count: 6, about: y)
+  frame front_seats = spin(place(origin: [18.30 mm, -thick, 86.08 mm], z: [0, -1, 0], x: [1, 0, 0]), count: 6, about: y)
+  frame screw_seats = spin(place(origin: [83.35 mm, -thick, 67.49 mm], z: [0, -1, 0], x: [1, 0, 0]), count: 6, about: y)
+  frame print_bed = place(plate.front, at: [0, 0])
+}

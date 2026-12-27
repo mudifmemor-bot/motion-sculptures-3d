@@ -1,0 +1,45 @@
+partdown 3
+part "Plate, top right" {
+  material "PLA"
+  color "#f0e4ca"
+  made by print(walls: 3, infill: 15)
+  param dia = 274 mm in 270..300 mm "Diameter of the disc"
+  param thick = 9 mm in 8..10 mm "Thickness"
+  param play = 0.2 mm in 0.1..0.3 mm "Gap in the glued joints"
+  let axis_at = [0 mm, 172 mm]
+  let crank_at = [152 mm, 71 mm]
+  // A pale, plain ground makes the crossing spokes stand out, and hides the gears.
+  sketch plate_plan on xz {
+    disc = circle(d: dia, center: axis_at)
+    lobe = circle(d: 92 mm, center: crank_at)
+    arm = slot(from: axis_at, to: crank_at, width: 60 mm)
+    foot = polygon([[-84 mm, -20 mm], [160 mm, -20 mm], [166 mm, 60 mm], [60 mm, 90 mm], [-60 mm, 90 mm]])
+    joined = round(disc + arm + lobe + foot, 3.5 mm)
+    below = rect(400 mm, 40 mm, center: [0, -20 mm])
+    outline = joined - below
+  }
+  plate = extrude(plate_plan, thick, down: true)
+  // Raised rings make the bearings longer and keep the gears off the plate.
+  sketch boss_plan on xz(-thick) {
+    ring_0 = circle(d: 24 mm, center: [85.653 mm, 164.287 mm])
+  }
+  bosses = extrude(boss_plan, 3 mm, down: true)
+  // Not quite through, so nothing shows in front.
+  frame idler_hole_mouth = place(origin: [85.653 mm, 12 mm, 164.287 mm], z: [0, 1, 0], x: [1, 0, 0])
+  idler_hole = hole(idler_hole_mouth, at: [0, 0], d: 10.6 mm, depth: 8.5 mm)
+  // The plate is printed in four pieces, which lock together like a jigsaw and are glued.
+  sketch seam_plan on xz {
+    down_0 = polygon([[68 mm, 123 mm], [65 mm, 112 mm], [79 mm, 112 mm], [76 mm, 123 mm]], corner: 1 mm)
+    down_1 = polygon([[101 mm, 123 mm], [98 mm, 112 mm], [112 mm, 112 mm], [109 mm, 123 mm]], corner: 1 mm)
+    side_0 = polygon([[44 mm, 146 mm], [55 mm, 143 mm], [55 mm, 157 mm], [44 mm, 154 mm]], corner: 1 mm)
+    side_1 = polygon([[44 mm, 201 mm], [55 mm, 198 mm], [55 mm, 212 mm], [44 mm, 209 mm]], corner: 1 mm)
+    side_2 = polygon([[44 mm, 256 mm], [55 mm, 253 mm], [55 mm, 267 mm], [44 mm, 264 mm]], corner: 1 mm)
+    below = rect(500 mm, 172 mm, center: [0.0 mm, 36.0 mm])
+    beside = rect(295 mm, 450 mm, center: [-102.5 mm, 175.0 mm])
+    gone = below + beside + offset(side_0 + side_1 + side_2, play) - (down_0 + down_1)
+  }
+  seam = cut(seam_plan)
+  frame foot_seat = place(origin: [0, thick / 2, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(plate.front.near([80 mm, 0, 200 mm]), at: [0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Link pin" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "Beech dowel, 8 mm, cut to {length:mm} mm"
+  param length = 17 mm in 16..35 mm "Length"
+  // The connecting rod turns on it.
+  sketch plan on xz { rod = circle(d: 8 mm) }
+  rod = extrude(plan, length)
+  frame rear = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

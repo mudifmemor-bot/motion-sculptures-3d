@@ -1,0 +1,16 @@
+partdown 3
+assembly "Bell crank with pins" {
+  use bell = part("bell_crank.part")
+  use spacer_front = part("spacer.part")
+  use spacer_rear = part("spacer.part", length: 12.4 mm)
+  joint glue_spacer_front = fixed(bell.shoulder, spacer_front.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -12.4 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_spacer_rear = fixed(bell.shoulder, spacer_rear.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use drive_pin = part("pin.part", length: 10.5 mm)
+  joint glue_drive_pin = fixed(bell.drive_pin, drive_pin.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use drive_button = part("button.part")
+  joint glue_drive_button = fixed(bell.drive_pin, drive_button.inner, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 6.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use horn_pin = part("pin.part", length: 10.5 mm)
+  joint glue_horn_pin = fixed(bell.horn_pin, horn_pin.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -8.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use horn_button = part("button.part")
+  joint glue_horn_button = fixed(bell.horn_pin, horn_button.inner, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -8.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

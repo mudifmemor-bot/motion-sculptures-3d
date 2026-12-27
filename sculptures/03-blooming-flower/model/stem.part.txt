@@ -1,0 +1,27 @@
+partdown 3
+part "Hollow stem" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 4, infill: 20)
+  param length = 121.5 mm in 121..122 mm "Length"
+  param width = 20 mm in 20..20 mm "Width of the whole stem"
+  param channel = 8.8 mm in 8.6..9 mm "Channel for the push rod"
+  // One square tube, printed standing up, that the rod slides in.
+  sketch section on xy {
+    square = rect(width, width, corner: 1.5 mm)
+    groove = rect(channel, channel)
+    outline = square - groove
+  }
+  bar = extrude(section, length)
+  // The cross pin slides up and down in this slot.
+  sketch slot_plan on yz { slot = slot(from: [0, 39.2 mm], to: [0, 69.2 mm], width: 4.6 mm) }
+  pin_slot = cut(slot_plan)
+  // The tabs of the two leaves are glued in here.
+  sketch leaf_plan on yz { tab = rect(3.3 mm, 8.4 mm, center: [0, 21.6 mm]) }
+  leaf_slot = cut(leaf_plan)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame leaf_left = place(origin: [-width / 2, 0, 21.6 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame leaf = place(origin: [width / 2, 0, 21.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(bar.bottom, at: [0, 0])
+}

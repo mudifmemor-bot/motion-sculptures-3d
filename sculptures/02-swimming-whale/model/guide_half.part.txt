@@ -1,0 +1,26 @@
+partdown 3
+part "Guide plate half" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 20)
+
+  param length = 141 mm in 130..142 mm "Length of one half"
+  param depth = 80 mm in 70..84 mm "Depth"
+  param thick = 9 mm in 6..10 mm "Thickness"
+  param key_deep = 5 mm in 3..6 mm "Key pocket depth"
+  param hole_d = 6.5 mm in 6.3..6.9 mm "Rod holes"
+  let holes = row(from: [6.25 mm, 0], to: [118.75 mm, 0], count: 10)
+  // Ten holes, 12.5 mm apart. Two of the same half make one plate.
+  sketch plate_plan on xy { outline = rect(length, depth, center: [length / 2, 0]) }
+  plate = extrude(plate_plan, thick)
+  rod_holes = hole(plate.top, at: holes, d: hole_d)
+  // Relief on the bed side, so that the first layer's bulge can't grip the rods.
+  sketch relief_plan on xy(0.6 mm) { wide = repeat(circle(d: hole_d + 0.8 mm), at: holes) }
+  relief = cut(relief_plan, depth: 2 mm)
+  sketch key_plan on xy(key_deep) { pockets = repeat(turn(offset(polygon([[-7 mm, -12 mm], [7 mm, -12 mm], [3.5 mm, 0], [7 mm, 12 mm], [-7 mm, 12 mm], [-3.5 mm, 0]]), 0.15 mm), 90 deg), at: [[0, -25 mm], [0, 25 mm]]) }
+  key_pockets = cut(key_plan, depth: key_deep + 1 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame key_a = place(origin: [0, 25 mm, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame key_b = place(origin: [0, -25 mm, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

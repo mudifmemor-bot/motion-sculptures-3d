@@ -1,0 +1,19 @@
+partdown 3
+part "Slice 5" {
+  material "PLA"
+  color "#efdfbb"
+  made by print(walls: 2, infill: 12)
+  // One slice of the body. It prints standing on its larger end.
+  sketch section_1 on yz(-11.75 mm) { outline = spline([[30.44 mm, 0.51 mm], [26.86 mm, 17.17 mm], [16.66 mm, 27.38 mm], [0.00 mm, 30.96 mm], [-16.66 mm, 27.38 mm], [-26.86 mm, 17.17 mm], [-30.44 mm, 0.51 mm], [-26.86 mm, -16.15 mm], [-16.66 mm, -26.35 mm], [-0.00 mm, -29.93 mm], [16.66 mm, -26.35 mm], [26.86 mm, -16.15 mm]]) }
+  sketch section_2 on yz(0 mm) { outline = spline([[29.18 mm, 0.79 mm], [25.75 mm, 16.74 mm], [15.97 mm, 26.51 mm], [0.00 mm, 29.94 mm], [-15.97 mm, 26.51 mm], [-25.75 mm, 16.74 mm], [-29.18 mm, 0.79 mm], [-25.75 mm, -15.15 mm], [-15.97 mm, -24.92 mm], [-0.00 mm, -28.35 mm], [15.97 mm, -24.92 mm], [25.75 mm, -15.15 mm]]) }
+  sketch section_3 on yz(11.75 mm) { outline = spline([[27.60 mm, 1.22 mm], [24.36 mm, 16.20 mm], [15.11 mm, 25.37 mm], [0.00 mm, 28.59 mm], [-15.11 mm, 25.37 mm], [-24.36 mm, 16.20 mm], [-27.60 mm, 1.22 mm], [-24.36 mm, -13.76 mm], [-15.11 mm, -22.93 mm], [-0.00 mm, -26.15 mm], [15.11 mm, -22.93 mm], [24.36 mm, -13.76 mm]]) }
+  slice = loft([section_1, section_2, section_3])
+  // Blind holes for the two dowels that carry it.
+  sketch dowel_plan on xy(-19.50 mm) { holes = repeat(circle(d: 6.2 mm), at: [[-6.25 mm, 0], [6.25 mm, 0]]) }
+  dowel_holes = cut(dowel_plan, depth: 40 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_front = place(origin: [-6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_rear = place(origin: [6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, -108 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slice.start, at: [0, 0])
+}

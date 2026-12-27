@@ -1,0 +1,13 @@
+partdown 3
+part "Front fin" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 30)
+  // The narrow root goes in the slot. The blade sweeps back outside the next slice.
+  sketch fin_plan on xy(-2.35 mm) {
+    outline = path([-8.5 mm, 5 mm], line([-8.5 mm, -14 mm]), spline([[-4 mm, -26 mm], [6 mm, -40 mm], [24 mm, -52 mm]]), arc([27 mm, -48 mm], through: [27.5 mm, -51.5 mm]), spline([[21 mm, -36 mm], [12.5 mm, -24 mm], [8.5 mm, -14 mm]]), line([8.5 mm, 5 mm]))
+  }
+  fin = extrude(fin_plan, 4.7 mm)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(fin.bottom, at: [0, 0])
+}

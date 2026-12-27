@@ -1,0 +1,28 @@
+partdown 3
+part "Hull" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 15)
+  param width = 30 mm in 26..32 mm "Width"
+  param height = 22 mm in 20..26 mm "Height"
+  // First saw cut: the side view.
+  sketch side_view on xz {
+    outline = path([-34 mm, 0], line([26 mm, 0]), spline([[42 mm, 7 mm], [56 mm, height]]), line([-50 mm, height]), spline([[-46 mm, 9 mm], [-34 mm, 0]]))
+  }
+  hull = extrude(side_view, width, both: true)
+  // Second saw cut: the plan view, with a pointed bow.
+  sketch deck_view on xy {
+    outline = path([60 mm, 0], spline([[36 mm, width * 0.38], [4 mm, width / 2], [-24 mm, width * 0.46], [-52 mm, width * 0.34]]), line([-52 mm, -width * 0.34]), spline([[-24 mm, -width * 0.46], [4 mm, -width / 2], [36 mm, -width * 0.38], [60 mm, 0]]))
+  }
+  plan_cut = cut(deck_view, outside: true)
+  // The mast is glued in here.
+  mast_hole = hole(hull.top, at: [8 mm, 0], d: 8.4 mm, depth: 12 mm)
+  // Sits on the tongue of the carrier.
+  sketch slot_plan on hull.bottom { opening = rect(20.4 mm, 6.4 mm) }
+  tongue_slot = cut(slot_plan, depth: 8.5 mm)
+  frame keel = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame step = place(origin: [8 mm, 0, height - 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cabin_seat = place(origin: [-26 mm, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(hull.top, at: [0, 0])
+}

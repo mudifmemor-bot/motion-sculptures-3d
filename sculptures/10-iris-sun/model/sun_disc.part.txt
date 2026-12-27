@@ -1,0 +1,18 @@
+partdown 3
+part "Golden sun" {
+  material "PLA"
+  color "#e3a92f"
+  made by print(walls: 3, infill: 20)
+  param radius = 41 mm in 40..41.5 mm "Radius"
+  param thick = 4 mm in 3..4 mm "Thickness"
+  // The gilded face that shows when the blades open.
+  sketch plan on xz { disc = circle(r: radius) }
+  disc = extrude(plan, thick)
+  // Fine lines catch the light.
+  sketch line_plan on xz(thick) { lines = spin(slot(from: [16 mm, 0], to: [35 mm, 0], width: 1.6 mm), count: 24) }
+  lines = cut(line_plan, depth: 1 mm)
+  edge = fillet(edges(disc.front, disc.sides), 1.2 mm)
+  color lines "#b87f1c"
+  frame rear = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(disc.back, at: [0, 0])
+}

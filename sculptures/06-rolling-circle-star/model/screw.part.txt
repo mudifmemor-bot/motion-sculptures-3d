@@ -1,0 +1,13 @@
+partdown 3
+part "Countersunk screw" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Brass wood screw, countersunk, 4 × 40 mm"
+  // Head and plain shank.
+  sketch half on xz { outline = polygon([[0, 0], [4 mm, 0], [2 mm, -2 mm], [2 mm, -37 mm], [0, -40 mm]]) }
+  shank = revolve(half, axis: y)
+  sketch drive_plan on xy { cross = rect(4.4 mm, 0.9 mm) + rect(0.9 mm, 4.4 mm) }
+  drive = cut(drive_plan, depth: 1.4 mm)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

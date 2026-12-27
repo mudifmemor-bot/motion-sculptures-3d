@@ -1,0 +1,13 @@
+partdown 3
+part "Shaft" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "Beech dowel, {d:mm} mm, cut to {length:mm} mm"
+  param d = 10 mm in 9.8..10.2 mm "Diameter"
+  param length = 100 mm in 40..110 mm "Length"
+  // Beech dowel.
+  sketch plan on xy { outline = circle(d: d) }
+  rod = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

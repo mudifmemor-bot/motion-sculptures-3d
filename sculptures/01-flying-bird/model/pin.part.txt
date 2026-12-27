@@ -1,0 +1,13 @@
+partdown 3
+part "Pivot pin" {
+  material "Brass rod" (density: 8500 kg/m3)
+  color "#c9a24a"
+  bought
+  designation "Brass rod {dia:mm} x {length:mm}"
+  param length = 12.5 mm "Length"
+  param dia = 3 mm in 2..5 mm "Diameter"
+  // Glued in one part. The other part turns on it.
+  sketch pin_plan on yz { disc = circle(d: dia) }
+  pin = extrude(pin_plan, length)
+  frame start = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

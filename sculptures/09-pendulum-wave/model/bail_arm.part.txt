@@ -1,0 +1,41 @@
+partdown 3
+part "Release arm" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 4, infill: 40)
+  param lever: count = 1 in 0..1 "Has the thumb lever"
+  param reach = 60 mm in 60..60 mm "Axle to the bars"
+  param thick = 6 mm in 6..6.5 mm "Thickness"
+  let wx = reach * sin(75 deg)
+  let wz = -reach * cos(75 deg)
+  let from_a = 9.3 deg
+  let to_a = 62.4 deg
+  let mid_a = (from_a + to_a) / 2
+  // One leg carries the push bar, the other the weight that throws it clear.
+  sketch plan on yz(-thick / 2) {
+    eye = circle(d: 24 mm)
+    bar_leg = slot(from: [0, 0], to: [0, -reach], width: 18 mm)
+    weight_leg = slot(from: [0, 0], to: [wx, wz], width: 18 mm)
+    fan = path([0, 0], line([0, -52 mm]), arc([52 mm * sin(75 deg), -52 mm * cos(75 deg)], center: [0, 0], way: ccw))
+    thumb = slot(from: [0, 0], to: [-[8 mm, 80 mm][lever] * sin(85 deg), -[8 mm, 80 mm][lever] * cos(85 deg)], width: 12 mm)
+    outline = eye + bar_leg + weight_leg + fan + thumb
+  }
+  arm = extrude(plan, thick)
+  // The arm swings on its own bearing.
+  seat = hole(arm.right, at: [0, 0], d: 9.15 mm)
+  // Both bars are glued in.
+  bar_holes = hole(arm.right, at: [[0, -reach], [wx, wz]], d: 8.25 mm)
+  // The stop rides in this slot and limits the swing at both ends.
+  sketch stop_plan on arm.right {
+    track = stroke([38 mm * sin(from_a), -38 mm * cos(from_a)], arc([38 mm * sin(to_a), -38 mm * cos(to_a)], through: [38 mm * sin(mid_a), -38 mm * cos(mid_a)]), width: 9.8 mm)
+    end_a = circle(d: 9.8 mm, center: [38 mm * sin(from_a), -38 mm * cos(from_a)])
+    end_b = circle(d: 9.8 mm, center: [38 mm * sin(to_a), -38 mm * cos(to_a)])
+    slot_shape = track + end_a + end_b
+  }
+  stop_slot = cut(stop_plan)
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame bar = place(origin: [0, 0, -reach], z: [1, 0, 0], x: [0, 1, 0])
+  frame weight = place(origin: [0, wx, wz], z: [1, 0, 0], x: [0, 1, 0])
+  frame tip = place(origin: [0, -80 mm * sin(85 deg), -80 mm * cos(85 deg)], z: [0, -sin(5 deg), cos(5 deg)], x: [1, 0, 0])
+  frame print_bed = place(arm.left, at: [0, 0])
+}

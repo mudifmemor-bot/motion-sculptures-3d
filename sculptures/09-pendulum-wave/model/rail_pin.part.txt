@@ -1,0 +1,12 @@
+partdown 3
+part "Rail dowel" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "Beech dowel, 6 mm, cut to {length:mm} mm"
+  param length = 34 mm in 30..35 mm "Length"
+  // Goes through the side frame into the rail, flush outside.
+  sketch section on xy { rod = circle(d: 6 mm) }
+  rod = extrude(section, length, down: true)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

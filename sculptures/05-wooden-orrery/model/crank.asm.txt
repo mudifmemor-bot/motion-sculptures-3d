@@ -1,0 +1,17 @@
+partdown 3
+assembly "Crank" {
+  // Local z runs outward along the crankshaft. Its zero is the middle of the sculpture.
+  use shaft = part("dowel.part", length: 48 mm)
+  frame at_shaft = place(origin: [0, 0, 112 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_shaft = fixed(at_shaft, shaft.foot, same_way: true)
+  use peg_wheel = part("peg_wheel.part", pegs: 8)
+  frame at_peg_wheel = place(origin: [0, 0, 118 mm], z: [0, 0, -1], x: [1, 0, 0])
+  joint fix_peg_wheel = fixed(at_peg_wheel, peg_wheel.hub, same_way: true)
+  use arm = part("crank_arm.part")
+  frame at_arm = place(origin: [0, 0, 148 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_arm = fixed(at_arm, arm.hub, same_way: true)
+  use handle = part("handle.part")
+  frame at_handle = place(origin: [arm.length, 0, 148 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_handle = fixed(at_handle, handle.foot, same_way: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Glide ring with sleeve" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param dia = 70 mm in 60..80 mm "Diameter"
+  param thick = 3 mm in 3..3 mm "Thickness"
+  // Glued to the base and waxed, so that the dial turns easily.
+  sketch ring_plan on xy {
+    disc = circle(d: dia)
+    bore = circle(d: 12.4 mm)
+    outline = disc - bore
+  }
+  ring = extrude(ring_plan, thick)
+  // The dial turns on this sleeve. The stack of spacers stands on it.
+  sketch sleeve_plan on ring.top { sleeve = circle(d: 15 mm) - circle(d: 12.4 mm) }
+  sleeve = extrude(sleeve_plan, 27.3 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

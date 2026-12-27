@@ -1,0 +1,17 @@
+partdown 3
+part "Pivot screw" {
+  material "304 stainless"
+  color "#c4c6c8"
+  bought
+  designation "M3 x 10 mm button-head screw"
+  param length = 10 mm in 10..10 mm "Length"
+  // The link turns on this. It is screwed into the rib.
+  sketch head_plan on xy { head = circle(d: 5.7 mm) }
+  head = extrude(head_plan, 1.65 mm)
+  dome = fillet(edges(head.top, head.sides), 1 mm)
+  sketch socket_plan on head.top { socket = ngon(6, across: 2 mm) }
+  socket = cut(socket_plan, depth: 1 mm)
+  sketch shank_plan on head.bottom { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Stop dowel" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "Beech dowel, 6 mm, cut to 20 mm"
+  // Glued into the side frame.
+  sketch section on xy(-9 mm) { rod = circle(d: 6 mm) }
+  rod = extrude(section, 20 mm)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

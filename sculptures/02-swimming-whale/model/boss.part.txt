@@ -1,0 +1,14 @@
+partdown 3
+part "Bearing boss" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 30)
+
+  // Lengthens the bearing beside the crank.
+  sketch boss_plan on yz { disc = circle(d: 30 mm) }
+  boss = extrude(boss_plan, 8 mm)
+  bore = hole(boss.end, at: [0, 0], d: 10.6 mm)
+  soft = fillet(edges(boss.end, boss.sides), 2 mm)
+  frame print_bed = place(boss.start, at: [0, 0])
+  frame back = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

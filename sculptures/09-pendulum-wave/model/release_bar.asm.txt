@@ -1,0 +1,16 @@
+partdown 3
+assembly "Release bar" {
+  use bearing_right = part("bearing.part")
+  use bearing_left = part("bearing.part")
+  use arm_right = part("bail_arm.part", lever: 1)
+  use arm_left = part("bail_arm.part", lever: 0)
+  use push_bar = part("push_bar.part")
+  use weight_bar = part("weight_bar.part")
+  use thumb_pad = part("thumb_pad.part")
+  joint glue_bearing_right = fixed(bearing_right.bore, arm_right.pivot, same_way: true)
+  joint glue_bar_right = fixed(arm_right.bar, push_bar.right_arm, same_way: true)
+  joint glue_bar_left = fixed(push_bar.left_arm, arm_left.bar, same_way: true)
+  joint glue_bearing_left = fixed(arm_left.pivot, bearing_left.bore, same_way: true)
+  joint glue_weight = fixed(arm_right.weight, weight_bar.middle, same_way: true, offset_a: place(origin: [0, 0, -146 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_pad = fixed(arm_right.tip, thumb_pad.seat, same_way: true)
+}

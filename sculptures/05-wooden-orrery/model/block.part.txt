@@ -1,0 +1,22 @@
+partdown 3
+part "Crank bearing" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 25)
+  param width = 28 mm in 25..29 mm "Thickness"
+  param depth = 44 mm in 40..46 mm "Width"
+  param height = 82 mm in 82..82.5 mm "Height"
+  // Walnut upright between the base and the bridge.
+  sketch foot_plan on xy { outline = rect(width, depth, corner: 2 mm) }
+  body = extrude(foot_plan, height)
+  // Pilot holes for the screws at both ends.
+  low_pilots = hole(body.bottom, at: [[0, -13 mm], [0, 13 mm]], thread: "M4", depth: 24 mm)
+  top_pilots = hole(body.top, at: [[0, -13 mm], [0, 13 mm]], thread: "M4", depth: 30 mm)
+  param axis_up = 48 mm in 48..48.5 mm "Crank height above the base"
+  // The crankshaft turns in this long bore.
+  crank_bore = hole(body.right, at: [0, axis_up], d: 10.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // This face goes on the print bed.
+  frame print_bed = place(body.left, at: [0, 0])
+}

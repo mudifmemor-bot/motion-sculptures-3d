@@ -1,0 +1,13 @@
+partdown 3
+part "Middle sleeve" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 40)
+
+  // Sets the distance between the two eccentrics.
+  sketch sleeve_plan on yz { disc = circle(d: 15 mm) }
+  sleeve = extrude(sleeve_plan, 21 mm)
+  bore = hole(sleeve.right, at: [0, 0], d: 10.3 mm)
+  frame print_bed = place(sleeve.left, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

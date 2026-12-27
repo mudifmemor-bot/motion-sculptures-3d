@@ -1,0 +1,31 @@
+partdown 3
+part "Hub plate" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 40)
+  param dia = 86 mm in 84..88 mm "Diameter"
+  param thick = 6 mm in 6..6 mm "Thickness"
+  param outer_r = 36 mm in 36..36 mm "Outer hinges from the middle"
+  param inner_r = 24 mm in 24..24 mm "Inner hinges from the middle"
+  // A slot for each petal. The outer and inner rings alternate.
+  sketch plate_plan on xy {
+    disc = circle(d: dia)
+    square = rect(20.4 mm, 20.4 mm)
+    outer_slot = rect(6.8 mm, 20 mm, center: [0, -40.5 mm])
+    inner_slot = turn(rect(6.8 mm, 32 mm, center: [0, -34 mm]), 36 deg)
+    outline = disc - square - spin(outer_slot, count: 5) - spin(inner_slot, count: 5)
+  }
+  plate = extrude(plate_plan, thick)
+  // Channels that the hinge pins lie in, under the cap.
+  sketch kerf_plan on plate.top {
+    outer_kerfs = spin(rect(21.4 mm, 3.3 mm, center: [0, -outer_r]), count: 5)
+    inner_kerfs = spin(turn(rect(21.4 mm, 3.3 mm, center: [0, -inner_r]), 36 deg), count: 5)
+  }
+  kerfs = cut(kerf_plan, depth: 3.2 mm)
+  frame middle = place(origin: [0, 0, thick - 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer_hinges = spin(place(origin: [0, -outer_r, thick - 1.5 mm], z: [-1, 0, 0], x: [0, -1, 0]), count: 5, about: z)
+  frame inner_hinges = spin(place(origin: [inner_r * sin(36 deg), -inner_r * cos(36 deg), thick - 1.5 mm], z: [-cos(36 deg), -sin(36 deg), 0], x: [sin(36 deg), -cos(36 deg), 0]), count: 5, about: z)
+  // This face goes on the print bed.
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

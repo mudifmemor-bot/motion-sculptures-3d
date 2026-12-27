@@ -1,0 +1,23 @@
+partdown 3
+part "Slice 2, eyes" {
+  material "PLA"
+  color "#efdfbb"
+  made by print(walls: 2, infill: 12)
+  // One slice of the body. It prints standing on its larger end.
+  sketch section_1 on yz(-11.75 mm) { outline = spline([[28.16 mm, -0.47 mm], [24.85 mm, 14.66 mm], [15.41 mm, 23.93 mm], [0.00 mm, 27.19 mm], [-15.41 mm, 23.93 mm], [-24.85 mm, 14.66 mm], [-28.16 mm, -0.47 mm], [-24.85 mm, -15.61 mm], [-15.41 mm, -24.88 mm], [-0.00 mm, -28.13 mm], [15.41 mm, -24.88 mm], [24.85 mm, -15.61 mm]]) }
+  sketch section_2 on yz(0 mm) { outline = spline([[30.32 mm, -0.19 mm], [26.75 mm, 16.11 mm], [16.59 mm, 26.08 mm], [0.00 mm, 29.58 mm], [-16.59 mm, 26.08 mm], [-26.75 mm, 16.11 mm], [-30.32 mm, -0.19 mm], [-26.75 mm, -16.48 mm], [-16.59 mm, -26.46 mm], [-0.00 mm, -29.96 mm], [16.59 mm, -26.46 mm], [26.75 mm, -16.48 mm]]) }
+  sketch section_3 on yz(11.75 mm) { outline = spline([[31.47 mm, -0.01 mm], [27.77 mm, 16.93 mm], [17.22 mm, 27.31 mm], [0.00 mm, 30.95 mm], [-17.22 mm, 27.31 mm], [-27.77 mm, 16.93 mm], [-31.47 mm, -0.01 mm], [-27.77 mm, -16.96 mm], [-17.22 mm, -27.33 mm], [-0.00 mm, -30.97 mm], [17.22 mm, -27.33 mm], [27.77 mm, -16.96 mm]]) }
+  slice = loft([section_1, section_2, section_3])
+  // One dowel right through makes both eyes.
+  frame eye_line = place(origin: [-1 mm, 0, -5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch eye_plan on eye_line { eye = circle(d: 6.2 mm) }
+  eyes = cut(eye_plan)
+  // Blind holes for the two dowels that carry it.
+  sketch dowel_plan on xy(-21.00 mm) { holes = repeat(circle(d: 6.2 mm), at: [[-6.25 mm, 0], [6.25 mm, 0]]) }
+  dowel_holes = cut(dowel_plan, depth: 40 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_front = place(origin: [-6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_rear = place(origin: [6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, -108 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slice.end, at: [0, 0])
+}

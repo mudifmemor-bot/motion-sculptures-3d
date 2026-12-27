@@ -1,0 +1,25 @@
+partdown 3
+part "Planet arm" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 40)
+  param radius = 45 mm in 40..80 mm "Orbit radius"
+  param bore = 7 mm in 6..9 mm "Tube bore"
+  param thick = 6 mm in 5..6.5 mm "Thickness"
+  // Tapered arm with a short tail.
+  sketch plan on xy { arm = slot(from: [0, 0], to: [radius, 0], width: 20 mm, end_width: 9 mm)
+    tail = slot(from: [0, 0], to: [-14 mm, 0], width: 20 mm, end_width: 9 mm)
+    outline = arm + tail }
+  arm = extrude(plan, thick)
+  // The collar below, in one piece with the arm.
+  sketch collar_plan on arm.bottom { collar = circle(d: 20 mm) }
+  collar = extrude(collar_plan, 3 mm)
+  // Glued to its tube.
+  tube_hole = hole(arm.top, at: [0, 0], d: bore + 0.2 mm)
+  // The planet's stalk is glued in.
+  stalk_hole = hole(arm.top, at: [radius, 0], d: 3.2 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stalk = place(origin: [radius, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(arm.top, at: [0, 0])
+}

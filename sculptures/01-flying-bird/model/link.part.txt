@@ -1,0 +1,17 @@
+partdown 3
+part "Link" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 5, infill: 60)
+  param length = 70 mm in 40..110 mm "Between centres"
+  param width = 9 mm in 7..10 mm "Width"
+  param thick = 4 mm in 3..4 mm "Thickness"
+  // A slim bar with a turning hole at each end.
+  sketch link_plan on yz(-thick / 2) {
+    outline = slot(from: [0, 0], to: [0, length], width: width) - circle(d: 3.4 mm) - circle(d: 3.4 mm, center: [0, length])
+  }
+  link = extrude(link_plan, thick)
+  frame low = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame high = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(link.left, at: [0, 0])
+}

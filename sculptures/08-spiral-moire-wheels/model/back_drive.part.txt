@@ -1,0 +1,20 @@
+partdown 3
+part "Back wheel gear with hollow shaft" {
+  material "PLA"
+  color "#e0c08a"
+  made by print(walls: 5, infill: 40)
+  param mod = 4 mm in 3.9..4.1 mm "Tooth size (module)"
+  param backlash = 0.4 mm in 0.2..0.6 mm "Play between teeth"
+  param tube_d = 20 mm in 19.8..20.2 mm "Outside of the hollow shaft"
+  param bore_d = 10.6 mm in 10.4..11 mm "Bore that the inner shaft turns in"
+  // 30 teeth, printed flat with the hollow shaft standing on it.
+  sketch gear_plan on xz { outline = gear(30, module: mod, backlash: backlash) - repeat(circle(d: 24 mm), at: ring(center: [0, 0], d: 76 mm, count: 6)) }
+  gear = extrude(gear_plan, 9 mm)
+  sketch tube_plan on xz(9 mm) { tube = circle(d: tube_d) }
+  tube = extrude(tube_plan, 21 mm)
+  // The front wheel's shaft turns inside.
+  bore = hole(gear.back, at: [0, 0], d: bore_d)
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(gear.back, at: [0, 0])
+}

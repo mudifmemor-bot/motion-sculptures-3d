@@ -1,0 +1,15 @@
+partdown 3
+part "Foot" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 40)
+
+  param cam_d = 40 mm in 38..44 mm "Cam that it rides on"
+  // Rests on a cam. Two rods keep it square.
+  sketch foot_plan on xy { outline = rect(22 mm, 34 mm, corner: 3 mm) }
+  foot = extrude(foot_plan, 9 mm)
+  rod_holes = hole(foot.top, at: [[-6.25 mm, 0], [6.25 mm, 0]], d: 6.2 mm)
+  frame print_bed = place(foot.bottom, at: [0, 0])
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame yoke = place(origin: [0, 0, -cam_d / 2], z: [1, 0, 0], x: [0, 1, 0])
+}

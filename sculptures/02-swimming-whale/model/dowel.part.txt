@@ -1,0 +1,12 @@
+partdown 3
+part "Lift rod" {
+  material "1018 steel"
+  color "#b9bcc0"
+  bought
+  designation "Steel rod 6 mm x {length:mm}"
+  param length = 90 mm in 60..130 mm "Length"
+  // why: steel, because printed slices are light and need this weight to drop back.
+  sketch rod_plan on xy { disc = circle(d: 6 mm) }
+  rod = extrude(rod_plan, length)
+  frame low = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

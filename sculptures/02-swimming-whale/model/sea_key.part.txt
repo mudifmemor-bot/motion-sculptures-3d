@@ -1,0 +1,12 @@
+partdown 3
+part "Sea panel key" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+
+  // Small key across the seam at the back of each sea panel.
+  sketch key_plan on xy { outline = polygon([[-4.55 mm, -7.800000000000001 mm], [4.55 mm, -7.800000000000001 mm], [2.275 mm, 0], [4.55 mm, 7.800000000000001 mm], [-4.55 mm, 7.800000000000001 mm], [-2.275 mm, 0]]) }
+  key = extrude(key_plan, 2.6 mm)
+  frame print_bed = place(key.bottom, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

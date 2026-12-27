@@ -1,0 +1,13 @@
+partdown 3
+part "Pennant" {
+  material "PLA"
+  color "#c4553b"
+  made by print(walls: 3, infill: 100)
+  param length = 24 mm in 18..30 mm "Length"
+  // Glued to the flat back of the mast.
+  sketch flag_plan on xz(-5 mm) { flag = polygon([[4 mm, 113 mm], [4 mm, 122 mm], [-length + 4 mm, 118.5 mm], [-length + 4 mm, 116.5 mm]]) }
+  flag = extrude(flag_plan, 2 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(flag.back, at: [0, 0])
+}

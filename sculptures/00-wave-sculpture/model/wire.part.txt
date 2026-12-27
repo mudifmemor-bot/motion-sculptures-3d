@@ -1,0 +1,11 @@
+partdown 3
+part "Index wire" {
+  material "304 stainless"
+  color "#b9bcc0"
+  bought
+  designation "Steel wire 2 mm x 264 mm, straight"
+  // Runs through every cam and sets their angles.
+  sketch wire_plan on yz(-131.5 mm) { wire = circle(d: 2 mm, center: [0, 8.6 mm]) }
+  wire = extrude(wire_plan, 264 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Rear bridge" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 20)
+  param width = 40 mm in 36..46 mm "Width of the bars"
+  param thick = 9 mm in 8..10 mm "Thickness"
+  let axis_at = [0 mm, 172 mm]
+  let crank_at = [152 mm, 71 mm]
+  let middle_at = [70.15 mm, 89.885 mm]
+  let idler_at = [85.653 mm, 164.287 mm]
+  // Its bars run behind every place where two gears meet.
+  sketch bridge_plan on xz {
+    mast = slot(from: [0, -30 mm], to: axis_at, width: width)
+    branch = slot(from: axis_at, to: [-46 mm, 228 mm], width: 30 mm)
+    leg = slot(from: [152 mm, -30 mm], to: crank_at, width: width)
+    bar_1 = slot(from: axis_at, to: middle_at, width: width)
+    bar_2 = slot(from: middle_at, to: crank_at, width: width)
+    bar_3 = slot(from: middle_at, to: idler_at, width: width)
+    bar_4 = slot(from: idler_at, to: axis_at, width: width)
+    web = polygon([axis_at, middle_at, idler_at])
+    below = rect(500 mm, 60 mm, center: [0, -30 mm])
+    outline = round(mast + branch + leg + bar_1 + bar_2 + bar_3 + bar_4 + web, 4 mm) - below
+  }
+  plate = extrude(bridge_plan, thick, both: true)
+  bearings = hole(plate.front, at: [axis_at, crank_at, middle_at, idler_at], d: 10.6 mm)
+  post_holes = hole(plate.front, at: [[-46 mm, 228 mm], [152 mm, 21 mm]], d: 10.2 mm)
+  frame foot_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(plate.back, at: [0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Cabin" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 2, infill: 15)
+  param length = 24 mm in 18..28 mm "Length"
+  // A small block behind the mast, with round windows drilled right through.
+  sketch side_view on xz { outline = polygon([[-length / 2, 0], [length / 2, 0], [length / 2 - 4 mm, 11 mm], [-length / 2, 11 mm]]) }
+  cabin = extrude(side_view, 15 mm, both: true)
+  windows = hole(cabin.front, at: [[-5 mm, 5.5 mm], [3 mm, 5.5 mm]], d: 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(cabin.bottom, at: [0, 0])
+}

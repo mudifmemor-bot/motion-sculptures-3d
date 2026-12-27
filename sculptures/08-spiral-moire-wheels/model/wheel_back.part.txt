@@ -1,0 +1,34 @@
+partdown 3
+part "Back wheel" {
+  material "PLA"
+  color "#b0693c"
+  made by print(walls: 4, infill: 40)
+  param dia = 250 mm in 250..270 mm "Diameter"
+  param spokes: count = 20 in 16..24 "Spokes"
+  param sweep = 75 deg in 40..90 deg "How far each spoke curls"
+  param fill: ratio = 0.42 in 0.35..0.5 "Share of wood between the rings"
+  param thick = 4 mm in 3..5 mm "Thickness"
+  param bore_d = 20.2 mm in 10..20.4 mm "Bore, glued"
+  let way = -1
+  let r_in = 36 mm
+  let r_out = dia / 2 - 4 mm
+  let half = fill * 180 deg / spokes
+  let bend = formula(r, is: way * sweep * (r - r_in) / (r_out - r_in))
+  let reach = formula(t, is: r_in + (r_out - r_in) * t)
+  sketch wheel_plan on xz {
+    // One curled spoke, a constant share of the circle wide at every radius.
+    spoke = path([r_in * cos(-half), r_in * sin(-half)], spline(plot(t, from: 0.125, to: 1, count: 8, at: [reach(t) * cos(bend(reach(t)) - half), reach(t) * sin(bend(reach(t)) - half)])), line([r_out * cos(bend(r_out) + half), r_out * sin(bend(r_out) + half)]), spline(plot(t, from: 0.875, to: 0, count: 8, at: [reach(t) * cos(bend(reach(t)) + half), reach(t) * sin(bend(reach(t)) + half)])))
+    rim = circle(d: dia) - circle(d: dia - 16 mm)
+    centre = circle(r: 40 mm)
+    outline = spin(spoke, count: spokes) + rim + centre
+  }
+  wheel = extrude(wheel_plan, thick, both: true)
+  // A raised ring keeps the wheel off what is behind it.
+  sketch ring_plan on xz(-thick / 2) { ring = circle(d: 50 mm) }
+  spacer_ring = extrude(ring_plan, 3 mm, down: true)
+  // Glued to its own shaft, so that the two wheels can turn apart.
+  bore = hole(wheel.front, at: [0, 0], d: bore_d)
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(wheel.front, at: [0, 0])
+}

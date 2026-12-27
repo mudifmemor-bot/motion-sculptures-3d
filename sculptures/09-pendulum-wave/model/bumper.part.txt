@@ -1,0 +1,13 @@
+partdown 3
+part "Bumper sleeve" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#d8d4cc"
+  bought
+  designation "Silicone tube, 9 mm outside, 6 mm inside, cut to 6.4 mm"
+  // Quiets the arm where it meets its stop.
+  sketch section on xy { outer = circle(d: 9 mm)
+    bore = circle(d: 6 mm)
+    wall = outer - bore }
+  tube = extrude(section, 6.4 mm)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

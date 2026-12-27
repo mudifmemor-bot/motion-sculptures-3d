@@ -1,0 +1,28 @@
+partdown 3
+part "Boat disc, left shaft" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 30)
+  param dia = 44 mm in 26..46 mm "Diameter"
+  param throw = 12 mm in 0..13 mm "Offset of the bore"
+  param rim_d = 70 mm in 60..72 mm "Side disc"
+  param bore_d = 10.2 mm in 10..10.4 mm "Bore, glued to the shaft"
+  param key_at = 30 deg in 0..360 deg "Direction of the key wire"
+  param key_d = 2.3 mm in 2..2.6 mm "Hole for the 2 mm key wire"
+  // The side disc keeps each board on its own eccentric.
+  sketch side_plan on xz(-7.5 mm) { side_disc = circle(d: rim_d) }
+  side_disc = extrude(side_plan, 3 mm)
+  // The round disc moves its board because it is bored off centre.
+  sketch disc_plan on xz(-4.5 mm) { round_disc = circle(d: dia, center: [throw, 0]) }
+  disc = extrude(disc_plan, 9 mm)
+  bore = hole(disc.front, at: [0, 0], d: bore_d)
+  // One straight wire through all the discs sets every one at its right angle.
+  key_hole = hole(disc.front, at: [7.7 mm * cos(key_at), 7.7 mm * sin(key_at)], d: key_d)
+  // Its place on the shaft.
+  sketch label on disc.front { mark = text("L", height: 7 mm, font: bold, at: [23 mm, -3.5 mm], align: center) }
+  marking = cut(label, depth: 0.6 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame middle = place(origin: [throw, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(side_disc.back, at: [0, 0])
+}

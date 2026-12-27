@@ -1,0 +1,11 @@
+partdown 3
+part "Shaft" {
+  material "6061-T6"
+  color "#b9bcc0"
+  bought
+  designation "Aluminium rod 10 mm x 325 mm"
+  sketch rod_plan on yz(-150 mm) { rod = circle(d: 10 mm) }
+  rod = extrude(rod_plan, 325 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame crank_end = place(origin: [175 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

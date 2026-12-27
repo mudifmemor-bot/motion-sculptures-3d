@@ -1,0 +1,14 @@
+partdown 3
+part "Pendulum rod" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Brass rod, 4 mm, cut to {length:mm} mm, M4 thread on the lower 16 mm"
+  param length = 235.0 mm in 70..260 mm "Length"
+  // Stiff rod, so the weight swings on a true arc. Its lower 16 mm has an M4 thread.
+  sketch section on xy { rod = circle(d: 4 mm) }
+  rod = extrude(section, length, down: true)
+  tip = chamfer(edges(rod.bottom, rod.sides), 0.5 mm)
+  frame upper = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lower = place(origin: [0, 0, -length], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Sun" {
+  material "PLA"
+  color "#e3ad55"
+  made by print(walls: 3, infill: 15)
+  param dia = 84 mm in 60..90 mm "Diameter"
+  param up = 144 mm in 135..160 mm "Height above its foot"
+  // Stands still behind the sea, glued to the back plate.
+  sketch sun_plan on xz {
+    disc = circle(d: dia, center: [0, up])
+    stem = rect(22 mm, up + 14 mm, center: [0, (up - 14 mm) / 2], corner: 6 mm)
+    outline = disc + stem
+  }
+  sun = extrude(sun_plan, 6 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame front = place(origin: [0, -6 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(sun.front, at: [0, 0])
+}

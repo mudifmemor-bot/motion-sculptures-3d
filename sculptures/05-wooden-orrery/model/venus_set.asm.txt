@@ -1,0 +1,20 @@
+partdown 3
+assembly "Venus: tube, gear and arm" {
+  param heading = 115 deg in -360..360 deg "Where it starts"
+  // The tube ties the gear below to the arm above.
+  use tube = part("tube.part", od: 8 mm, length: 118.7 mm)
+  frame at_tube = place(origin: [0, 0, 30.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_tube = fixed(at_tube, tube.foot, same_way: true)
+  use gear = part("gear_hub.part", teeth: 43, bore: 8.2 mm, hub_length: 11.7 mm)
+  // Turned over: its sleeve hangs below.
+  frame at_gear = place(origin: [0, 0, 48 mm], z: [0, 0, -1], x: [1, 0, 0])
+  joint fix_gear = fixed(at_gear, gear.hub, same_way: true)
+  use arm = part("planet_arm.part", radius: 75 mm, bore: 8 mm)
+  frame at_arm = place(origin: [0, 0, 140 mm], z: [0, 0, 1], x: [cos(heading), sin(heading), 0])
+  joint fix_arm = fixed(at_arm, arm.hub, same_way: true)
+  use stalk = part("rod.part", d: 3 mm, length: 55 mm)
+  joint fix_stalk = fixed(arm.stalk, stalk.foot, same_way: true)
+  use planet = part("venus.part")
+  joint fix_planet = fixed(arm.stalk, planet.middle, same_way: true, offset_a: place(origin: [0, 0, 55 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

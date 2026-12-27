@@ -1,0 +1,14 @@
+partdown 3
+part "Counterweight" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  param d = 40 mm in 36..40 mm "Diameter"
+  param length = 10 mm in 8..10 mm "Length"
+  designation "Brass disc, {d:mm} mm across, {length:mm} mm thick"
+  // Balances the rolling disc, its pins and balls.
+  sketch plan on xy { outline = circle(d: d) }
+  slug = extrude(plan, length)
+  soft = chamfer(edges(slug.top, slug.sides), 0.8 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

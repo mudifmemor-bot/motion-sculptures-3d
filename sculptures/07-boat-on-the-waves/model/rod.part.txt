@@ -1,0 +1,20 @@
+partdown 3
+part "Coupling rod" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param spacing = 140 mm in 130..150 mm "Distance between the shafts"
+  param hole_d = 40.7 mm in 40.4..41 mm "Hole that turns on the eccentric"
+  param thick = 6 mm in 5..7 mm "Thickness"
+  // Links both shafts, as on a steam engine's wheels.
+  sketch rod_plan on xz {
+    ends = repeat(circle(d: 62 mm), at: [[-spacing / 2, 0], [spacing / 2, 0]])
+    bar = rect(spacing, 24 mm)
+    outline = ends + bar
+  }
+  rod = extrude(rod_plan, thick, both: true)
+  holes = hole(rod.front, at: [[-spacing / 2, 0], [spacing / 2, 0]], d: hole_d)
+  frame right = place(origin: [spacing / 2, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(rod.back, at: [0, 0])
+}

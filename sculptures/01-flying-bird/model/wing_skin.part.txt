@@ -1,0 +1,18 @@
+partdown 3
+part "Inner wing" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 3, infill: 30)
+  // A thin board with a scalloped back edge, glued on two ribs.
+  sketch skin_plan on xy(6 mm) {
+    outline = path([-34 mm, 4 mm], spline([[-39 mm, 24 mm], [-42 mm, 46 mm], [-42 mm, 67 mm]]), line([40 mm, 67 mm]), arc([43 mm, 46 mm], through: [46 mm, 57 mm]), arc([44 mm, 25 mm], through: [48.5 mm, 36 mm]), arc([42 mm, 4 mm], through: [48.5 mm, 14 mm]))
+  }
+  skin = extrude(skin_plan, 3 mm)
+  // Grooves underneath locate the two ribs.
+  sketch groove_plan on xy(6.8 mm) { grooves = repeat(rect(6.3 mm, 54.6 mm, center: [0, 35 mm]), at: [[-17 mm, 0], [17 mm, 0]]) }
+  grooves = cut(groove_plan, depth: 2 mm)
+  frame link_pin = place(origin: [-11.5 mm, 20 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame elbow = place(origin: [0, 72 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(skin.top, at: [0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Spacer" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 4, infill: 100)
+  param thick = 2.5 mm in 2.5..2.5 mm "Thickness"
+  // One bar turns on this flange, round the sleeve. The next spacer stands on the sleeve, so the stack spaces itself.
+  sketch ring_plan on xy {
+    disc = circle(d: 24 mm)
+    bore = circle(d: 12.4 mm)
+    outline = disc - bore
+  }
+  ring = extrude(ring_plan, thick)
+  sketch sleeve_plan on ring.top { sleeve = circle(d: 15 mm) - circle(d: 12.4 mm) }
+  // why: 0.3 more than a bar is thick, so that no bar is pinched.
+  sleeve = extrude(sleeve_plan, 9.3 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

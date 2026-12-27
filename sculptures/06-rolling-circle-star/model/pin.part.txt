@@ -1,0 +1,13 @@
+partdown 3
+part "Track pin" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  param d = 5 mm in 4.9..5 mm "Diameter"
+  param length = 33 mm in 31..33 mm "Length"
+  designation "Brass rod, {d:mm} mm, cut to {length:mm} mm"
+  // Runs through its track, from the rolling disc to its ball.
+  sketch plan on xy { outline = circle(d: d) }
+  rod = extrude(plan, length)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

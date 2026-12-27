@@ -1,0 +1,16 @@
+partdown 3
+part "Thumb pad" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 20)
+  param width = 26 mm in 20..26 mm "Width"
+  param length = 24 mm in 20..28 mm "Length"
+  // Rounded pad to press. Its slot is glued over the tip of the arm.
+  sketch plan on xy(-7 mm) { outline = rect(width, length, corner: 7 mm) }
+  pad = extrude(plan, 16 mm)
+  sketch slot_plan on pad.bottom { slot = rect(6.3 mm, 60 mm) }
+  slot = cut(slot_plan, depth: 13 mm)
+  soft = fillet(edges(pad.top, pad.sides), 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pad.bottom, at: [0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Ray" {
+  material "PLA"
+  color "#e3a92f"
+  made by print(walls: 4, infill: 30)
+  param length = 82 mm in 78..83 mm "Length"
+  param width = 15 mm in 15..15 mm "Width"
+  param thick = 5.2 mm in 5..5.3 mm "Thickness"
+  // Straight where it slides, then a flame-shaped tip.
+  sketch plan on yz {
+    strip = polygon([[-width / 2, 0], [width / 2, 0], [width / 2, length - 30 mm], [2 mm, length], [-2 mm, length], [-width / 2, length - 30 mm]], corner: [1 mm, 1 mm, 14 mm, 1.9 mm, 1.9 mm, 14 mm])
+  }
+  strip = extrude(plan, thick, both: true)
+  // Its drive pin is glued in here.
+  pin_hole = hole(strip.left, at: [0, 6.5 mm], d: 4.15 mm)
+  soft = fillet(edges(strip.right, strip.sides) , 0.8 mm)
+  frame inner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_seat = place(origin: [thick / 2, 0, 6.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(strip.left, at: [0, 0])
+}

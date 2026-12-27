@@ -1,0 +1,14 @@
+partdown 3
+part "Blue ball" {
+  material "Beech" (density: 720 kg/m3)
+  color "#2f6288"
+  bought
+  param d = 20 mm in 18..20 mm "Diameter"
+  designation "Wooden ball, {d:mm} mm, half-drilled 5 mm, painted"
+  // Painted wooden ball, drilled to the middle.
+  sketch half on xz { outline = path([0, -d / 2], arc([0, d / 2], center: [0, 0], way: ccw)) }
+  ball = revolve(half, axis: y)
+  sketch bore_plan on xy { hole = circle(d: 5 mm) }
+  rod_hole = cut(bore_plan, depth: d)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Axle cap" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 20)
+  param dia = 20 mm in 16..24 mm "Diameter"
+  param thick = 6 mm in 5..8 mm "Thickness"
+  // Hides the axle end and keeps it from sliding out.
+  sketch plan on xy { disc = circle(d: dia) }
+  disc = extrude(plan, thick)
+  edge = fillet(edges(disc.top, disc.sides), 2 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

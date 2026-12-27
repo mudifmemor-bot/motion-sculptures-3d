@@ -1,0 +1,25 @@
+partdown 3
+part "Cam disc" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 2, infill: 10)
+
+  param dia = 68 mm in 60..70 mm "Cam diameter"
+  param throw = 22 mm in 5..22 mm "Offset of the bore"
+  param thick = 9 mm in 8..9 mm "Thickness"
+  param bore_d = 10.3 mm in 10..10.6 mm "Bore"
+  // A plain round disc. It lifts because it is bored off centre.
+  sketch disc_plan on yz(-thick / 2) { disc = circle(d: dia, center: [0, throw]) }
+  disc = extrude(disc_plan, thick)
+  // Raised hub: sets the 1 mm gap to the next cam without measuring.
+  sketch hub_plan on disc.right { hub = circle(d: 23 mm) }
+  hub_step = extrude(hub_plan, 1 mm)
+  bore = hole(hub_step.right, at: [0, 0], d: bore_d)
+  // why: twelve holes 30 deg apart. Two straight wires through the whole stack set every cam's angle.
+  index_holes = hole(hub_step.right, at: ring(center: [0, 0], d: 17.2 mm, count: 12), d: 2.4 mm)
+  // Dot at hole number one.
+  dot = hole(disc.right, at: [0, 15 mm], d: 2 mm, depth: 0.8 mm)
+  frame print_bed = place(disc.left, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame middle = place(origin: [0, 0, throw], z: [1, 0, 0], x: [0, 1, 0])
+}

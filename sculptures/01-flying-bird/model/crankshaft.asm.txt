@@ -1,0 +1,37 @@
+partdown 3
+assembly "Shaft, eccentrics and crank" {
+  param throw = 10 mm in 6..10 mm "Offset of each eccentric"
+  param body_turn = 150 deg "Turn of the body's eccentric from the crank arm"
+  param collar_turn = 210 deg "Turn of the collar's eccentric. 60 deg ahead makes the outer wings lag"
+  use shaft = part("shaft.part")
+  // One long pin through both eccentrics and all flanges sets the angles.
+  use body_disc = part("eccentric.part", throw: throw)
+  use body_outside = part("flange.part", throw: throw)
+  use sleeve = part("sleeve.part")
+  use collar_disc = part("eccentric.part", throw: throw)
+  use collar_outside = part("flange.part", throw: throw)
+  frame at_body_disc = place(origin: [-17 mm, 0, 0], z: [1, 0, 0], x: [0, cos(body_turn), sin(body_turn)])
+  frame at_body_outside = place(origin: [-21.5 mm, 0, 0], z: [1, 0, 0], x: [0, cos(body_turn), sin(body_turn)])
+  frame at_sleeve = place(origin: [-11 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // The same part turned round, so that its flange faces the middle.
+  frame at_collar_disc = place(origin: [16 mm, 0, 0], z: [-1, 0, 0], x: [0, -cos(collar_turn), -sin(collar_turn)])
+  frame at_collar_outside = place(origin: [20.5 mm, 0, 0], z: [1, 0, 0], x: [0, cos(collar_turn), sin(collar_turn)])
+  joint glue_body_disc = fixed(at_body_disc, body_disc.hub, same_way: true)
+  joint glue_body_outside = fixed(at_body_outside, body_outside.hub, same_way: true)
+  joint glue_sleeve = fixed(at_sleeve, sleeve.hub, same_way: true)
+  joint glue_collar_disc = fixed(at_collar_disc, collar_disc.hub, same_way: true)
+  joint glue_collar_outside = fixed(at_collar_outside, collar_outside.hub, same_way: true)
+  use index_pin = part("pin.part", length: 45 mm)
+  frame at_index = place(origin: [-23 mm, 0, -11 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint glue_index = fixed(at_index, index_pin.start, same_way: true)
+  use stop_left = part("collar.part", length: 8.5 mm)
+  use stop_right = part("collar.part", length: 9.5 mm)
+  frame at_stop_left = place(origin: [-31.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame at_stop_right = place(origin: [22 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  joint glue_stop_left = fixed(at_stop_left, stop_left.hub, same_way: true)
+  joint glue_stop_right = fixed(at_stop_right, stop_right.hub, same_way: true)
+  use arm = part("crank_arm.part")
+  joint glue_arm = fixed(shaft.crank_end, arm.hub, same_way: true)
+  use handle = part("handle.part")
+  joint glue_handle = fixed(arm.grip, handle.inner, same_way: true)
+}

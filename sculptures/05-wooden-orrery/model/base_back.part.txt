@@ -1,0 +1,46 @@
+partdown 3
+part "Base, back piece" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 12)
+  param dia = 296 mm in 296..320 mm "Diameter"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  param lay_x = 75 mm in 74..76 mm "Centre rod to layshaft"
+  // Everything stands on this disc.
+  sketch disc_plan on xy { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  // Twelve month marks: the long arm points at the date.
+  sketch tick_plan on disc.top { ticks = spin(slot(from: [128 mm, 0], to: [146 mm, 0], width: 1 mm), count: 12) }
+  ticks = cut(tick_plan, depth: 0.6 mm)
+  // Month names, read from outside.
+  sketch name_plan on disc.top {
+    m1 = turn(text("JAN", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 105 deg)
+    m2 = turn(text("FEB", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 135 deg)
+    m3 = turn(text("MAR", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 165 deg)
+    m4 = turn(text("APR", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 195 deg)
+    m5 = turn(text("MAY", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 225 deg)
+    m6 = turn(text("JUN", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 255 deg)
+    m7 = turn(text("JUL", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 285 deg)
+    m8 = turn(text("AUG", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 315 deg)
+    m9 = turn(text("SEP", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 345 deg)
+    m10 = turn(text("OCT", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 375 deg)
+    m11 = turn(text("NOV", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 405 deg)
+    m12 = turn(text("DEC", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 435 deg)
+  }
+  names = cut(name_plan, depth: 0.6 mm)
+  // One of the two side pieces. Its dovetails are 0.15 smaller all round than their sockets.
+  sketch piece_plan on xy {
+    t0 = polygon([[-120.85 mm, 27 mm], [-123.35 mm, 16.15 mm], [-106.65 mm, 16.15 mm], [-109.15 mm, 27 mm]])
+    t1 = polygon([[-40.85 mm, 27 mm], [-43.35 mm, 16.15 mm], [-26.65 mm, 16.15 mm], [-29.15 mm, 27 mm]])
+    t2 = polygon([[29.15 mm, 27 mm], [26.65 mm, 16.15 mm], [43.35 mm, 16.15 mm], [40.85 mm, 27 mm]])
+    t3 = polygon([[99.15 mm, 27 mm], [96.65 mm, 16.15 mm], [113.35 mm, 16.15 mm], [110.85 mm, 27 mm]])
+    area = rect(320 mm, 140 mm, center: [0, 96.1 mm])
+    outline = area + t0 + t1 + t2 + t3
+  }
+  piece = cut(piece_plan, outside: true)
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_seat = place(origin: [-83 mm, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_seat = place(origin: [133 mm, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [cos(225 deg), sin(225 deg), 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Weight bar" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Brass rod, 8 mm, cut to {length:mm} mm"
+  param length = 298 mm in 296..300 mm "Length"
+  // Its weight swings the push bar out of the way when you let go.
+  sketch section on yz(-length / 2) { rod = circle(d: 8 mm) }
+  rod = extrude(section, length)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

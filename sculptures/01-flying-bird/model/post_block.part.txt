@@ -1,0 +1,12 @@
+partdown 3
+part "Post block" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 25)
+  param height = 17 mm "Height"
+  // Doubles the grip on the post, under the top plate.
+  sketch block_plan on xy { outline = rect(18 mm, 36 mm, corner: 2 mm) - rect(11.9 mm, 11.9 mm) }
+  block = extrude(block_plan, height, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.start, at: [0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Double gear, 24 and 20 teeth" {
+  material "PLA"
+  color "#e0c08a"
+  made by print(walls: 4, infill: 25)
+  param mod = 4 mm in 3.9..4.1 mm "Tooth size (module)"
+  param backlash = 0.4 mm in 0.2..0.6 mm "Play between teeth"
+  param bore_d = 10.2 mm in 10..10.4 mm "Bore, glued to the shaft"
+  // The larger gear lies on the bed.
+  sketch large_plan on xz { outline = gear(24, module: mod, backlash: backlash) }
+  large = extrude(large_plan, 9 mm, down: true)
+  // Fills the gap between the two, a little smaller than the teeth above it, so nothing hangs in the air.
+  sketch step_plan on xz(-9 mm) { small = offset(gear(20, module: mod, backlash: backlash), -1 mm) }
+  step = extrude(step_plan, 5 mm, down: true)
+  sketch small_plan on xz(-14 mm) { outline = gear(20, module: mod, backlash: backlash) }
+  small = extrude(small_plan, 9 mm, down: true)
+  sketch hub_plan on xz(-23 mm) { ring = circle(d: 24 mm) }
+  long_hub = extrude(hub_plan, 3 mm, down: true)
+  bore = hole(large.front, at: [0, 0], d: bore_d)
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(large.front, at: [0, 0])
+}

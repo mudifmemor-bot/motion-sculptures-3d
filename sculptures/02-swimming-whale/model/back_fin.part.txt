@@ -1,0 +1,12 @@
+partdown 3
+part "Back fin" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 25)
+  sketch fin_plan on xz(-3 mm) {
+    outline = path([-7.5 mm, 0], line([-7.5 mm, 8 mm]), spline([[-2 mm, 15 mm], [6 mm, 20 mm], [11.5 mm, 21 mm]]), arc([11.5 mm, 18.5 mm], through: [12.5 mm, 19.8 mm]), spline([[8.5 mm, 14 mm], [7.5 mm, 8 mm]]), line([7.5 mm, 0]))
+  }
+  fin = extrude(fin_plan, 6 mm)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(fin.front, at: [0, 0])
+}

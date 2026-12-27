@@ -1,0 +1,36 @@
+partdown 3
+part "Base half" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 3, infill: 15)
+  param length = 350 mm in 340..380 mm "Length of both halves"
+  param depth = 190 mm in 180..220 mm "Depth"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  param groove = 5 mm in 4..6 mm "Groove depth"
+  let panel_x = 159 mm
+  // Two of these, one turned round, make the whole foot.
+  sketch plan on xy {
+    whole = rect(length, depth, corner: 40 mm)
+    side = rect(length, 2 * depth, center: [length / 2, 0])
+    outline = whole & side
+  }
+  slab = extrude(plan, thick)
+  // Locates the side frame while the glue sets.
+  sketch groove_plan on slab.top { slot = rect(12.5 mm, 150.8 mm, center: [panel_x, 0]) }
+  groove_cut = cut(groove_plan, depth: groove)
+  // Bow-tie keys are glued in here from below, across the seam.
+  sketch key_plan on xy {
+    tie = polygon([[-14 mm, -9 mm], [0, -5 mm], [14 mm, -9 mm], [14 mm, 9 mm], [0, 5 mm], [-14 mm, 9 mm]])
+    ties = repeat(tie, at: [[0, -62 mm], [0, 0], [0, 62 mm]])
+  }
+  key_pockets = cut(key_plan, from: -10 mm, depth: 10 mm)
+  rim = fillet(edges(slab.top, slab.right), 2 mm)
+  color slab.sides "#cfae84"
+  frame seat = place(origin: [panel_x, 0, thick - groove], z: [0, 0, 1], x: [1, 0, 0])
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seam_back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame key_seat_1 = place(origin: [0, -62 mm, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame key_seat_2 = place(origin: [0, 0, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame key_seat_3 = place(origin: [0, 62 mm, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slab.bottom, at: [0, 0])
+}

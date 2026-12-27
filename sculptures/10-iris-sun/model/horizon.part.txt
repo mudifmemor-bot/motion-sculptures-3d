@@ -1,0 +1,15 @@
+partdown 3
+part "Horizon" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 20)
+  param thick = 9 mm in 9..10 mm "Thickness"
+  // Dark hills that the sun rises behind. They carry the front of the crank shaft.
+  sketch plan on xz {
+    outline = path([-132 mm, -154 mm], line([132 mm, -154 mm]), line([132 mm, -92 mm]), spline([[122 mm, -83 mm], [105.00 mm, -86.00 mm], [80.00 mm, -93.00 mm], [45.00 mm, -112.00 mm], [5.00 mm, -122.00 mm], [-40.00 mm, -116.00 mm], [-85.00 mm, -110.00 mm], [-132.00 mm, -124.00 mm]]))
+  }
+  panel = extrude(plan, thick)
+  shaft_hole = hole(panel.front, at: [118.00 mm, -100.00 mm], d: 10.6 mm)
+  frame seat = place(origin: [0, 0, -154 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -110 mm], z: [0, 1, 0], x: [0.7071068, 0, 0.7071068])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Eyes" {
+  material "Beech" (density: 720 kg/m3)
+  color "#7d5539"
+  bought
+  designation "Beech dowel 6 mm x 22 mm, stained dark"
+  sketch eye_plan on xz(-10.8 mm) { disc = circle(d: 6 mm, center: [-75 mm, 22 mm]) }
+  dowel = extrude(eye_plan, 21.6 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

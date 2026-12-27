@@ -1,0 +1,11 @@
+partdown 3
+part "Tie rod" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "10 mm beech dowel or aluminium rod, cut to {length:mm} mm"
+  param length = 155 mm in 150..160 mm "Length"
+  sketch rod_plan on xz { rod = circle(d: 10 mm) }
+  rod = extrude(rod_plan, length, both: true)
+  frame middle = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

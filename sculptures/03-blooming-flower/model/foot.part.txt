@@ -1,0 +1,22 @@
+partdown 3
+part "Follower foot" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 4, infill: 40)
+  param dia = 36 mm in 32..38 mm "Diameter"
+  param thick = 8 mm in 7..8 mm "Thickness"
+  param cam_r = 24 mm in 23..25 mm "Cam radius"
+  // why: the cam touches up to 13 mm to either side of the middle, so the flat must reach past that.
+  sketch disc_plan on xy { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  // The push rod is glued into this square recess.
+  sketch seat_plan on disc.top { seat = rect(8.3 mm, 8.3 mm) }
+  recess = cut(seat_plan, depth: 3 mm)
+  bed_edge = chamfer(edges(disc.bottom, disc.sides), 1 mm)
+  frame seat = place(origin: [0, 0, thick - 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The middle of the cam below, which slides along the foot as it turns.
+  frame yoke = place(origin: [0, 0, -cam_r], z: [1, 0, 0], x: [0, 1, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

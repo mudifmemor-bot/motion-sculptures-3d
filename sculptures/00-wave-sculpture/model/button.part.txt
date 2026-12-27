@@ -1,0 +1,15 @@
+partdown 3
+part "Centre button" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 30)
+
+  sketch disc_plan on xy { disc = circle(d: 20 mm) }
+  disc = extrude(disc_plan, 9 mm)
+  rounded = fillet(edges(disc.top, disc.sides), 3 mm)
+  // Socket for the top of the stick.
+  sketch socket_plan on xy(2.3 mm) { socket = rect(6.3 mm, 6.3 mm) }
+  socket = cut(socket_plan, depth: 4 mm)
+  frame print_bed = place(disc.bottom, at: [0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

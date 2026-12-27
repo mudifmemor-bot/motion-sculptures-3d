@@ -1,0 +1,21 @@
+partdown 3
+part "Top bar" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 20)
+  param length = 200 mm in 100..260 mm "Length"
+  param width = 22 mm in 20..24 mm "Width"
+  param thick = 9 mm in 9..9 mm "Thickness"
+  // One flat bar with round ends, bored in the middle for the post.
+  sketch bar_plan on xy { outline = slot(from: [-(length - width) / 2, 0], to: [(length - width) / 2, 0], width: width) }
+  bar = extrude(bar_plan, thick)
+  bore = hole(bar.top, at: [0, 0], d: 12.2 mm)
+  // The pin from below moves 12 degrees in this slot before it takes the bar along.
+  sketch slot_plan on xy(5 mm) { slot = slot(from: [23.95 mm, -2.21 mm], to: [23.95 mm, 2.21 mm], width: 4.6 mm) }
+  pin_slot = cut(slot_plan, depth: 5 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [-24 mm * cos(6 deg), 24 mm * sin(6 deg), thick - 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(bar.bottom, at: [0, 0])
+}

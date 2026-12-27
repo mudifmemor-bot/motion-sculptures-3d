@@ -1,0 +1,23 @@
+partdown 3
+part "Slice 7, back fin" {
+  material "PLA"
+  color "#efdfbb"
+  made by print(walls: 2, infill: 12)
+  // One slice of the body. It prints standing on its larger end.
+  sketch section_1 on yz(-11.75 mm) { outline = spline([[23.37 mm, 2.80 mm], [20.62 mm, 14.89 mm], [12.79 mm, 22.30 mm], [0.00 mm, 24.89 mm], [-12.79 mm, 22.30 mm], [-20.62 mm, 14.89 mm], [-23.37 mm, 2.80 mm], [-20.62 mm, -9.29 mm], [-12.79 mm, -16.69 mm], [-0.00 mm, -19.29 mm], [12.79 mm, -16.69 mm], [20.62 mm, -9.29 mm]]) }
+  sketch section_2 on yz(0 mm) { outline = spline([[21.25 mm, 3.71 mm], [18.75 mm, 14.37 mm], [11.63 mm, 20.89 mm], [0.00 mm, 23.18 mm], [-11.63 mm, 20.89 mm], [-18.75 mm, 14.37 mm], [-21.25 mm, 3.71 mm], [-18.75 mm, -6.94 mm], [-11.63 mm, -13.46 mm], [-0.00 mm, -15.75 mm], [11.63 mm, -13.46 mm], [18.75 mm, -6.94 mm]]) }
+  sketch section_3 on yz(11.75 mm) { outline = spline([[19.13 mm, 4.69 mm], [16.88 mm, 13.94 mm], [10.47 mm, 19.60 mm], [0.00 mm, 21.59 mm], [-10.47 mm, 19.60 mm], [-16.88 mm, 13.94 mm], [-19.13 mm, 4.69 mm], [-16.88 mm, -4.56 mm], [-10.47 mm, -10.22 mm], [-0.00 mm, -12.21 mm], [10.47 mm, -10.22 mm], [16.88 mm, -4.56 mm]]) }
+  slice = loft([section_1, section_2, section_3])
+  // Slot for the back fin.
+  sketch slot_plan on xy(33.18 mm) { slot = rect(15.3 mm, 6.3 mm, center: [-1 mm, 0]) }
+  fin_slot = cut(slot_plan, depth: 17 mm)
+  frame back_fin = place(origin: [-1 mm, 0, 16.18 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // Blind holes for the two dowels that carry it.
+  sketch dowel_plan on xy(-7.00 mm) { holes = repeat(circle(d: 6.2 mm), at: [[-6.25 mm, 0], [6.25 mm, 0]]) }
+  dowel_holes = cut(dowel_plan, depth: 40 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_front = place(origin: [-6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_rear = place(origin: [6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, -108 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slice.start, at: [0, 0])
+}

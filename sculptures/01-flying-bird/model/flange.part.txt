@@ -1,0 +1,15 @@
+partdown 3
+part "Outer flange" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 30)
+
+  param throw = 10 mm in 6..11 mm "Offset of the bore"
+  // Keeps the rod on its eccentric. Glued on after the rod.
+  sketch flange_plan on yz(-1.5 mm) { flange = circle(d: 42 mm, center: [0, throw]) }
+  flange = extrude(flange_plan, 3 mm)
+  bore = hole(flange.right, at: [0, 0], d: 10.3 mm)
+  index_holes = hole(flange.right, at: [[-5.5 mm, 9.526 mm], [5.5 mm, 9.526 mm]], d: 3.2 mm)
+  frame print_bed = place(flange.left, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

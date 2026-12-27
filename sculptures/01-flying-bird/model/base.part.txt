@@ -1,0 +1,20 @@
+partdown 3
+part "Round base" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 3, infill: 30)
+  param dia = 160 mm in 150..170 mm "Diameter"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  // A heavy disc keeps the bird from tipping.
+  sketch disc_plan on xy { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  // Shallow slots locate the two cheeks.
+  sketch slot_plan on disc.top {
+    slots = repeat(rect(9.4 mm, 60.6 mm), at: [[-36.5 mm, 0], [36.5 mm, 0]])
+  }
+  slots = cut(slot_plan, depth: 5 mm)
+  rim = fillet(edges(disc.top, disc.sides), 3 mm)
+  frame seat_left = place(origin: [-36.5 mm, 0, thick - 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_right = place(origin: [36.5 mm, 0, thick - 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

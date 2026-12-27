@@ -1,0 +1,26 @@
+partdown 3
+part "Base half" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 15)
+
+  param width = 296 mm in 290..310 mm "Width of the whole base"
+  param depth = 116 mm in 100..130 mm "Depth"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  // Half of the foot, which is longer than a 256 mm bed. Two of the same half meet in the middle.
+  sketch board_plan on xy {
+    whole = rect(width, depth, corner: 24 mm)
+    side = rect(200 mm, 200 mm, center: [100 mm, 0])
+    outline = whole & side
+  }
+  board = extrude(board_plan, thick)
+  // Shallow slot that locates the end panel.
+  sketch slot_plan on board.top { slot = rect(9.4 mm, 80.6 mm, center: [136.5 mm, 0]) }
+  slot = cut(slot_plan, depth: 5 mm)
+  // Pockets underneath for the bow-tie keys.
+  sketch key_plan on xy(8 mm) { pockets = repeat(turn(offset(polygon([[-7 mm, -12 mm], [7 mm, -12 mm], [3.5 mm, 0], [7 mm, 12 mm], [-7 mm, 12 mm], [-3.5 mm, 0]]), 0.15 mm), 90 deg), at: [[0, -38 mm], [0, 0], [0, 38 mm]]) }
+  key_pockets = cut(key_plan, depth: 9 mm)
+  frame print_bed = place(board.bottom, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [136.5 mm, 0, thick - 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Rubber foot" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#6b6660"
+  bought
+  designation "Stick-on rubber foot, 12 x 3 mm"
+  param thick = 3 mm in 2..4 mm "Thickness"
+  // Stops the base from turning along with the dial.
+  sketch disc_plan on xy(-thick) { disc = circle(d: 12 mm) }
+  disc = extrude(disc_plan, thick)
+  frame upper = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

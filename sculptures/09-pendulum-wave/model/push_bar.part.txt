@@ -1,0 +1,14 @@
+partdown 3
+part "Push bar" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "Beech dowel, 8 mm, cut to {length:mm} mm"
+  param length = 298 mm in 296..300 mm "Length"
+  // Pushes all the rods back to one angle.
+  sketch section on yz(-length / 2) { rod = circle(d: 8 mm) }
+  rod = extrude(section, length)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_arm = place(origin: [length / 2 - 3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_arm = place(origin: [-length / 2 + 3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Leaf" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 100)
+  param thick = 3 mm in 3..3 mm "Thickness"
+  // Stands clear below the lowest place of the sliding collar.
+  sketch leaf_plan on xz(-thick / 2) {
+    blade = path([-1 mm, -3.5 mm], spline([[14 mm, -3 mm], [34 mm, 3 mm], [52 mm, 14 mm], [62 mm, 26 mm]]), spline([[44 mm, 24.5 mm], [26 mm, 19 mm], [12 mm, 11.5 mm], [-1 mm, 3.5 mm]]))
+    tab = rect(5 mm, 8 mm, center: [-2.4 mm, 0])
+  }
+  leaf = extrude(leaf_plan, thick)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(leaf.front, at: [0, 0])
+}

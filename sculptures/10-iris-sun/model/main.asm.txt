@@ -1,0 +1,58 @@
+partdown 3
+assembly "Iris sun" {
+  // why: 28 degrees of ring turn is the whole travel, set by the crank's throw.
+  let ring_travel = 28 deg
+  let back_swing = 36 deg
+  let front_swing = 34 deg
+  let ray_travel = 18 mm
+
+  use base = part("base_half.part")
+  use base_left = part("base_half.part", mirror: yz)
+  joint glue_base = fixed(base.seam_back, base_left.seam, same_way: true)
+  use base_key_1 = part("base_key.part")
+  joint glue_key_1 = fixed(base.key_seat_1, base_key_1.seat, same_way: true)
+  use base_key_2 = part("base_key.part")
+  joint glue_key_2 = fixed(base.key_seat_2, base_key_2.seat, same_way: true)
+  use back_low = part("sun_back_low.part")
+  use back = part("sun_back_top.part")
+  use horizon = part("horizon.part")
+  joint glue_back = fixed(base.back_seat, back_low.seat, same_way: true)
+  joint glue_top = fixed(back_low.centre, back.centre, same_way: true)
+  joint glue_horizon = fixed(base.horizon_seat, horizon.seat, same_way: true)
+
+  // The slotted ring turns between the back and the front, which are screwed together.
+  use face = part("sun_front.part")
+  use sun = part("sun_disc.part")
+  frame at_face = place(origin: [0.000 mm, -22 mm, 166.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame at_ring = place(origin: [0.000 mm, -9.5 mm, 166.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint stack_face = fixed(at_face, face.rear, same_way: true)
+  joint glue_sun = fixed(back.hub_front, sun.rear, same_way: true)
+  use screws = part("screw.part", copies: 6)
+  joint drive_screws = fixed(face.screw_seats, screws.head, same_way: true)
+  fit bite_top = threaded(screws, back, pitch: 1 mm)
+  fit bite_low = threaded(screws, back_low, pitch: 1 mm)
+
+  // Turn the crank: the disc behind pushes the rod, and the rod swings the slotted ring.
+  use crankset = assembly("crankset.asm")
+  frame crank_line = place(origin: [118.000 mm, 9.5 mm, 66.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint crank = revolute(crank_line, crankset.shaft.rear, same_way: true, at: 62.0607 deg)
+  use rod = part("rod.part")
+  joint rod_swing = revolute(crankset.disc.pin, rod.crank_end, same_way: true, free: true, at: 55.1639 deg, offset_a: place(origin: [0, 0, -6.6 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use ring_set = assembly("ring_set.asm")
+  joint ring_turn = revolute(at_ring, ring_set.ring.rear, same_way: true, free: true, at: 22.5105 deg)
+  close link = revolute(rod.ring_end, ring_set.pin.rear, same_way: true)
+
+  // The slots turn all twelve blades and slide all twelve rays together.
+  use back_blades = assembly("back_blade_set.asm", copies: 6)
+  use front_blades = assembly("front_blade_set.asm", copies: 6)
+  use rays = assembly("ray_set.asm", copies: 12)
+  use back_pivots = part("rivet.part", copies: 6, length: 10 mm)
+  use front_pivots = part("rivet.part", copies: 6, length: 16 mm, stock: 16 mm)
+  use spacers = part("spacer.part", copies: 6)
+  joint swing_back = revolute(face.back_seats, back_blades.blade.pivot, same_way: true, follows: ring_turn, ratio: back_swing / ring_travel, at: 28.9420 deg, offset_a: place(origin: [0, 0, 0.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint swing_front = revolute(face.front_seats, front_blades.blade.pivot, same_way: true, follows: ring_turn, ratio: front_swing / ring_travel, at: 27.3342 deg, offset_a: place(origin: [0, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint slide_rays = prismatic(face.ray_lines, rays.ray.inner, same_way: true, follows: ring_turn, ratio: ray_travel / ring_travel, at: 14.4710 mm, offset_a: place(origin: [0, 0, 42 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_back_pivots = fixed(face.back_seats, back_pivots.under_head, same_way: true, offset_a: place(origin: [0, 0, 4.7 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_front_pivots = fixed(face.front_seats, front_pivots.under_head, same_way: true, offset_a: place(origin: [0, 0, 11.2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint slip_spacers = fixed(face.front_seats, spacers.rear, same_way: true, offset_a: place(origin: [0, 0, 0.1 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

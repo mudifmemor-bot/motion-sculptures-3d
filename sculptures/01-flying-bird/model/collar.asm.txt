@@ -1,0 +1,16 @@
+partdown 3
+assembly "Sliding collar" {
+  use yoke = part("yoke.part")
+  use pin_rod = part("pin.part", length: 14.1 mm)
+  joint glue_pin_rod = fixed(yoke.middle, pin_rod.start, same_way: true, offset_a: place(origin: [0, 0, -2.1 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use button_rod = part("button.part")
+  joint glue_button_rod = fixed(yoke.middle, button_rod.inner, same_way: true, offset_a: place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use pin_front = part("pin.part", length: 12.5 mm)
+  joint glue_pin_front = fixed(yoke.pin_front, pin_front.start, same_way: true, offset_a: place(origin: [0, 0, -9.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use button_front = part("button.part")
+  joint glue_button_front = fixed(yoke.pin_front, button_front.inner, same_way: true, offset_a: place(origin: [0, 0, -9.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use pin_back = part("pin.part", length: 12.5 mm)
+  joint glue_pin_back = fixed(yoke.pin_back, pin_back.start, same_way: true, offset_a: place(origin: [0, 0, -9.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use button_back = part("button.part")
+  joint glue_button_back = fixed(yoke.pin_back, button_back.inner, same_way: true, offset_a: place(origin: [0, 0, -9.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

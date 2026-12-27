@@ -1,0 +1,15 @@
+partdown 3
+part "Finial" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 20)
+  param dia = 30 mm in 28..32 mm "Diameter"
+  let sink = 4 mm
+  // A ball with a flat to print on, which caps the post.
+  sketch ball_plan on xz { half = path([0, 0], line([sqrt(dia * sink - sink * sink), 0]), arc([0, dia - sink], through: [dia / 2, dia / 2 - sink])) }
+  ball = revolve(ball_plan, axis: y)
+  post_hole = hole(ball.bottom, at: [0, 0], d: 12.2 mm, depth: 16 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(ball.bottom, at: [0, 0])
+}

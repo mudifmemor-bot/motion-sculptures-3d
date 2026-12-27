@@ -1,0 +1,20 @@
+partdown 3
+part "Hub" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 100)
+  param thick = 8 mm in 8..9 mm "Thickness"
+  param drop = 24 mm in 24..28 mm "Axle to the lower end"
+  // Teardrop that joins the bearing to the rod.
+  sketch plan on yz(-thick / 2) { outline = slot(from: [0, 0], to: [0, -drop + 6 mm], width: 18 mm, end_width: 12 mm) }
+  body = extrude(plan, thick)
+  // The bearing is glued in the middle of this hole.
+  seat = hole(body.right, at: [0, 0], d: 9.15 mm)
+  // The rod is glued in here.
+  frame lower = place(origin: [0, 0, -drop], z: [0, 0, -1], x: [1, 0, 0])
+  sketch rod_plan on xy(-drop) { socket = circle(d: 4.2 mm) }
+  rod_hole = cut(rod_plan, from: -12 mm, depth: 13 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rod_seat = place(origin: [0, 0, -12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.left, at: [0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Brass tube" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  param od = 7 mm in 6..9 mm "Outside diameter"
+  param length = 140 mm in 15..160 mm "Length"
+  let wall = 0.45 mm
+  designation "Brass tube, {od:mm} mm outside, 0.45 mm wall, cut to {length:mm} mm"
+  // Each size slides over the next one down.
+  sketch plan on xy { outline = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

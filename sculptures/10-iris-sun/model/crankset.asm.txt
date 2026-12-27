@@ -1,0 +1,15 @@
+partdown 3
+assembly "Crank" {
+  use shaft = part("shaft.part")
+  use disc = part("crank_disc.part")
+  use pin = part("link_pin.part", length: 17 mm)
+  use cap = part("button.part")
+  use arm = part("crank_arm.part")
+  use handle = part("handle.part")
+  joint glue_disc = fixed(shaft.rear, disc.rear, same_way: true)
+  joint glue_pin = fixed(disc.pin, pin.rear, same_way: true, offset_a: place(origin: [0, 0, -9 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_cap = fixed(pin.rear, cap.front, same_way: true, offset_a: place(origin: [0, 0, 2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  // why: the arm points with the crank pin, so the handle shows where the push is.
+  joint glue_arm = fixed(shaft.front, arm.front, same_way: true)
+  joint glue_handle = fixed(arm.grip, handle.inner, same_way: true)
+}

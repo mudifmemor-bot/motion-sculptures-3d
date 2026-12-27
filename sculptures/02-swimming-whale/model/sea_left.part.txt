@@ -1,0 +1,20 @@
+partdown 3
+part "Sea panel, left half" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 20)
+
+  // Half of a strip of waves, which is longer than a 256 mm bed. It also shields the top of the cams.
+  sketch sea_plan on xz(-3 mm) {
+    waves = path([141 mm, 0], line([-141 mm, 0]), line([-141.0 mm, 28.8 mm]), spline([[-129.2 mm, 29.3 mm], [-117.5 mm, 25.4 mm], [-105.8 mm, 21.6 mm], [-94.0 mm, 18.4 mm], [-82.2 mm, 14.5 mm], [-70.5 mm, 12.3 mm], [-58.8 mm, 16.4 mm], [-47.0 mm, 25.8 mm], [-35.2 mm, 32.7 mm], [-23.5 mm, 30.2 mm], [-11.8 mm, 20.7 mm], [0.0 mm, 13.2 mm], [11.8 mm, 12.7 mm], [23.5 mm, 16.6 mm], [35.2 mm, 20.4 mm], [47.0 mm, 23.6 mm], [58.8 mm, 27.5 mm], [70.5 mm, 29.7 mm], [82.2 mm, 25.6 mm], [94.0 mm, 16.2 mm], [105.8 mm, 9.3 mm], [117.5 mm, 11.8 mm], [129.2 mm, 21.3 mm], [141.0 mm, 28.8 mm]]))
+    side = rect(200 mm, 200 mm, center: [-100 mm, 0])
+    outline = waves & side
+  }
+  sea = extrude(sea_plan, 6 mm)
+  // Pocket at the back for a small key across the seam.
+  sketch key_plan on xz(0) { pocket = move(turn(offset(polygon([[-4.55 mm, -7.800000000000001 mm], [4.55 mm, -7.800000000000001 mm], [2.275 mm, 0], [4.55 mm, 7.800000000000001 mm], [-4.55 mm, 7.800000000000001 mm], [-2.275 mm, 0]]), 0.15 mm), 90 deg), by: [0, 6.5 mm]) }
+  key_pocket = cut(key_plan, depth: 5 mm)
+  frame print_bed = place(sea.back, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame key = place(origin: [0, 2.8 mm, 6.5 mm], z: [0, -1, 0], x: [0, 0, 1])
+}

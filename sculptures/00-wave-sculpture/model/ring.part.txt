@@ -1,0 +1,20 @@
+partdown 3
+part "Ring" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 15)
+
+  param radius = 18 mm in 16..120 mm "Radius to the middle of the ring"
+  param width = 8 mm in 7..8.2 mm "Width"
+  // Flat ring that rides on a pair of sticks.
+  sketch ring_plan on xy { ring = circle(r: radius + width / 2) - circle(r: radius - width / 2) }
+  ring = extrude(ring_plan, 9 mm)
+  rounded = fillet(edges(ring.top), 3 mm)
+  // Sockets for the tops of the sticks.
+  sketch socket_plan on xy(2.3 mm) { sockets = repeat(rect(6.3 mm, 6.3 mm), at: [[radius, 0], [-radius, 0]]) }
+  sockets = cut(socket_plan, depth: 4 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stick_right = place(origin: [radius, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stick_left = place(origin: [-radius, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

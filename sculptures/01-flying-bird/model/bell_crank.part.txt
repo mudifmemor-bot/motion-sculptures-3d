@@ -1,0 +1,23 @@
+partdown 3
+part "Bell crank" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 60)
+  param drive = 24 mm "Shoulder to link pin"
+  param droop = 25 deg in 20..30 deg "Angle of the driven arm below level"
+  param horn = 12 mm in 10..14 mm "Shoulder to push rod"
+  // Turns freely on the shoulder pin, and steers the outer wing.
+  sketch bell_plan on yz(-2 mm) {
+    hub = circle(d: 12 mm)
+    arm = slot(from: [0, 0], to: [drive * cos(droop), -drive * sin(droop)], width: 9 mm)
+    lever = slot(from: [0, 0], to: [0, -horn], width: 9 mm)
+    outline = hub + arm + lever - circle(d: 4.4 mm) - circle(d: 3.1 mm, center: [drive * cos(droop), -drive * sin(droop)]) - circle(d: 3.1 mm, center: [0, -horn])
+  }
+  bell = extrude(bell_plan, 4 mm)
+  frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame drive_link = place(origin: [4.5 mm, drive * cos(droop), -drive * sin(droop)], z: [1, 0, 0], x: [0, 1, 0])
+  frame horn_rod = place(origin: [-4.5 mm, 0, -horn], z: [1, 0, 0], x: [0, 1, 0])
+  frame drive_pin = place(origin: [0, drive * cos(droop), -drive * sin(droop)], z: [1, 0, 0], x: [0, 1, 0])
+  frame horn_pin = place(origin: [0, 0, -horn], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(bell.left, at: [0, 0])
+}

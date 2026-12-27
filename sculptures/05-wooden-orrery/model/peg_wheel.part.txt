@@ -1,0 +1,24 @@
+partdown 3
+part "Peg wheel with pegs" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 6, infill: 40)
+  param pegs: count = 14 in 8..14 "Pegs"
+  param peg_pitch = 14.137 mm in 14..14.3 mm "Spacing round the peg circle"
+  param thick = 6 mm in 5..6.5 mm "Thickness"
+  param bore = 10 mm in 9..10.2 mm "Bore"
+  let ring_r = pegs * peg_pitch / (2 * pi)
+  // Disc that holds the pegs.
+  sketch plan on xy { outline = circle(r: ring_r + 5 mm) - circle(d: bore + 0.2 mm) }
+  disc = extrude(plan, thick)
+  // Round-ended pegs, printed standing up with the wheel. They are the teeth of the crank drive.
+  sketch peg_plan on disc.top { pegs_all = spin(circle(d: 6 mm, center: [ring_r, 0]), count: pegs) }
+  peg = extrude(peg_plan, 10 mm)
+  peg_tips = fillet(edges(peg.end, peg.sides), 2.4 mm)
+  // Thickens the root of each peg, where it would snap first.
+  peg_roots = fillet(edges(peg.sides, disc.top), 0.8 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

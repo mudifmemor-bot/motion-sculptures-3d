@@ -1,0 +1,23 @@
+partdown 3
+part "Side panel" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 15)
+
+  param height = 227 mm in 220..235 mm "Height"
+  param depth = 114 mm in 112..114 mm "Depth"
+  param thick = 9 mm in 8..9 mm "Thickness"
+  param shaft_up = 95 mm in 90..100 mm "Shaft height"
+  param bore_d = 10.6 mm in 10.4..11 mm "Shaft hole"
+  // Upright that carries the shaft and both guide plates. It prints lying on its outer face.
+  sketch panel_plan on yz(-thick / 2) { outline = rect(depth, height, center: [0, height / 2]) }
+  panel = extrude(panel_plan, thick)
+  // Ledge for the lower guide plate, printed as one piece with the panel.
+  sketch ledge_plan on panel.left { ledge = rect(depth, 14 mm, center: [0, 166 mm]) }
+  ledge = extrude(ledge_plan, 7 mm)
+  // The shaft turns freely in this hole.
+  shaft_hole = hole(panel.right, at: [0, shaft_up], d: bore_d)
+  frame print_bed = place(panel.right, at: [0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing = place(origin: [thick / 2, 0, shaft_up], z: [1, 0, 0], x: [0, 1, 0])
+}

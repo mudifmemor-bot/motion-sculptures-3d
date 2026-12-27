@@ -1,0 +1,24 @@
+partdown 3
+part "Mast and sails" {
+  material "PLA"
+  color "#f3ead6"
+  made by print(walls: 4, infill: 40)
+  param dia = 8 mm in 7.8..8.2 mm "Mast diameter"
+  param length = 122 mm in 110..130 mm "Mast length"
+  param thick = 3 mm in 2..3 mm "Sail thickness"
+  // The mast, with a flat along its back to lie on the bed.
+  sketch rod_plan on xy { rod = circle(d: dia) }
+  rod = extrude(rod_plan, length)
+  flat = cut(below: xz(-3 mm))
+  // The sails lie flat on the bed. All above them is mast, so a filament change there gives it its own color.
+  sketch sail_plan on xz(-3 mm) {
+    mainsail = path([0, 27 mm], line([-50 mm, 27 mm]), spline([[-37 mm, 60 mm], [-19 mm, 90 mm], [0, 112 mm]]))
+    jib = path([0, 27 mm], line([42 mm, 27 mm]), spline([[27 mm, 52 mm], [12 mm, 78 mm], [0, 97 mm]]))
+    outline = mainsail + jib
+  }
+  sails = extrude(sail_plan, thick)
+  color rod.sides "#d9a860"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(sails.back, at: [0, 0])
+}

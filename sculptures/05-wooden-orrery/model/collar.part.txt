@@ -1,0 +1,13 @@
+partdown 3
+part "Idler cap" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 4, infill: 100)
+  param length = 3 mm
+  // Keeps the idler down on its pin.
+  sketch plan on xy { outline = circle(d: 9 mm) - circle(d: 5.2 mm) }
+  ring = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

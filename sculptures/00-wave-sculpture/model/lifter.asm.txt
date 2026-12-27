@@ -1,0 +1,9 @@
+partdown 3
+assembly "Ring on two sticks" {
+  param radius = 18 mm in 16..120 mm "Radius to the middle of the ring"
+  use ring = part("ring.part", radius: radius)
+  use stick_right = part("stick.part")
+  use stick_left = part("stick.part")
+  joint glue_right = fixed(ring.stick_right, stick_right.upper, same_way: true)
+  joint glue_left = fixed(ring.stick_left, stick_left.upper, same_way: true)
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Tail fluke" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 25)
+  // One flat piece. Whales beat their tails up and down.
+  sketch fluke_plan on xy {
+    half = path([0, 0], line([0, 9 mm]), line([14 mm, 9 mm]), spline([[22 mm, 20 mm], [34 mm, 38 mm], [46 mm, 53 mm]]), arc([49 mm, 50 mm], through: [49 mm, 53 mm]), spline([[47 mm, 34 mm], [44 mm, 16 mm], [35 mm, 0]]))
+    outline = half + mirror(half, across: x)
+  }
+  fluke = extrude(fluke_plan, 6 mm)
+  soft = fillet(edges(fluke.top, fluke.sides), 1.5 mm)
+  foot_edge = chamfer(edges(fluke.bottom, fluke.sides), 0.6 mm)
+  frame print_bed = place(fluke.bottom, at: [0, 0])
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

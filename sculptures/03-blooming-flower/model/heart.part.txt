@@ -1,0 +1,13 @@
+partdown 3
+part "Flower heart" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 2, infill: 15)
+  param dia = 30 mm in 29..32 mm "Diameter"
+  // A ready-made half ball that closes the top of the stem.
+  sketch dome_plan on xz { half = path([0, 0], line([dia / 2, 0]), arc([0, dia / 2], center: [0, 0], way: ccw)) }
+  dome = revolve(dome_plan, axis: y)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

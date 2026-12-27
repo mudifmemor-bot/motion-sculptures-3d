@@ -1,0 +1,13 @@
+partdown 3
+part "Crank shaft" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "Beech dowel, 10 mm, cut to {length:mm} mm"
+  param length = 67 mm in 66..68 mm "Length"
+  // Runs from the rear disc through both panels to the crank arm.
+  sketch plan on xz { rod = circle(d: 10 mm) }
+  rod = extrude(plan, length)
+  frame rear = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame front = place(origin: [0, -length, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

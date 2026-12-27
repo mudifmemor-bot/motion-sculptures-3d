@@ -1,0 +1,20 @@
+partdown 3
+part "Crank arm" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+
+  param length = 50 mm in 40..60 mm "Crank radius"
+  // Lever between the shaft and the handle.
+  sketch arm_plan on yz { outline = slot(from: [0, 0], to: [0, length], width: 22 mm) }
+  arm = extrude(arm_plan, 12 mm)
+  bores = hole(arm.right, at: [[0, 0], [0, length]], d: 10.3 mm)
+  // An M3 grub screw here bears on a flat filed on the shaft.
+  frame lower_end = place(origin: [6 mm, 0, -11 mm], z: [0, 0, -1], x: [1, 0, 0])
+  grub = hole(lower_end, at: [0, 0], d: 2.8 mm, depth: 7 mm)
+  soft = fillet(edges(arm.right, arm.sides), 1.5 mm)
+  foot_edge = chamfer(edges(arm.left, arm.sides), 0.6 mm)
+  frame print_bed = place(arm.left, at: [0, 0])
+  frame hub = place(origin: [12 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame grip = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 0, 1])
+}

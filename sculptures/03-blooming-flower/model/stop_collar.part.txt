@@ -1,0 +1,13 @@
+partdown 3
+part "Stop collar" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 4, infill: 100)
+  param length = 7.5 mm in 5..8 mm "Length"
+  // Glued to the shaft beside each panel, so that it can't slide sideways.
+  sketch ring_plan on yz(-length / 2) { ring = circle(d: 18 mm) - circle(d: 10.2 mm) }
+  ring = extrude(ring_plan, length)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  // This face goes on the print bed.
+  frame print_bed = place(ring.left, at: [0, 0])
+}

@@ -1,0 +1,35 @@
+partdown 3
+part "Base, right" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 3, infill: 15)
+  param length = 330 mm in 320..345 mm "Length"
+  param depth = 186 mm in 180..200 mm "Depth"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  param groove = 5 mm in 4..7 mm "Groove depth"
+  // The heavy foot that keeps the piece steady while it is cranked.
+  sketch base_plan on xy { outline = rect(length, depth, center: [0, 12 mm], corner: 32 mm) }
+  slab = extrude(base_plan, thick)
+  // Two shallow grooves locate the plates while the glue sets.
+  sketch groove_plan on slab.top {
+    front = rect(300.8 mm, 9.4 mm, center: [0, -61 mm])
+    back = rect(300.8 mm, 9.4 mm, center: [0, 85 mm])
+  }
+  grooves = cut(groove_plan, depth: groove)
+  // Takes the sharp arris off the rim.
+  rim = fillet(edges(slab.top, slab.sides), 2 mm)
+  frame seat_front = place(origin: [0, -61 mm, thick - groove], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_back = place(origin: [0, 85 mm, thick - groove], z: [0, 0, 1], x: [1, 0, 0])
+  param play = 0.2 mm in 0.1..0.3 mm "Gap in the glued joint"
+  // Too long for the printer, so it is printed in two pieces that lock together and are glued.
+  sketch seam_plan on xy {
+    tab_0 = polygon([[-1 mm, -54 mm], [10 mm, -57 mm], [10 mm, -43 mm], [-1 mm, -46 mm]], corner: 1 mm)
+    tab_1 = polygon([[-1 mm, 8 mm], [10 mm, 5 mm], [10 mm, 19 mm], [-1 mm, 16 mm]], corner: 1 mm)
+    tab_2 = polygon([[-1 mm, 66 mm], [10 mm, 63 mm], [10 mm, 77 mm], [-1 mm, 74 mm]], corner: 1 mm)
+    gone = rect(400 mm, 700 mm, center: [-200.0 mm, 50.0 mm]) + offset(tab_0 + tab_1 + tab_2, play)
+  }
+  seam = cut(seam_plan)
+  frame mate = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(slab.bottom, at: [0, 0])
+}

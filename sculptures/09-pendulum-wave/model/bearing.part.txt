@@ -1,0 +1,20 @@
+partdown 3
+part "Ball bearing" {
+  material "440C stainless" (density: 7650 kg/m3)
+  color "#c9ccd0"
+  bought
+  mass 1 g
+  designation "684ZZ ball bearing, 4 × 9 × 4 mm"
+  // Drawn as one ring. The real one has balls between two rings.
+  sketch section on yz(-2 mm) { outer = circle(d: 9 mm)
+    bore = circle(d: 4 mm)
+    ring = outer - bore }
+  ring = extrude(section, 4 mm)
+  // Shows the shield between the rings.
+  sketch shield_plan on ring.right { a = circle(d: 7.6 mm)
+    b = circle(d: 5.6 mm)
+    shield = a - b }
+  shield_right = cut(shield_plan, depth: 0.3 mm)
+  shield_left = mirror(shield_right, across: yz)
+  frame bore = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Bow-tie key" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 40)
+
+  param thick = 7.6 mm in 3..8 mm "Thickness"
+  // Glued into the matching pockets on both sides of a seam.
+  sketch key_plan on xy { outline = polygon([[-7 mm, -12 mm], [7 mm, -12 mm], [3.5 mm, 0], [7 mm, 12 mm], [-7 mm, 12 mm], [-3.5 mm, 0]]) }
+  key = extrude(key_plan, thick)
+  foot_edge = chamfer(edges(key.bottom, key.sides), 0.4 mm)
+  frame print_bed = place(key.bottom, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

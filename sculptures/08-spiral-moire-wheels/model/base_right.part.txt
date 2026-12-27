@@ -1,0 +1,36 @@
+partdown 3
+part "Base, right" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 3, infill: 12)
+  param length = 306 mm in 296..330 mm "Length"
+  param depth = 160 mm in 150..180 mm "Depth"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  param groove = 5 mm in 4..7 mm "Groove depth"
+  param play = 0.2 mm in 0.1..0.3 mm "Gap in the glued joint"
+  // The heavy foot that keeps the tall wheels steady.
+  sketch base_plan on xy { outline = rect(length, depth, center: [32 mm, 10 mm], corner: 30 mm) }
+  slab = extrude(base_plan, thick)
+  // Grooves hold the two plates, and the plates bridge the joint.
+  sketch groove_plan on slab.top {
+    front = rect(248.6 mm, 9.4 mm, center: [40 mm, 4.5 mm])
+    back_left = rect(40.8 mm, 9.4 mm, center: [0, 44.5 mm])
+    back_right = rect(40.8 mm, 9.4 mm, center: [152 mm, 44.5 mm])
+  }
+  grooves = cut(groove_plan, depth: groove)
+  // Takes the sharp arris off the rim.
+  rim = fillet(edges(slab.top, slab.sides), 2 mm)
+  // Printed in two pieces that lock together and are glued.
+  sketch seam_plan on xy {
+    tab_0 = polygon([[74 mm, -49 mm], [85 mm, -52 mm], [85 mm, -38 mm], [74 mm, -41 mm]], corner: 1 mm)
+    tab_1 = polygon([[74 mm, 16 mm], [85 mm, 13 mm], [85 mm, 27 mm], [74 mm, 24 mm]], corner: 1 mm)
+    tab_2 = polygon([[74 mm, 66 mm], [85 mm, 63 mm], [85 mm, 77 mm], [74 mm, 74 mm]], corner: 1 mm)
+    gone = rect(375 mm, 400 mm, center: [-112.5 mm, 0.0 mm]) + offset(tab_0 + tab_1 + tab_2, play)
+  }
+  seam = cut(seam_plan)
+  frame seat_front = place(origin: [0, 4.5 mm, thick - groove], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_back = place(origin: [0, 44.5 mm, thick - groove], z: [0, 0, 1], x: [1, 0, 0])
+  frame mate = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(slab.bottom, at: [0, 0])
+}

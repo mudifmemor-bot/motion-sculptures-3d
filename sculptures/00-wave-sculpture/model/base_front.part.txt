@@ -1,0 +1,29 @@
+partdown 3
+part "Base wedge, plain" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 10)
+
+  param dia = 330 mm in 320..340 mm "Base diameter"
+  param thick = 18 mm in 15..21 mm "Base thickness"
+  let bow = [[-7 mm, -12 mm], [7 mm, -12 mm], [3.5 mm, 0], [7 mm, 12 mm], [-7 mm, 12 mm], [-3.5 mm, 0]]
+  // One of four wedges. The whole foot is wider than a 256 mm bed.
+  sketch wedge_plan on xy {
+    whole = circle(d: dia)
+    quarter = polygon([[0, 0], [240 mm, 240 mm], [-240 mm, 240 mm]])
+    outline = whole & quarter
+  }
+  wedge = extrude(wedge_plan, thick)
+
+  // Pockets underneath for the bow-tie keys that pull the wedges together.
+  sketch key_plan on xy(8 mm) {
+    key = offset(polygon(bow), 0.15 mm)
+    a = turn(repeat(key, at: [[60 mm, 0], [128 mm, 0]]), 45 deg)
+    b = turn(repeat(key, at: [[60 mm, 0], [128 mm, 0]]), 135 deg)
+    pockets = a + b
+  }
+  key_pockets = cut(key_plan, depth: 8 mm)
+  frame print_bed = place(wedge.bottom, at: [0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

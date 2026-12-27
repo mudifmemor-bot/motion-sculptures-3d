@@ -1,0 +1,13 @@
+partdown 3
+part "Hinge spacer" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 60)
+  param length = 10.4 mm "Length"
+  // Glued beside a hinge plate, so that it can't wobble.
+  sketch spacer_plan on yz { disc = circle(d: 12 mm) }
+  spacer = extrude(spacer_plan, length)
+  bore = hole(spacer.right, at: [0, 0], d: 4.4 mm)
+  frame start = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(spacer.left, at: [0, 0])
+}

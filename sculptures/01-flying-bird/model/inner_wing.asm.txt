@@ -1,0 +1,14 @@
+partdown 3
+assembly "Inner wing with ribs" {
+  use skin = part("wing_skin.part")
+  use rib_front = part("wing_rib.part")
+  use rib_rear = part("wing_rib.part")
+  joint glue_front = fixed(skin.shoulder, rib_front.shoulder, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -17 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_rear = fixed(skin.shoulder, rib_rear.shoulder, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 17 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use elbow_pin = part("pin.part", length: 40 mm, dia: 4 mm)
+  joint glue_elbow = fixed(skin.shoulder, elbow_pin.start, same_way: true, offset_a: place(origin: [72 mm, 0 mm, -20 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use pin = part("pin.part", length: 12.5 mm)
+  joint glue_pin = fixed(skin.shoulder, pin.start, same_way: true, offset_a: place(origin: [20 mm, 0 mm, -20 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use button = part("button.part")
+  joint glue_button = fixed(skin.shoulder, button.inner, same_way: true, offset_a: place(origin: [20 mm, 0 mm, -9.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

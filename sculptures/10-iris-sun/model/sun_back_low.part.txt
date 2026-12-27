@@ -1,0 +1,35 @@
+partdown 3
+part "Back panel, hill" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 3, infill: 20)
+  param radius = 112 mm in 112..114 mm "Sun radius"
+  param thick = 9 mm in 9..10 mm "Thickness"
+  // Low hill that stands in the base and carries the round back.
+  sketch plan on xz {
+    disc = circle(r: radius)
+    hill = path([-138 mm, -154 mm], line([138 mm, -154 mm]), line([138 mm, -84 mm]), spline([[124 mm, -74 mm], [105 mm, -76 mm], [80 mm, -83 mm], [45 mm, -98 mm], [5 mm, -106 mm], [-40 mm, -103 mm], [-85 mm, -99 mm], [-138 mm, -114 mm]]))
+    tab = polygon([[-7 mm, -87 mm], [7 mm, -87 mm], [10 mm, -100 mm], [-10 mm, -100 mm]])
+    tabs = repeat(tab, at: [[-32 mm, 0], [32 mm, 0]])
+    over = rect(148 mm, 300 mm, center: [0, 150 mm - 88.1 mm])
+    lower = rect(400 mm, 200 mm, center: [0, -188.1 mm])
+    outline = (hill - over) + (disc & lower) - offset(tabs, 0.15 mm)
+  }
+  panel = extrude(plan, thick)
+  // Lowest part of the wall round the slotted ring.
+  sketch rim_plan on xz(thick) {
+    edge_ring = circle(r: radius) - circle(r: 103.2 mm)
+    tab = polygon([[-7 mm, -87 mm], [7 mm, -87 mm], [10 mm, -100 mm], [-10 mm, -100 mm]])
+    tabs = repeat(tab, at: [[-32 mm, 0], [32 mm, 0]])
+    lower = rect(400 mm, 200 mm, center: [0, -188.1 mm])
+    wall = (edge_ring & lower) - offset(tabs, 0.15 mm)
+  }
+  rim = extrude(rim_plan, 7 mm)
+  // The crank shaft turns in this hole.
+  shaft_hole = hole(panel.back, at: [-118.00 mm, -100.00 mm], d: 10.6 mm)
+  // Pilot hole for the lowest screw.
+  pilot = hole(rim.front.near([107.25 mm * cos(279 deg), -thick - 7 mm, 107.25 mm * sin(279 deg)]), at: [107.25 mm * cos(279 deg), 107.25 mm * sin(279 deg)], d: 2.6 mm, depth: 14 mm)
+  frame seat = place(origin: [0, 0, -154 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -110 mm], z: [0, 1, 0], x: [0.7071068, 0, 0.7071068])
+}

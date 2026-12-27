@@ -1,0 +1,6 @@
+partdown 3
+assembly "Centre button on its stick" {
+  use button = part("button.part")
+  use stick = part("stick.part")
+  joint glue = fixed(button.under, stick.upper, same_way: true)
+}

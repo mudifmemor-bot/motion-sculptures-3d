@@ -1,0 +1,14 @@
+partdown 3
+part "Brass ball" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Brass ball knob, {dia:mm} mm, M4 thread"
+  param dia = 20 mm in 18..20 mm "Diameter"
+  // The weight. Turning it on the thread tunes the swing.
+  sketch half on xz { side = path([0, -dia / 2], arc([0, dia / 2], center: [0, 0], way: ccw)) }
+  ball = revolve(half, axis: y)
+  sketch mouth on xy(dia / 2) { thread = circle(d: 4 mm) }
+  thread_hole = cut(mouth, depth: 12 mm)
+  frame seat = place(origin: [0, 0, dia / 2 - 9 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

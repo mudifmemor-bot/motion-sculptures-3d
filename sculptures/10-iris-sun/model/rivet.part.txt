@@ -1,0 +1,16 @@
+partdown 3
+part "Brass rivet" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  param length = 10 mm in 8..32 mm "Length under the head"
+  param stock = 10 mm in 10..32 mm "Length to buy"
+  designation "Solid brass rivet, flat head, 4 × {stock:mm} mm"
+  // Round shank with a flat head in front.
+  sketch shank_plan on xz(-length) { shank = circle(d: 4 mm) }
+  shank = extrude(shank_plan, length)
+  sketch head_plan on xz { head = circle(d: 8 mm) }
+  head = extrude(head_plan, 1.5 mm)
+  soft = fillet(edges(head.front, head.sides), 0.5 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Cheek" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 20)
+  param width = 60 mm in 50..60 mm "Width"
+  param height = 86 mm "Height, with the 5 mm in the base"
+  param axle = 49 mm "Height of the shaft hole"
+  // Waisted sides, so that the crankwork shows.
+  sketch cheek_plan on yz(-4.5 mm) {
+    outline = path([-width / 2, 0], line([width / 2, 0]), line([width / 2, 12 mm]), arc([width / 2, height - 6 mm], through: [width / 2 - 8 mm, height / 2]), line([width / 2, height]), line([-width / 2, height]), line([-width / 2, height - 6 mm]), arc([-width / 2, 12 mm], through: [-width / 2 + 8 mm, height / 2]))
+  }
+  cheek = extrude(cheek_plan, 9 mm)
+  // The shaft turns in this hole.
+  bearing = hole(cheek.right, at: [0, axle], d: 10.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer = place(origin: [4.5 mm, 0, axle], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(cheek.left, at: [0, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "Earth arm" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 4, infill: 30)
+  param radius = 118 mm in 118..119 mm "Orbit radius"
+  param wheel_x = 60 mm in 60..60.2 mm "Centre to the moon wheel"
+  param thick = 9 mm in 8..9.5 mm "Thickness"
+  param mod = 2 mm in 1.9..2.1 mm "Tooth size of the moon gears"
+  // The idler sits where it meshes with both of its neighbours.
+  let gap = radius - wheel_x
+  let r1 = mod * 24
+  let r2 = mod * 12
+  let ix = (r1 * r1 - r2 * r2 + gap * gap) / (2 * gap)
+  let iy = sqrt(r1 * r1 - ix * ix)
+  // Long arm with a lobe for the idler and a tail for the weight.
+  sketch plan on xy { main = slot(from: [-48 mm, 0], to: [radius, 0], width: 22 mm)
+    lobe = slot(from: [wheel_x, 0], to: [wheel_x + ix, iy], width: 18 mm)
+    back = slot(from: [wheel_x + ix, iy], to: [radius, 0], width: 18 mm)
+    pad = circle(d: 32 mm, center: [-48 mm, 0])
+    fill = polygon([[wheel_x, 0], [wheel_x + ix, iy], [radius, 0]])
+    outline = round(main + lobe + back + pad + fill, 4 mm) }
+  arm = extrude(plan, thick)
+  // Glued to the outer tube.
+  tube_hole = hole(arm.top, at: [0, 0], d: 9.2 mm)
+  // The moon wheel's rod turns here.
+  wheel_hole = hole(arm.top, at: [wheel_x, 0], d: 5.5 mm)
+  // The two fixed rods are glued in.
+  pin_holes = hole(arm.top, at: [[wheel_x + ix, iy], [radius, 0]], d: 5.2 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wheel_axis = place(origin: [wheel_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame idler_axis = place(origin: [wheel_x + ix, iy, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame earth_axis = place(origin: [radius, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame weight_seat = place(origin: [-48 mm, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(arm.bottom, at: [0, 0])
+}

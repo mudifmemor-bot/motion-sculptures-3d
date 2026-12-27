@@ -1,0 +1,16 @@
+partdown 3
+assembly "Outer wing with rib" {
+  use skin = part("outer_skin.part")
+  use tip = part("wing_tip.part")
+  use rib = part("outer_rib.part")
+  joint glue_tip = fixed(skin.elbow, tip.elbow, same_way: true)
+  joint glue_rib = fixed(skin.elbow, rib.elbow, same_way: true)
+  use spacer_front = part("spacer.part")
+  use spacer_rear = part("spacer.part")
+  joint glue_spacer_front = fixed(skin.elbow, spacer_front.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -13.4 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint glue_spacer_rear = fixed(skin.elbow, spacer_rear.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use pin = part("pin.part", length: 12.5 mm)
+  joint glue_pin = fixed(skin.elbow, pin.start, same_way: true, offset_a: place(origin: [0 mm, -12 mm, -9.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use button = part("button.part")
+  joint glue_button = fixed(skin.elbow, button.inner, same_way: true, offset_a: place(origin: [0 mm, -12 mm, -9.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Spacer post" {
+  material "Beech" (density: 720 kg/m3)
+  color "#d9a860"
+  bought
+  designation "10 mm beech dowel or aluminium rod, cut to {length:mm} mm"
+  param length = 45.5 mm in 44..46 mm "Length"
+  // Holds the two plates the right distance apart.
+  sketch rod_plan on xz(-49 mm) { rod = circle(d: 10 mm) }
+  rod = extrude(rod_plan, length)
+  frame middle = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

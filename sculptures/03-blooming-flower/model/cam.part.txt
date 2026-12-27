@@ -1,0 +1,18 @@
+partdown 3
+part "Cam disc" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param dia = 48 mm in 46..50 mm "Cam diameter"
+  param throw = 13 mm in 12..13 mm "Offset of the bore"
+  param thick = 12 mm in 9..14 mm "Thickness"
+  // A plain round disc. It lifts because it is bored off centre.
+  sketch disc_plan on yz(-thick / 2) { disc = circle(d: dia, center: [0, throw]) }
+  disc = extrude(disc_plan, thick)
+  // Glued onto the shaft here.
+  bore = hole(disc.right, at: [0, 0], d: 10.2 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame middle = place(origin: [0, 0, throw], z: [1, 0, 0], x: [0, 1, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(disc.left, at: [0, 0])
+}

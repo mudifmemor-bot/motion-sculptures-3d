@@ -1,0 +1,6 @@
+partdown 3
+assembly "Ray with its pin" {
+  use ray = part("ray.part")
+  use pin = part("ray_pin.part")
+  joint glue_pin = fixed(ray.pin_seat, pin.front, same_way: true)
+}

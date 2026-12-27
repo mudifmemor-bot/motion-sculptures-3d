@@ -1,0 +1,31 @@
+partdown 3
+part "Inner petal rib" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param thick = 6 mm in 6..6 mm "Thickness"
+  param reach = 86 mm in 80..90 mm "Hinge to tip"
+  // The rib runs up the middle of the petal, and the horn hangs below the hinge.
+  sketch rib_plan on xz(-thick / 2) {
+    rib = slot(from: [0, 0], to: [reach - 1.5 mm, 0], width: 9 mm, end_width: 3 mm)
+    horn = slot(from: [0, 0], to: [0 mm, -31 mm], width: 9 mm, end_width: 8 mm)
+    gusset = polygon([[0, 0], [16 mm, -2 mm], [0 mm, -18 mm]])
+  }
+  rib = extrude(rib_plan, thick)
+  // Thins the tip from one side only, so that the other side lies flat on the bed.
+  sketch tip_plan on xy {
+    far_side = polygon([[reach - 14 mm, -3.1 mm], [reach + 1 mm, 0.4 mm], [reach + 1 mm, -3.1 mm]])
+    one_side = far_side
+  }
+  tip = cut(tip_plan)
+  // Turns on the hub's pin.
+  hinge_hole = hole(rib.front, at: [0, 0], d: 3.4 mm)
+  // The link is screwed on here.
+  link_hole = hole(rib.front, at: [0 mm, -31 mm], thread: "M3")
+  frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame horn = place(origin: [0 mm, -5.5 mm, -31 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame left = place(origin: [0, thick / 2, -1.5 mm], z: [0, -sin(15 deg), cos(15 deg)], x: [1, 0, 0])
+  frame right = place(origin: [0, -thick / 2, -1.5 mm], z: [0, sin(15 deg), cos(15 deg)], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(rib.back, at: [0, 0])
+}

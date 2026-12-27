@@ -1,0 +1,13 @@
+partdown 3
+part "Tail fan" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 3, infill: 25)
+  // Three broad feathers, glued into the slot in the tail.
+  sketch fan_plan on xy(2 mm) {
+    outline = path([62 mm, -10 mm], line([84 mm, -11 mm]), line([112 mm, -26 mm]), arc([118 mm, -9 mm], through: [118 mm, -18 mm]), arc([118 mm, 9 mm], through: [122 mm, 0]), arc([112 mm, 26 mm], through: [118 mm, 18 mm]), line([84 mm, 11 mm]), line([62 mm, 10 mm]))
+  }
+  fan = extrude(fan_plan, 4 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(fan.bottom, at: [0, 0])
+}

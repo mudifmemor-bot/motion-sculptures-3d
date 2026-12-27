@@ -1,0 +1,19 @@
+partdown 3
+part "Crank arm" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 40)
+  param length = 38 mm in 34..40 mm "Crank radius"
+  param width = 20 mm in 18..22 mm "Width"
+  param thick = 12 mm in 9..12 mm "Thickness"
+  // Lever between the shaft and the handle.
+  sketch plan on xy { outline = slot(from: [0, 0], to: [length, 0], width: width) }
+  arm = extrude(plan, thick)
+  // Both dowels are glued in.
+  bores = hole(arm.top, at: [[0, 0], [length, 0]], d: 10.2 mm)
+  soft = fillet(edges(arm.top, arm.sides), 1.5 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame grip = place(origin: [length, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(arm.bottom, at: [0, 0])
+}

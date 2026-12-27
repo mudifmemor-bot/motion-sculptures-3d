@@ -1,0 +1,84 @@
+partdown 3
+assembly "Flying bird, print edition" {
+  use base = part("base.part")
+  use cheek_left = part("cheek.part")
+  use cheek_right = part("cheek.part")
+  joint glue_cheek_left = fixed(base.seat_left, cheek_left.foot, same_way: true)
+  joint glue_cheek_right = fixed(base.seat_right, cheek_right.foot, same_way: true)
+  use plate = part("top_plate.part")
+  frame plate_place = place(origin: [0, 0, 99 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint glue_plate = fixed(plate_place, plate.under, same_way: true)
+  use post_block = part("post_block.part")
+  joint glue_block = fixed(plate.under, post_block.top, same_way: true)
+  use post = part("post.part")
+  frame post_place = place(origin: [0, 0, 82 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint glue_post = fixed(post_place, post.foot, same_way: true)
+  use boss = part("boss.part")
+  joint glue_boss = fixed(cheek_right.outer, boss.back, same_way: true)
+
+  // The one input. Turning it either way works, but this way the wing tips lag as a real bird's do.
+  use crankshaft = assembly("crankshaft.asm")
+  frame shaft_line = place(origin: [0, 0, 62 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint crank = revolute(shaft_line, crankshaft.shaft.middle, same_way: true, at: 0 deg)
+
+  // The bird slides up and down on the post.
+  use body = assembly("body.asm")
+  frame body_place = place(origin: [0, 0, 210 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint bob = prismatic(body_place, body.core.lift, same_way: true, free: true, at: -8.774 mm)
+  use rod_body = part("rod.part", length: 110 mm)
+  joint rod_body_turn = revolute(crankshaft.body_disc.middle, rod_body.big_end, same_way: true, free: true, at: -152.605 deg)
+  close lift_body = revolute(rod_body.small_end, body.core.wrist, same_way: true)
+
+  // A collar slides below it, 60 degrees ahead.
+  use collar = assembly("collar.asm")
+  frame collar_place = place(origin: [0, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint slide = prismatic(collar_place, collar.yoke.lift, same_way: true, free: true, at: -8.834 mm)
+  use rod_collar = part("rod.part", length: 72 mm)
+  joint rod_collar_turn = revolute(crankshaft.collar_disc.middle_turned, rod_collar.big_end, same_way: true, free: true, at: 153.982 deg)
+  close lift_collar = revolute(rod_collar.small_end, collar.yoke.rod_pin, same_way: true)
+
+  // The front wing. The body rises and falls, while a link holds the wing's arm to a still lug. So the wing flaps.
+  use lug_pin_front = part("pin.part")
+  joint glue_lug_pin_front = fixed(plate.pin_front, lug_pin_front.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -3 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use inner_front = assembly("inner_wing.asm", mirror: xz)
+  joint flap_front = revolute(body.core.shoulder_front, inner_front.skin.shoulder, same_way: true, free: true, at: -32.513 deg)
+  use still_link_front = part("link.part", length: 94 mm)
+  joint swing_front = revolute(plate.link_front, still_link_front.low, same_way: true, free: true, at: -1.301 deg)
+  close hold_front = revolute(still_link_front.high, inner_front.skin.link_pin, same_way: true)
+  use lug_button_front = part("button.part")
+  joint glue_lug_button_front = fixed(plate.pin_front, lug_button_front.inner, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 7.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  // The bell crank turns on the same hinge. The collar moves it later in the turn, and a push rod passes that on to the outer wing.
+  use bell_front = assembly("bell.asm", mirror: xz)
+  joint rock_front = revolute(body.core.shoulder_front, bell_front.bell.shoulder, same_way: true, free: true, at: -3.563 deg, offset_a: place(origin: [0 mm, 0 mm, -1 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use collar_link_front = part("link.part", length: 67.5 mm)
+  joint lean_front = revolute(collar.yoke.link_front, collar_link_front.low, same_way: true, free: true, at: 4.537 deg)
+  close push_front = revolute(collar_link_front.high, bell_front.bell.drive_link, same_way: true)
+  use outer_front = assembly("outer_wing.asm", mirror: xz)
+  joint fold_front = revolute(inner_front.skin.elbow, outer_front.skin.elbow, same_way: true, free: true, at: 28.950 deg)
+  use push_rod_front = part("link.part", length: 72 mm, width: 8 mm)
+  joint steer_front = revolute(bell_front.bell.horn_rod, push_rod_front.low, same_way: true, free: true, at: -118.950 deg)
+  close tie_front = revolute(push_rod_front.high, outer_front.skin.horn, same_way: true)
+
+  // The back wing. The body rises and falls, while a link holds the wing's arm to a still lug. So the wing flaps.
+  use lug_pin_back = part("pin.part")
+  joint glue_lug_pin_back = fixed(plate.pin_back, lug_pin_back.start, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -3 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use inner_back = assembly("inner_wing.asm")
+  joint flap_back = revolute(body.core.shoulder_back, inner_back.skin.shoulder, same_way: true, free: true, at: 32.513 deg)
+  use still_link_back = part("link.part", length: 94 mm)
+  joint swing_back = revolute(plate.link_back, still_link_back.low, same_way: true, free: true, at: 1.301 deg)
+  close hold_back = revolute(still_link_back.high, inner_back.skin.link_pin, same_way: true)
+  use lug_button_back = part("button.part")
+  joint glue_lug_button_back = fixed(plate.pin_back, lug_button_back.inner, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 7.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  // The bell crank turns on the same hinge. The collar moves it later in the turn, and a push rod passes that on to the outer wing.
+  use bell_back = assembly("bell.asm")
+  joint rock_back = revolute(body.core.shoulder_back, bell_back.bell.shoulder, same_way: true, free: true, at: 3.563 deg, offset_a: place(origin: [0 mm, 0 mm, -1 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use collar_link_back = part("link.part", length: 67.5 mm)
+  joint lean_back = revolute(collar.yoke.link_back, collar_link_back.low, same_way: true, free: true, at: -4.537 deg)
+  close push_back = revolute(collar_link_back.high, bell_back.bell.drive_link, same_way: true)
+  use outer_back = assembly("outer_wing.asm")
+  joint fold_back = revolute(inner_back.skin.elbow, outer_back.skin.elbow, same_way: true, free: true, at: -28.950 deg)
+  use push_rod_back = part("link.part", length: 72 mm, width: 8 mm)
+  joint steer_back = revolute(bell_back.bell.horn_rod, push_rod_back.low, same_way: true, free: true, at: -61.050 deg)
+  close tie_back = revolute(push_rod_back.high, outer_back.skin.horn, same_way: true)
+
+}

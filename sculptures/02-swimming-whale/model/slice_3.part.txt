@@ -1,0 +1,26 @@
+partdown 3
+part "Slice 3, front fins" {
+  material "PLA"
+  color "#efdfbb"
+  made by print(walls: 2, infill: 12)
+  // One slice of the body. It prints standing on its larger end.
+  sketch section_1 on yz(-11.75 mm) { outline = spline([[31.53 mm, 0.01 mm], [27.82 mm, 17.00 mm], [17.25 mm, 27.40 mm], [0.00 mm, 31.05 mm], [-17.25 mm, 27.40 mm], [-27.82 mm, 17.00 mm], [-31.53 mm, 0.01 mm], [-27.82 mm, -16.98 mm], [-17.25 mm, -27.38 mm], [-0.00 mm, -31.03 mm], [17.25 mm, -27.38 mm], [27.82 mm, -16.98 mm]]) }
+  sketch section_2 on yz(0 mm) { outline = spline([[31.86 mm, 0.17 mm], [28.11 mm, 17.43 mm], [17.44 mm, 27.99 mm], [0.00 mm, 31.70 mm], [-17.44 mm, 27.99 mm], [-28.11 mm, 17.43 mm], [-31.86 mm, 0.17 mm], [-28.11 mm, -17.08 mm], [-17.44 mm, -27.65 mm], [-0.00 mm, -31.36 mm], [17.44 mm, -27.65 mm], [28.11 mm, -17.08 mm]]) }
+  sketch section_3 on yz(11.75 mm) { outline = spline([[32.00 mm, 0.25 mm], [28.24 mm, 17.63 mm], [17.51 mm, 28.27 mm], [0.00 mm, 32.00 mm], [-17.51 mm, 28.27 mm], [-28.24 mm, 17.63 mm], [-32.00 mm, 0.25 mm], [-28.24 mm, -17.13 mm], [-17.51 mm, -27.77 mm], [-0.00 mm, -31.50 mm], [17.51 mm, -27.77 mm], [28.24 mm, -17.13 mm]]) }
+  slice = loft([section_1, section_2, section_3])
+  // Slots for the two front fins, sloping down.
+  frame fin_front = place(origin: [0, -25 mm, -14 mm], z: [0, -sin(28 deg), cos(28 deg)], x: [1, 0, 0])
+  frame fin_back = place(origin: [0, 25 mm, -14 mm], z: [0, sin(28 deg), cos(28 deg)], x: [1, 0, 0])
+  sketch slot_front_plan on fin_front { slot = rect(17.4 mm, 24.2 mm, center: [0, -7 mm]) }
+  fin_slot_front = cut(slot_front_plan, depth: 5.2 mm, both: true)
+  sketch slot_back_plan on fin_back { slot = rect(17.4 mm, 24.2 mm, center: [0, 7 mm]) }
+  fin_slot_back = cut(slot_back_plan, depth: 5.2 mm, both: true)
+  // Blind holes for the two dowels that carry it.
+  sketch dowel_plan on xy(-22.50 mm) { holes = repeat(circle(d: 6.2 mm), at: [[-6.25 mm, 0], [6.25 mm, 0]]) }
+  dowel_holes = cut(dowel_plan, depth: 40 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_front = place(origin: [-6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_rear = place(origin: [6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, -108 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slice.end, at: [0, 0])
+}

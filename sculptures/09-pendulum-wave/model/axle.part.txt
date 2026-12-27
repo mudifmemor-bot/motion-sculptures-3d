@@ -1,0 +1,14 @@
+partdown 3
+part "Axle" {
+  material "304 stainless"
+  color "#b9bdc1"
+  bought
+  designation "Stainless rod, {dia:mm} mm, cut to {length:mm} mm"
+  param dia = 4 mm in 3.98..4 mm "Diameter"
+  param length = 326 mm in 320..328 mm "Length"
+  // Fixed rod that every bearing sits on.
+  sketch section on yz(-length / 2) { rod = circle(d: dia) }
+  rod = extrude(section, length)
+  ends = chamfer(edges(rod.left, rod.sides) + edges(rod.right, rod.sides), 0.5 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

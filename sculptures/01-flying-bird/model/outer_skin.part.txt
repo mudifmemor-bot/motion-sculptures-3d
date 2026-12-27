@@ -1,0 +1,16 @@
+partdown 3
+part "Outer wing" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 3, infill: 30)
+  sketch skin_plan on xy(6 mm) {
+    outline = path([-42 mm, 5 mm], spline([[-40 mm, 20 mm], [-35 mm, 34 mm], [-28 mm, 46 mm]]), line([30 mm, 46 mm]), arc([36 mm, 26 mm], through: [37 mm, 36 mm]), arc([39 mm, 5 mm], through: [41.5 mm, 15 mm]))
+  }
+  skin = extrude(skin_plan, 3 mm)
+  // Groove underneath locates the rib.
+  sketch groove_plan on xy(6.8 mm) { groove = rect(6.3 mm, 60 mm, center: [0, 37.7 mm]) }
+  groove = cut(groove_plan, depth: 2 mm)
+  frame horn = place(origin: [-5.5 mm, 0, -12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame elbow = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(skin.top, at: [0, 0])
+}

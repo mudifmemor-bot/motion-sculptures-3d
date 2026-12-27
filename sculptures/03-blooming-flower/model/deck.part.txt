@@ -1,0 +1,27 @@
+partdown 3
+part "Round deck" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 20)
+  param dia = 160 mm in 158..162 mm "Diameter"
+  param thick = 9 mm in 9..10 mm "Thickness"
+  let groove = 4 mm
+  // The upper disc, which holds the stem upright.
+  sketch disc_plan on xy { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  // The panels are glued into these.
+  sketch groove_plan on disc.bottom {
+    right = rect(9.4 mm, 60.5 mm, center: [67.5 mm, 0])
+    left = rect(9.4 mm, 60.5 mm, center: [-67.5 mm, 0])
+  }
+  grooves = cut(groove_plan, depth: groove)
+  // The square stem is glued in here.
+  sketch stem_plan on disc.top { square = rect(20.4 mm, 20.4 mm) }
+  stem_hole = cut(stem_plan)
+  rim = fillet(edges(disc.top, disc.sides), 1.5 mm)
+  frame seat = place(origin: [67.5 mm, 0, groove], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the print bed.
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

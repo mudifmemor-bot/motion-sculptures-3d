@@ -1,0 +1,12 @@
+partdown 3
+assembly "Slice 2 on its dowels" {
+  use body = part("slice_2.part")
+  use dowel_front = part("dowel.part", length: 86.0 mm)
+  use dowel_rear = part("dowel.part", length: 86.0 mm)
+  use foot = part("foot.part")
+  joint glue_front = fixed(body.dowel_front, dowel_front.low, same_way: true)
+  joint glue_rear = fixed(body.dowel_rear, dowel_rear.low, same_way: true)
+  joint glue_foot = fixed(body.foot, foot.bottom, same_way: true)
+  use eyes = part("eye.part")
+  joint glue_eyes = fixed(body.eye_line, eyes.middle, same_way: true)
+}

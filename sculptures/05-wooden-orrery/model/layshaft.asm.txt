@@ -1,0 +1,25 @@
+partdown 3
+assembly "Layshaft" {
+  // One dowel carries all four wheels.
+  use shaft = part("dowel.part", length: 100.5 mm)
+  frame at_shaft = place(origin: [0, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_shaft = fixed(at_shaft, shaft.foot, same_way: true)
+  use gear_mercury = part("gear_hub.part", teeth: 30, bore: 10.2 mm, hub_length: 12 mm)
+  frame at_gear_mercury = place(origin: [0, 0, 24 mm], z: [0, 0, 1], x: [cos(180 deg - 180 deg / 30), sin(180 deg - 180 deg / 30), 0])
+  joint fix_gear_mercury = fixed(at_gear_mercury, gear_mercury.hub, same_way: true)
+  use gear_venus = part("pinion_hub.part", teeth: 17, bore: 10.2 mm, hub_length: 12 mm)
+  frame at_gear_venus = place(origin: [0, 0, 42 mm], z: [0, 0, 1], x: [cos(180 deg - 180 deg / 17), sin(180 deg - 180 deg / 17), 0])
+  joint fix_gear_venus = fixed(at_gear_venus, gear_venus.hub, same_way: true)
+  use gear_earth = part("pinion_hub.part", teeth: 12, bore: 10.2 mm, hub_length: 24 mm)
+  frame at_gear_earth = place(origin: [0, 0, 60 mm], z: [0, 0, 1], x: [cos(180 deg - 180 deg / 12), sin(180 deg - 180 deg / 12), 0])
+  joint fix_gear_earth = fixed(at_gear_earth, gear_earth.hub, same_way: true)
+  // Stops the shaft lifting.
+  use stop = part("hub.part", length: 3.3 mm, bore: 10.2 mm)
+  frame at_stop = place(origin: [0, 0, 96.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_stop = fixed(at_stop, stop.foot, same_way: true)
+  // The pegs point down, and the crank turns them.
+  use peg_wheel = part("peg_wheel.part", pegs: 14)
+  frame at_peg_wheel = place(origin: [0, 0, 96 mm], z: [0, 0, -1], x: [cos(180 deg / 14), sin(180 deg / 14), 0])
+  joint fix_peg_wheel = fixed(at_peg_wheel, peg_wheel.hub, same_way: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

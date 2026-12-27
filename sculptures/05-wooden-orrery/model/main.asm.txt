@@ -1,0 +1,75 @@
+partdown 3
+assembly "Wooden orrery" {
+  param earth_start = -40 deg in -180..180 deg "Where the Earth starts"
+
+  use base = part("base.part")
+  use base_back = part("base_back.part")
+  use base_front = part("base_front.part")
+  joint glue_base_back = fixed(base.center, base_back.center, same_way: true)
+  joint glue_base_front = fixed(base.center, base_front.center, same_way: true)
+  use post = part("post.part")
+  use block = part("block.part")
+  joint fix_post = fixed(base.post_seat, post.foot, same_way: true)
+  joint fix_block = fixed(base.block_seat, block.foot, same_way: true)
+  use bridge = part("bridge.part")
+  frame bridge_seat = place(origin: [0, 0, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_bridge = fixed(bridge_seat, bridge.under, same_way: true)
+  use base_screws = part("screw.part", copies: 4)
+  joint fix_base_screws = fixed(base.screw_seats, base_screws.head, same_way: true)
+  use bridge_screws = part("screw.part", copies: 4)
+  joint fix_bridge_screws = fixed(bridge.screw_seats, bridge_screws.head, same_way: true)
+
+  // The centre rod never turns. It holds up the sun and guides the tubes.
+  use center_rod = part("rod.part", d: 6 mm, length: 191 mm)
+  frame rod_seat = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_rod = fixed(rod_seat, center_rod.foot, same_way: true)
+  use sun = part("sun.part")
+  frame sun_place = place(origin: [0, 0, 195 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_sun = fixed(sun_place, sun.middle, same_way: true)
+  // This gear never turns either. The moon's pinion rolls round it.
+  use fixed_gear = part("fixed_gear.part", teeth: 48, module: 2 mm, bore: 9.5 mm)
+  joint fix_fixed_gear = fixed(bridge.top, fixed_gear.hub, same_way: true)
+
+  use gear_pin_a = part("rod.part", d: 3 mm, length: 11 mm)
+  use gear_pin_b = part("rod.part", d: 3 mm, length: 11 mm)
+  joint press_pin_a = fixed(bridge.pin_a, gear_pin_a.foot, same_way: true)
+  joint press_pin_b = fixed(bridge.pin_b, gear_pin_b.foot, same_way: true)
+
+  // Turn this. Everything else follows it by the tooth counts.
+  use crank_set = assembly("crank.asm")
+  frame crank_line = place(origin: [0, 0, 66 mm], z: [1, 0, 0], x: [0, 0, 1])
+  joint crank = revolute(crank_line, crank_set.axis, same_way: true, at: 0 deg)
+
+  // 8 pegs drive 14.
+  use layshaft = assembly("layshaft.asm")
+  frame lay_line = place(origin: [75 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint layshaft_turn = revolute(lay_line, layshaft.axis, same_way: true, follows: crank, ratio: -8 / 14)
+
+  // 30:30, 17:43 and 12:48, close to the real years.
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  use mercury = assembly("mercury_set.asm")
+  joint mercury_turn = revolute(middle, mercury.axis, same_way: true, follows: crank, ratio: 8 / 14 * 30 / 30)
+  use venus = assembly("venus_set.asm")
+  joint venus_turn = revolute(middle, venus.axis, same_way: true, follows: crank, ratio: 8 / 14 * 17 / 43)
+  use earth = assembly("earth_set.asm", heading: earth_start)
+  joint earth_turn = revolute(middle, earth.axis, same_way: true, follows: crank, ratio: 8 / 14 * 12 / 48)
+
+  // Carried round by the long arm: 48:12, then 36:12, so 12 moons a year.
+  use moon_drive = assembly("moon_drive.asm", phase: 165 deg + 4 * earth_start)
+  joint drive_turn = revolute(earth.arm.wheel_axis, moon_drive.axis, same_way: true, follows: crank, ratio: 8 / 14 * 12 / 48 * 48 / 12)
+  let gap = 58 mm
+  let ix = (48 mm * 48 mm - 24 mm * 24 mm + gap * gap) / (2 * gap)
+  let iy = sqrt(48 mm * 48 mm - ix * ix)
+  let t1 = atan2(iy, ix)
+  let t2 = atan2(-iy, gap - ix)
+  use idler = part("pinion.part", teeth: 12, module: 2 mm, bore: 5.5 mm)
+  joint idler_turn = revolute(earth.arm.idler_axis, idler.hub, same_way: true, follows: crank, ratio: -8 / 14 * 12 / 48 * 48 / 12 * 36 / 12, offset_a: place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [cos(165 deg + 4 * t1), sin(165 deg + 4 * t1), 0]))
+  use moon = assembly("moon_set.asm", phase: 2 * t2 - 4 * t1)
+  joint moon_turn = revolute(earth.arm.earth_axis, moon.axis, same_way: true, follows: crank, ratio: 8 / 14 * 12 / 48 * 48 / 12 * 36 / 12)
+
+  fit base_low = threaded(base_screws, post)
+  fit base_low_right = threaded(base_screws, block)
+  fit bridge_low = threaded(bridge_screws, post)
+  fit bridge_low_right = threaded(bridge_screws, block)
+  check no_collisions(sweep: [])
+}

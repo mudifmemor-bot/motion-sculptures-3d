@@ -1,0 +1,25 @@
+partdown 3
+part "Base" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 3, infill: 12)
+  param width = 250 mm in 244..270 mm "Width"
+  param depth = 160 mm in 158..180 mm "Depth"
+  param thick = 18 mm in 17..21 mm "Thickness"
+  param groove = 8 mm in 7..9 mm "Groove depth"
+  // Everything stands on this board.
+  sketch plan on xy { outline = rect(width, depth, center: [0, 45 mm], corner: 24 mm) }
+  board = extrude(plan, thick)
+  // The face stands in this groove.
+  sketch groove_plan on board.top { slot = rect(100.6 mm, 9.4 mm, center: [0, 4.5 mm]) }
+  face_groove = cut(groove_plan, depth: groove)
+  // Two screws come up into each post.
+  screws = hole(board.bottom, at: [[-18 mm, -38 mm], [18 mm, -38 mm], [-18 mm, -106 mm], [18 mm, -106 mm], [50 mm, -57 mm], [50 mm, -93 mm], [110 mm, -57 mm], [110 mm, -93 mm]], d: 4.6 mm, countersink_d: 9 mm)
+  // Softened top edge.
+  rim = fillet(edges(board.top, board.sides), 1.5 mm)
+  color board.sides "#cfae84"
+  frame groove_floor = place(origin: [0, 9 mm, thick - groove], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: board.bottom)
+  // This side lies on the printer bed.
+  frame print_bed = place(board.bottom, at: [0, 0])
+}

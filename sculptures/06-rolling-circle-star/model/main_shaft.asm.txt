@@ -1,0 +1,22 @@
+partdown 3
+assembly "Main shaft and crank web" {
+  param throw = 42 mm in 42..42.2 mm "Crank throw"
+  param heading = 60 deg in -360..360 deg "Where it starts"
+  // Local z runs from back to front. Zero is the front of the star.
+  use shaft = part("dowel.part", length: 92 mm)
+  frame at_shaft = place(origin: [0, 0, -114 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_shaft = fixed(at_shaft, shaft.foot, same_way: true)
+  // The crank web is glued to the front end.
+  use web = part("carrier.part", throw: throw, spin_phase: -2 * heading)
+  frame at_web = place(origin: [0, 0, -31 mm], z: [0, 0, 1], x: [cos(heading), sin(heading), 0])
+  joint fix_web = fixed(at_web, web.hub, same_way: true)
+  use pin = part("dowel.part", length: 18.5 mm)
+  joint fix_pin = fixed(web.pin_seat, pin.foot, same_way: true)
+  use weight = part("weight.part")
+  joint fix_weight = fixed(web.weight_seat, weight.hub, same_way: true)
+  // The pegs point back, and the crank turns them.
+  use peg_wheel = part("peg_wheel.part", pegs: 14)
+  frame at_peg_wheel = place(origin: [0, 0, -45 mm], z: [0, 0, -1], x: [cos(180 deg / 14), sin(180 deg / 14), 0])
+  joint fix_peg_wheel = fixed(at_peg_wheel, peg_wheel.hub, same_way: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

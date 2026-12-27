@@ -1,0 +1,57 @@
+partdown 3
+part "Base, middle piece" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 12)
+  param dia = 296 mm in 296..320 mm "Diameter"
+  param thick = 18 mm in 15..21 mm "Thickness"
+  param lay_x = 75 mm in 74..76 mm "Centre rod to layshaft"
+  // Everything stands on this disc.
+  sketch disc_plan on xy { disc = circle(d: dia) }
+  disc = extrude(disc_plan, thick)
+  // The fixed centre rod is glued in here.
+  rod_hole = hole(disc.top, at: [0, 0], d: 6.2 mm, depth: 14 mm)
+  // The layshaft turns in this blind hole.
+  lay_hole = hole(disc.top, at: [lay_x, 0], d: 10.5 mm, depth: 10 mm)
+  // Screws come up from below into the two uprights.
+  screws = hole(disc.bottom, at: [[-83 mm, -13 mm], [-83 mm, 13 mm], [133 mm, -13 mm], [133 mm, 13 mm]], d: 4.4 mm, countersink_d: 8.6 mm)
+  // Twelve month marks: the long arm points at the date.
+  sketch tick_plan on disc.top { ticks = spin(slot(from: [128 mm, 0], to: [146 mm, 0], width: 1 mm), count: 12) }
+  ticks = cut(tick_plan, depth: 0.6 mm)
+  // Month names, read from outside.
+  sketch name_plan on disc.top {
+    m1 = turn(text("JAN", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 105 deg)
+    m2 = turn(text("FEB", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 135 deg)
+    m3 = turn(text("MAR", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 165 deg)
+    m4 = turn(text("APR", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 195 deg)
+    m5 = turn(text("MAY", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 225 deg)
+    m6 = turn(text("JUN", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 255 deg)
+    m7 = turn(text("JUL", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 285 deg)
+    m8 = turn(text("AUG", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 315 deg)
+    m9 = turn(text("SEP", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 345 deg)
+    m10 = turn(text("OCT", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 375 deg)
+    m11 = turn(text("NOV", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 405 deg)
+    m12 = turn(text("DEC", height: 7 mm, font: bold, at: [0, -138 mm], align: center), 435 deg)
+  }
+  names = cut(name_plan, depth: 0.6 mm)
+  // The middle piece carries every shaft. The two side pieces are glued on by their dovetails.
+  sketch piece_plan on xy {
+    t0 = polygon([[-121 mm, 27 mm], [-123.5 mm, 16 mm], [-106.5 mm, 16 mm], [-109 mm, 27 mm]])
+    t1 = polygon([[-41 mm, 27 mm], [-43.5 mm, 16 mm], [-26.5 mm, 16 mm], [-29 mm, 27 mm]])
+    t2 = polygon([[29 mm, 27 mm], [26.5 mm, 16 mm], [43.5 mm, 16 mm], [41 mm, 27 mm]])
+    t3 = polygon([[99 mm, 27 mm], [96.5 mm, 16 mm], [113.5 mm, 16 mm], [111 mm, 27 mm]])
+    u0 = polygon([[-121 mm, -27 mm], [-123.5 mm, -16 mm], [-106.5 mm, -16 mm], [-109 mm, -27 mm]])
+    u1 = polygon([[-41 mm, -27 mm], [-43.5 mm, -16 mm], [-26.5 mm, -16 mm], [-29 mm, -27 mm]])
+    u2 = polygon([[29 mm, -27 mm], [26.5 mm, -16 mm], [43.5 mm, -16 mm], [41 mm, -27 mm]])
+    u3 = polygon([[99 mm, -27 mm], [96.5 mm, -16 mm], [113.5 mm, -16 mm], [111 mm, -27 mm]])
+    strip = rect(320 mm, 52 mm)
+    outline = strip - t0 - u0 - t1 - u1 - t2 - u2 - t3 - u3
+  }
+  piece = cut(piece_plan, outside: true)
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_seat = place(origin: [-83 mm, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_seat = place(origin: [133 mm, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: disc.bottom)
+  // This face goes on the print bed.
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [cos(135 deg), sin(135 deg), 0])
+}

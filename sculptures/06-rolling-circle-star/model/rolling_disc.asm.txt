@@ -1,0 +1,22 @@
+partdown 3
+assembly "Rolling disc with balls" {
+  use disc = part("spider.part")
+  use pins = part("pin.part", copies: 8)
+  joint fix_pins = fixed(disc.pin_seats, pins.hub, same_way: true)
+  use gold = part("gold_ball.part")
+  joint fix_gold = fixed(pins[0].hub, gold.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use blue_1 = part("ball.part")
+  joint fix_blue_1 = fixed(pins[1].hub, blue_1.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use blue_2 = part("ball.part")
+  joint fix_blue_2 = fixed(pins[2].hub, blue_2.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use blue_3 = part("ball.part")
+  joint fix_blue_3 = fixed(pins[3].hub, blue_3.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use blue_4 = part("ball.part")
+  joint fix_blue_4 = fixed(pins[4].hub, blue_4.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use blue_5 = part("ball.part")
+  joint fix_blue_5 = fixed(pins[5].hub, blue_5.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use blue_6 = part("ball.part")
+  joint fix_blue_6 = fixed(pins[6].hub, blue_6.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  use blue_7 = part("ball.part")
+  joint fix_blue_7 = fixed(pins[7].hub, blue_7.middle, same_way: true, offset_a: place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Push rod" {
+  material "PLA"
+  color "#d9a860"
+  made by print(walls: 4, infill: 60)
+  param side = 8 mm in 8..8 mm "Width"
+  param length = 92 mm in 91..93 mm "Length"
+  param pin_up = 83.3 mm in 82..84 mm "Height of the pin hole"
+  // Square, so that it can't twist in the stem.
+  sketch section on xy { square = rect(side, side) }
+  bar = extrude(section, length)
+  // The brass pin that carries the collar goes through here.
+  pin_hole = hole(bar.right, at: [0, pin_up], d: 4.2 mm)
+  // Bevels the edges, so that a spread first layer can't rub in the stem.
+  bevels = chamfer(edges(bar.sides, bar.sides), 0.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, pin_up], z: [1, 0, 0], x: [0, 0, 1])
+  // This face goes on the print bed.
+  frame print_bed = place(bar.front, at: [0, 0])
+}

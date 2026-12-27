@@ -1,0 +1,43 @@
+partdown 3
+part "Back panel, upper" {
+  material "PLA"
+  color "#e2cb9c"
+  made by print(walls: 3, infill: 20)
+  param radius = 112 mm in 112..114 mm "Sun radius"
+  param thick = 9 mm in 9..10 mm "Thickness"
+  // Round back of the sun. Two dovetails join it to the hill below.
+  sketch plan on xz {
+    disc = circle(r: radius)
+    upper = rect(400 mm, 300 mm, center: [0, 150 mm - 88 mm])
+    tab = polygon([[-7 mm, -87 mm], [7 mm, -87 mm], [10 mm, -100 mm], [-10 mm, -100 mm]])
+    tabs = repeat(tab, at: [[-32 mm, 0], [32 mm, 0]])
+    outline = (disc & upper) + tabs
+  }
+  panel = extrude(plan, thick)
+  // Wall that leaves 1 mm of play for the slotted ring.
+  sketch rim_plan on xz(thick) {
+    edge_ring = circle(r: radius) - circle(r: 103.2 mm)
+    upper = rect(400 mm, 300 mm, center: [0, 150 mm - 88 mm])
+    tab = polygon([[-7 mm, -87 mm], [7 mm, -87 mm], [10 mm, -100 mm], [-10 mm, -100 mm]])
+    tabs = repeat(tab, at: [[-32 mm, 0], [32 mm, 0]])
+    wall = edge_ring & (upper + tabs)
+  }
+  rim = extrude(rim_plan, 7 mm)
+  // The slotted ring turns on this round block.
+  sketch hub_plan on xz(thick) { hub_disc = circle(r: 36 mm) }
+  hub = extrude(hub_plan, 13 mm)
+  hub_lead = chamfer(edges(hub.front, hub.sides), 0.6 mm)
+  // Lets the pin of the slotted ring reach the connecting rod behind.
+  sketch window_plan on xz {
+    track = stroke([73.37 mm, 9.61 mm], arc([59.36 mm, 44.18 mm], through: [68.58 mm, 27.79 mm]), width: 11 mm)
+    end_a = circle(d: 11 mm, center: [73.37 mm, 9.61 mm])
+    end_b = circle(d: 11 mm, center: [59.36 mm, 44.18 mm])
+    window = track + end_a + end_b
+  }
+  window = cut(window_plan)
+  // Pilot holes for the screws that close the sandwich.
+  pilots = hole(rim.front.near([-107.25 mm * cos(39 deg), -thick - 7 mm, 0]), at: [[107.25 mm * cos(39 deg), 107.25 mm * sin(39 deg)], [107.25 mm * cos(99 deg), 107.25 mm * sin(99 deg)], [107.25 mm * cos(159 deg), 107.25 mm * sin(159 deg)], [107.25 mm * cos(219 deg), 107.25 mm * sin(219 deg)], [107.25 mm * cos(339 deg), 107.25 mm * sin(339 deg)]], d: 2.6 mm, depth: 14 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame hub_front = place(origin: [0, -thick - 13 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(panel.back, at: [0, 0])
+}

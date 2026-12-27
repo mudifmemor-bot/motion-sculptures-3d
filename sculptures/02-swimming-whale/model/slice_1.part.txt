@@ -1,0 +1,23 @@
+partdown 3
+part "Slice 1, nose" {
+  material "PLA"
+  color "#efdfbb"
+  made by print(walls: 2, infill: 12)
+  // One slice of the body. It prints standing on its larger end.
+  sketch section_1 on yz(-11.75 mm) { outline = spline([[10.80 mm, -2.02 mm], [9.53 mm, 3.34 mm], [5.91 mm, 6.62 mm], [0.00 mm, 7.77 mm], [-5.91 mm, 6.62 mm], [-9.53 mm, 3.34 mm], [-10.80 mm, -2.02 mm], [-9.53 mm, -7.37 mm], [-5.91 mm, -10.65 mm], [-0.00 mm, -11.80 mm], [5.91 mm, -10.65 mm], [9.53 mm, -7.37 mm]]) }
+  sketch section_2 on yz(-8.75 mm) { outline = spline([[16.69 mm, -2.01 mm], [14.73 mm, 6.57 mm], [9.14 mm, 11.82 mm], [0.00 mm, 13.67 mm], [-9.14 mm, 11.82 mm], [-14.73 mm, 6.57 mm], [-16.69 mm, -2.01 mm], [-14.73 mm, -10.60 mm], [-9.14 mm, -15.85 mm], [-0.00 mm, -17.69 mm], [9.14 mm, -15.85 mm], [14.73 mm, -10.60 mm]]) }
+  sketch section_3 on yz(-3 mm) { outline = spline([[21.61 mm, -1.68 mm], [19.07 mm, 9.82 mm], [11.83 mm, 16.86 mm], [0.00 mm, 19.33 mm], [-11.83 mm, 16.86 mm], [-19.07 mm, 9.82 mm], [-21.61 mm, -1.68 mm], [-19.07 mm, -13.18 mm], [-11.83 mm, -20.22 mm], [-0.00 mm, -22.69 mm], [11.83 mm, -20.22 mm], [19.07 mm, -13.18 mm]]) }
+  sketch section_4 on yz(5 mm) { outline = spline([[25.59 mm, -1.01 mm], [22.58 mm, 12.74 mm], [14.01 mm, 21.16 mm], [0.00 mm, 24.11 mm], [-14.01 mm, 21.16 mm], [-22.58 mm, 12.74 mm], [-25.59 mm, -1.01 mm], [-22.58 mm, -14.75 mm], [-14.01 mm, -23.17 mm], [-0.00 mm, -26.13 mm], [14.01 mm, -23.17 mm], [22.58 mm, -14.75 mm]]) }
+  sketch section_5 on yz(11.75 mm) { outline = spline([[27.83 mm, -0.53 mm], [24.56 mm, 14.43 mm], [15.23 mm, 23.59 mm], [0.00 mm, 26.80 mm], [-15.23 mm, 23.59 mm], [-24.56 mm, 14.43 mm], [-27.83 mm, -0.53 mm], [-24.56 mm, -15.49 mm], [-15.23 mm, -24.65 mm], [-0.00 mm, -27.86 mm], [15.23 mm, -24.65 mm], [24.56 mm, -15.49 mm]]) }
+  slice = loft([section_1, section_2, section_3, section_4, section_5])
+  // A soft nose.
+  nose = fillet(edges(slice.start, slice.sides), 4 mm)
+  // Blind holes for the two dowels that carry it.
+  sketch dowel_plan on xy(-15.00 mm) { holes = repeat(circle(d: 6.2 mm), at: [[-6.25 mm, 0], [6.25 mm, 0]]) }
+  dowel_holes = cut(dowel_plan, depth: 40 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_front = place(origin: [-6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowel_rear = place(origin: [6.25 mm, 0, -107.00 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, -108 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slice.end, at: [0, 0])
+}

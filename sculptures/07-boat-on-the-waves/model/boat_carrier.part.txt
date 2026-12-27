@@ -1,0 +1,33 @@
+partdown 3
+part "Boat carrier" {
+  material "PLA"
+  color "#96b7bb"
+  made by print(walls: 4, infill: 30)
+  param spacing = 140 mm in 130..150 mm "Distance between the shafts"
+  param disc_d = 44 mm in 42..46 mm "Eccentric that it rides on"
+  param play = 0.8 mm in 0.3..1 mm "Play on the eccentrics"
+  param travel = 21 mm in 20..22 mm "Slide in the slot, each way"
+  param post = 67 mm in 60..75 mm "Height of the hull above the shafts"
+  param wall = 9 mm in 8..12 mm "Wood round the holes"
+  param thick = 6 mm in 5..7 mm "Thickness"
+  // Lies hidden in the middle of the sea and holds the boat on its post.
+  sketch carrier_plan on xz {
+    left_end = circle(d: disc_d + 2 * wall, center: [-spacing / 2, 0])
+    right_end = slot(from: [spacing / 2 - travel, 0], to: [spacing / 2 + travel, 0], width: disc_d + 2 * wall)
+    bar = rect(spacing, 30 mm)
+    mast_post = polygon([[-26 mm, 0], [26 mm, 0], [16 mm, post], [-16 mm, post]])
+    tongue = rect(20 mm, 10 mm, center: [0, post + 3 mm])
+    outline = left_end + right_end + bar + mast_post + tongue
+  }
+  carrier = extrude(carrier_plan, thick, both: true)
+  // Turns on the left eccentric.
+  left_hole = hole(carrier.front, at: [-spacing / 2, 0], d: disc_d + play)
+  // The right eccentric only lifts this end, so the boat pitches.
+  sketch slot_plan on carrier.front { opening = slot(from: [spacing / 2 - travel, 0], to: [spacing / 2 + travel, 0], width: disc_d + play) }
+  right_slot = cut(slot_plan)
+  frame left = place(origin: [-spacing / 2, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame slide = place(origin: [spacing / 2, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame deck = place(origin: [0, 0, post], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(carrier.back, at: [0, 0])
+}

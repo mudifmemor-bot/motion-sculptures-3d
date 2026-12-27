@@ -1,0 +1,16 @@
+partdown 3
+assembly "Moon drive" {
+  param phase = 0 deg in -3600..3600 deg "Tooth phase"
+  // Zero is the underside of the long arm.
+  use rod = part("rod.part", d: 5 mm, length: 24.5 mm)
+  frame at_rod = place(origin: [0, 0, -8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_rod = fixed(at_rod, rod.foot, same_way: true)
+  // Rolls round the gear that is glued to the bridge.
+  use pinion = part("pinion.part", teeth: 12, module: 2 mm, bore: 5.2 mm)
+  frame at_pinion = place(origin: [0, 0, -8 mm], z: [0, 0, 1], x: [cos(phase), sin(phase), 0])
+  joint fix_pinion = fixed(at_pinion, pinion.hub, same_way: true)
+  use wheel = part("gear.part", teeth: 36, module: 2 mm, bore: 5.2 mm)
+  frame at_wheel = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_wheel = fixed(at_wheel, wheel.hub, same_way: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

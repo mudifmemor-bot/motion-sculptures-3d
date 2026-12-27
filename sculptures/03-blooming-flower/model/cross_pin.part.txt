@@ -1,0 +1,13 @@
+partdown 3
+part "Cross pin" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Brass rod, 4 mm, cut to {length:mm} mm"
+  param dia = 4 mm in 4..4 mm "Diameter"
+  param length = 42 mm in 40..43 mm "Length"
+  // Reaches from the rod, through both slots of the stem, into the collar.
+  sketch rod_plan on yz { rod = circle(d: dia) }
+  rod = extrude(rod_plan, length, both: true)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

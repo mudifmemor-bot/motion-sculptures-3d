@@ -1,0 +1,19 @@
+partdown 3
+part "Outer wing rib" {
+  material "PLA"
+  color "#ead7b0"
+  made by print(walls: 4, infill: 40)
+  param horn = 12 mm in 10..14 mm "Hinge to push rod"
+  // The horn below the elbow turns the outer wing.
+  sketch rib_plan on yz(-3 mm) {
+    hub = circle(d: 12 mm)
+    arm = polygon([[0, -6 mm], [0, 6 mm], [60 mm, 6 mm], [60 mm, 1 mm]])
+    lever = slot(from: [0, 0], to: [0, -horn], width: 9 mm)
+    tongue = rect(50 mm, 1.6 mm, center: [33 mm, 6 mm])
+    outline = hub + arm + tongue + lever - circle(d: 4.4 mm) - circle(d: 3.1 mm, center: [0, -horn])
+  }
+  rib = extrude(rib_plan, 6 mm)
+  frame elbow = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame horn_pin = place(origin: [0, 0, -horn], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(rib.left, at: [0, 0])
+}

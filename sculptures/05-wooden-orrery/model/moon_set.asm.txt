@@ -1,0 +1,20 @@
+partdown 3
+assembly "Moon: gear, arm and ball" {
+  param phase = 0 deg in -3600..3600 deg "Tooth phase"
+  param heading = 70 deg in -360..360 deg "Where it starts"
+  // Zero is the underside of the long arm.
+  use tube = part("tube.part", od: 6 mm, length: 20.7 mm)
+  frame at_tube = place(origin: [0, 0, 9.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint fix_tube = fixed(at_tube, tube.foot, same_way: true)
+  use pinion = part("pinion.part", teeth: 12, module: 2 mm, bore: 6.2 mm)
+  frame at_pinion = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [cos(phase), sin(phase), 0])
+  joint fix_pinion = fixed(at_pinion, pinion.hub, same_way: true)
+  use arm = part("moon_arm.part")
+  frame at_arm = place(origin: [0, 0, 24 mm], z: [0, 0, 1], x: [cos(heading), sin(heading), 0])
+  joint fix_arm = fixed(at_arm, arm.hub, same_way: true)
+  use stalk = part("rod.part", d: 3 mm, length: 53 mm)
+  joint fix_stalk = fixed(arm.stalk, stalk.foot, same_way: true)
+  use ball = part("moon.part")
+  joint fix_ball = fixed(arm.stalk, ball.middle, same_way: true, offset_a: place(origin: [0, 0, 53 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

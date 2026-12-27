@@ -1,0 +1,16 @@
+partdown 3
+part "Rim" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 3, infill: 20)
+  param radius = 112 mm in 108..116 mm "Outside radius"
+  param width = 10 mm in 8..12 mm "Width"
+  param thick = 4 mm in 3..5 mm "Thickness"
+  // Walnut ring that frames the star.
+  sketch plan on xy { ring = circle(r: radius) - circle(r: radius - width) }
+  ring = extrude(plan, thick)
+  soft = fillet(edges(ring.top), 1 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

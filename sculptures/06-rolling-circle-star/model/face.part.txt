@@ -1,0 +1,28 @@
+partdown 3
+part "Star face" {
+  material "PLA"
+  color "#eedfc0"
+  made by print(walls: 4, infill: 30)
+  param radius = 112 mm in 108..116 mm "Radius"
+  param thick = 9 mm in 8..9 mm "Thickness"
+  param track = 84 mm in 84..84.5 mm "Half length of each track"
+  param slot_w = 5.5 mm in 5.2..6 mm "Track width"
+  param middle = 40 mm in 36..44 mm "Opening in the middle"
+  param up = 130 mm in 129..131 mm "Middle above the groove floor"
+  // Round face with a foot. Its middle is the origin.
+  sketch plan on xy {
+    disc = circle(r: radius)
+    foot = rect(100 mm, 70 mm, center: [0, 35 mm - up])
+    outline = disc + foot
+  }
+  panel = extrude(plan, thick)
+  // Eight straight tracks. The sixteen fingers between them hang from the rim.
+  sketch track_plan on panel.top { tracks = spin(slot(from: [-track - 0.5 mm, 0], to: [track + 0.5 mm, 0], width: slot_w), count: 8, step: 22.5 deg) + circle(d: middle) }
+  tracks = cut(track_plan)
+  color panel.sides "#cfae84"
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_line = place(origin: [0, -up, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  // This side lies on the printer bed.
+  frame print_bed = place(panel.bottom, at: [0, 0])
+}

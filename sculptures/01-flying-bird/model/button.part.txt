@@ -1,0 +1,14 @@
+partdown 3
+part "Button" {
+  material "PLA"
+  color "#7d5539"
+  made by print(walls: 4, infill: 60)
+  param thick = 2 mm in 1.5..3 mm "Thickness"
+  param dia = 8 mm in 7..9 mm "Diameter"
+  // Glued on the end of a pin, so that the link stays on.
+  sketch button_plan on yz { disc = circle(d: dia) }
+  button = extrude(button_plan, thick)
+  bore = hole(button.right, at: [0, 0], d: 3.1 mm)
+  frame inner = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(button.left, at: [0, 0])
+}

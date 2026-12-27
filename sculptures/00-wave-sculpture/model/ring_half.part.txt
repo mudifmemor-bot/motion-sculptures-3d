@@ -1,0 +1,27 @@
+partdown 3
+part "Outer ring half" {
+  material "PLA"
+  color "#e6d1a6"
+  made by print(walls: 3, infill: 15)
+
+  param radius = 128 mm in 120..130 mm "Radius to the middle of the ring"
+  // Half of the largest ring, which is wider than a 256 mm bed. Each half sits on its own stick.
+  sketch ring_plan on xy {
+    outer = circle(r: radius + 4 mm)
+    inner = circle(r: radius - 4 mm)
+    side = rect(200 mm, 300 mm, center: [100 mm, 0])
+    outline = (outer - inner) & side
+  }
+  ring = extrude(ring_plan, 9 mm)
+  rounded = fillet(edges(ring.top, ring.side(outer.rim)) + edges(ring.top, ring.side(inner.rim)), 2.4 mm)
+  // Tongue on one end, slot in the other. Two of the same half plug together.
+  sketch tongue_plan on xy { tongue = rect(16 mm, 3 mm, center: [-2 mm, radius - 0.3 mm]) }
+  tongue = extrude(tongue_plan, 6 mm)
+  sketch slot_plan on xy(6.3 mm) { slot = rect(11 mm, 3.4 mm, center: [5 mm, -radius + 0.3 mm]) }
+  slot = cut(slot_plan, depth: 8 mm)
+  sketch socket_plan on xy(2.3 mm) { socket = rect(6.3 mm, 6.3 mm, center: [radius, 0]) }
+  socket = cut(socket_plan, depth: 4 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stick_right = place(origin: [radius, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
